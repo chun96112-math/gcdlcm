@@ -281,7 +281,7 @@
     <!-- Top Navigation Header -->
 	<header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-md border-b border-indigo-100">
 		<div class="max-w-6xl mx-auto px-4 py-3 flex flex-col md:flex-row justify-between items-center gap-3">
-			<div class="flex items-center gap-3 cursor-pointer group" onclick="switchTab('tab-prereq')">
+			<div class="flex items-center gap-3 cursor-pointer group" onclick="switchTab('tab-prereq', { prereqSubPage: 1 })">
 				<div class="w-12 h-12 bg-gradient-to-tr from-indigo-500 to-purple-500 rounded-2xl flex items-center justify-center text-white text-2xl shadow-lg shadow-indigo-300/50 group-hover:scale-105 transition-transform">
 					<i class="fa-solid fa-seedling"></i>
 				</div>
@@ -321,16 +321,16 @@
 		</div>
 
 		<nav class="max-w-6xl mx-auto px-4 mt-1 flex space-x-2 overflow-x-auto no-scrollbar pb-2">
-			<button onclick="switchTab('tab-prereq')" id="btn-tab-prereq" class="tab-btn px-4 py-2.5 rounded-xl text-lg md:text-xl font-bold flex items-center gap-2 transition-all shrink-0 bg-white text-slate-700 border border-slate-200/60">
+			<button onclick="switchTab('tab-prereq', { prereqSubPage: 1 })" id="btn-tab-prereq" aria-selected="true" class="tab-btn px-4 py-2.5 rounded-xl text-lg md:text-xl font-bold flex items-center gap-2 transition-all shrink-0 bg-indigo-600 text-white shadow-md">
 				<i class="fa-solid fa-book-open"></i> 1. 新手任務
 			</button>
-			<button onclick="switchTab('tab-concepts')" id="btn-tab-concepts" class="tab-btn px-4 py-2.5 rounded-xl text-lg md:text-xl font-bold flex items-center gap-2 transition-all shrink-0 bg-white text-slate-700 border border-slate-200/60">
+			<button onclick="switchTab('tab-concepts')" id="btn-tab-concepts" aria-selected="false" class="tab-btn px-4 py-2.5 rounded-xl text-lg md:text-xl font-bold flex items-center gap-2 transition-all shrink-0 bg-white text-slate-700 hover:bg-slate-100 border border-slate-200/60">
 				<i class="fa-solid fa-lightbulb text-amber-500"></i> 2. 技能解鎖
 			</button>
-			<button onclick="switchTab('tab-quiz')" id="btn-tab-quiz" class="tab-btn px-4 py-2.5 rounded-xl text-lg md:text-xl font-bold flex items-center gap-2 transition-all shrink-0 bg-white text-slate-700 border border-slate-200/60">
+			<button onclick="switchTab('tab-quiz')" id="btn-tab-quiz" aria-selected="false" class="tab-btn px-4 py-2.5 rounded-xl text-lg md:text-xl font-bold flex items-center gap-2 transition-all shrink-0 bg-white text-slate-700 hover:bg-slate-100 border border-slate-200/60">
 				<i class="fa-solid fa-gamepad"></i> 3. 闖關挑戰
 			</button>
-			<button onclick="switchTab('tab-dashboard')" id="btn-tab-dashboard" class="tab-btn px-4 py-2.5 rounded-xl text-lg md:text-xl font-bold flex items-center gap-2 transition-all shrink-0 bg-white text-slate-700 border border-slate-200/60">
+			<button onclick="switchTab('tab-dashboard')" id="btn-tab-dashboard" aria-selected="false" class="tab-btn px-4 py-2.5 rounded-xl text-lg md:text-xl font-bold flex items-center gap-2 transition-all shrink-0 bg-white text-slate-700 hover:bg-slate-100 border border-slate-200/60">
 				<i class="fa-solid fa-trophy text-yellow-500"></i> 4. 我的戰績
 			</button>
 		</nav>
@@ -354,15 +354,15 @@
 			<!-- 新手任務 3 個頁籤導覽列 -->
 			<div class="bg-white rounded-2xl p-2 md:p-3 shadow-sm border border-slate-200">
 				<div class="grid grid-cols-1 md:grid-cols-3 gap-2">
-					<button onclick="switchPrereqSubPage(1)" id="btn-prereq-page-1" class="py-3 px-2 rounded-xl text-center font-bold text-base md:text-lg transition-all bg-indigo-600 text-white shadow-md cursor-pointer">
+					<button onclick="switchPrereqSubPage(1)" id="btn-prereq-page-1" aria-selected="true" class="prereq-sub-btn py-3 px-2 rounded-xl text-center font-bold text-base md:text-lg transition-all bg-indigo-600 text-white shadow-md cursor-pointer">
 						<span class="block text-xs font-normal opacity-90">任務 1（5上基礎）</span>
 						<span><i class="fa-solid fa-divide mr-1.5"></i>除法：剛好分完</span>
 					</button>
-					<button onclick="switchPrereqSubPage(2)" id="btn-prereq-page-2" class="py-3 px-2 rounded-xl text-center font-bold text-base md:text-lg transition-all bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
+					<button onclick="switchPrereqSubPage(2)" id="btn-prereq-page-2" aria-selected="false" class="prereq-sub-btn py-3 px-2 rounded-xl text-center font-bold text-base md:text-lg transition-all bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
 						<span class="block text-xs font-normal text-slate-500">任務 2（5上基礎）</span>
 						<span><i class="fa-solid fa-rainbow mr-1.5"></i>乘法：兩數相乘</span>
 					</button>
-					<button onclick="switchPrereqSubPage(3)" id="btn-prereq-page-3" class="py-3 px-2 rounded-xl text-center font-bold text-base md:text-lg transition-all bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
+					<button onclick="switchPrereqSubPage(3)" id="btn-prereq-page-3" aria-selected="false" class="prereq-sub-btn py-3 px-2 rounded-xl text-center font-bold text-base md:text-lg transition-all bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
 						<span class="block text-xs font-normal text-slate-500">任務 3（6上核心）</span>
 						<span><i class="fa-solid fa-magnifying-glass mr-1.5"></i>進階：判別 2、3、5、10 的倍數</span>
 					</button>
@@ -2545,24 +2545,64 @@
 			initStandardPractice();
 		}
 
-		const TAB_BTN_ACTIVE_CLASS =
-			'tab-btn px-4 py-2.5 rounded-xl text-lg md:text-xl font-bold flex items-center gap-2 transition-all shrink-0 bg-indigo-600 text-white shadow-md';
+		/* ================= 獨立封裝：主導覽與新手任務子頁籤變色控制（不受其他區塊改動影響） ================= */
+		function applyNavButtonHighlight(btn, isActive, inactiveBgClass = 'bg-white') {
+			if (!btn) return;
+			btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
 
-		const TAB_BTN_INACTIVE_CLASS =
-			'tab-btn px-4 py-2.5 rounded-xl text-lg md:text-xl font-bold flex items-center gap-2 transition-all shrink-0 bg-white text-slate-700 hover:bg-slate-100 border border-slate-200/60';
-
-		function syncTabButtonState(activeTabId) {
-			document.querySelectorAll('.tab-btn').forEach(btn => {
-				btn.className = TAB_BTN_INACTIVE_CLASS;
-			});
-
-			const activeBtn =
-				document.getElementById(`btn-${activeTabId}`) ||
-				document.getElementById(`btn-${activeTabId.replace('tab-', '')}`);
-			if (activeBtn) {
-				activeBtn.className = TAB_BTN_ACTIVE_CLASS;
+			if (isActive) {
+				btn.classList.remove(inactiveBgClass, 'bg-white', 'bg-slate-100', 'text-slate-700', 'hover:bg-slate-100', 'hover:bg-slate-200', 'border', 'border-slate-200/60');
+				btn.classList.add('bg-indigo-600', 'text-white', 'shadow-md');
+			} else {
+				btn.classList.remove('bg-indigo-600', 'text-white', 'shadow-md');
+				btn.classList.add(inactiveBgClass, 'text-slate-700');
+				if (inactiveBgClass === 'bg-white') {
+					btn.classList.add('hover:bg-slate-100', 'border', 'border-slate-200/60');
+				} else {
+					btn.classList.add('hover:bg-slate-200');
+				}
 			}
 		}
+
+		function syncTabButtonState(activeTabId) {
+			const normalizedId = activeTabId.startsWith('tab-') ? activeTabId : `tab-${activeTabId}`;
+			document.querySelectorAll('.tab-btn').forEach(btn => {
+				const isTarget = btn.id === `btn-${normalizedId}` || btn.id === `btn-${normalizedId.replace('tab-', '')}`;
+				applyNavButtonHighlight(btn, isTarget, 'bg-white');
+			});
+		}
+
+		function syncPrereqSubButtonState(activePageNumber) {
+			for (let i = 1; i <= 3; i++) {
+				const btn = document.getElementById(`btn-prereq-page-${i}`);
+				if (!btn) continue;
+				const isTarget = (i === activePageNumber);
+				applyNavButtonHighlight(btn, isTarget, 'bg-slate-100');
+
+				const subLabel = btn.querySelector('span:first-child');
+				if (subLabel) {
+					subLabel.classList.toggle('opacity-90', isTarget);
+					subLabel.classList.toggle('text-slate-500', !isTarget);
+				}
+			}
+		}
+
+		function enforceDefaultPrereqTab1() {
+			gameState.activeTab = 'tab-prereq';
+			gameState.prereqSubPage = 1;
+
+			document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+			const prereqTab = document.getElementById('tab-prereq');
+			if (prereqTab) prereqTab.classList.remove('hidden');
+
+			document.querySelectorAll('.prereq-sub-content').forEach(el => el.classList.add('hidden'));
+			const subPage1 = document.getElementById('prereq-subpage-1');
+			if (subPage1) subPage1.classList.remove('hidden');
+
+			syncTabButtonState('tab-prereq');
+			syncPrereqSubButtonState(1);
+		}
+		/* =============================================================================================== */
 
 		let prereqInitialized = false;
 		let conceptInitialized = false;
@@ -2571,6 +2611,9 @@
 			const targetTabId = tabId.startsWith('tab-') ? tabId : `tab-${tabId}`;
 			gameState.activeTab = targetTabId;
 			saveSessionNavigation();
+
+			// 先立即同步主頁籤變色，確保視覺狀態不因後續邏輯延遲
+			syncTabButtonState(targetTabId);
 
 			// 切換分頁時，確保闖關挑戰回到 4 個關卡的入口畫面
 			exitQuizToStageSelect();
@@ -2673,25 +2716,11 @@
 			saveSessionNavigation();
 
 			document.querySelectorAll('.prereq-sub-content').forEach(el => el.classList.add('hidden'));
-			
-			for (let i = 1; i <= 3; i++) {
-				const btn = document.getElementById(`btn-prereq-page-${i}`);
-				if (btn) {
-					btn.className = 'py-3 px-2 rounded-xl text-center font-bold text-base md:text-lg transition-all bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer';
-					const subLabel = btn.querySelector('span:first-child');
-					if (subLabel) subLabel.className = 'block text-xs font-normal text-slate-500';
-				}
-			}
 
 			const targetPage = document.getElementById(`prereq-subpage-${pageNumber}`);
-			const targetBtn = document.getElementById(`btn-prereq-page-${pageNumber}`);
-
 			if (targetPage) targetPage.classList.remove('hidden');
-			if (targetBtn) {
-				targetBtn.className = 'py-3 px-2 rounded-xl text-center font-bold text-base md:text-lg transition-all bg-indigo-600 text-white shadow-md cursor-pointer';
-				const activeSubLabel = targetBtn.querySelector('span:first-child');
-				if (activeSubLabel) activeSubLabel.className = 'block text-xs font-normal opacity-90';
-			}
+
+			syncPrereqSubButtonState(pageNumber);
 
 			if (pageNumber === 1) {
 				resetCandyChoices();
@@ -3232,7 +3261,7 @@ let isLabFormulasRevealed = false;
 
             if (arc) {
                 const baseWidth = parseFloat(arc.dataset.baseWidth || '4');
-                const activeWidth = baseWidth + 3; // 翻開數字時線條變粗一點點
+                const activeWidth = baseWidth + 1; // 翻開數字時線條變粗一點點
                 arc.setAttribute('stroke-width', isOpen ? String(activeWidth) : String(baseWidth));
                 arc.style.filter = isOpen ? 'drop-shadow(0 0 6px currentColor)' : 'none';
             }
@@ -3958,29 +3987,30 @@ let isLabFormulasRevealed = false;
                 lcmAns: '2^2 \\times 3^2'
             },
             {
-                aExpr: '2^3 \\times 3^2 \\times 5',
-                bExpr: '2^2 \\times 3^3 \\times 7',
+                aExpr: '2^3 \\times 3 \\times 5',
+                bExpr: '2^2 \\times 3^2 \\times 7',
                 rows: [
-                    { base: '2', aPow: '2^3', bPow: '2^2', gcdPow: '2^2', lcmPow: '2^3', note: '共同底數 2：次方比大小（2 < 3）' },
-                    { base: '3', aPow: '3^2', bPow: '3^3', gcdPow: '3^2', lcmPow: '3^3', note: '共同底數 3：次方比大小（2 < 3）' },
-                    { base: '5', aPow: '5^1', bPow: '無 (5^0)', gcdPow: '無', lcmPow: '5', note: '只有 A 有 5：公因數不取，公倍數要全包' },
-                    { base: '7', aPow: '無 (7^0)', bPow: '7^1', gcdPow: '無', lcmPow: '7', note: '只有 B 有 7：公因數不取，公倍數要全包' }
+                    { base: '2', aPow: '2^3', bPow: '2^2', gcdPow: '2^2', lcmPow: '2^3', note: '都有底數 2，取小為 2^2，取大為 2^3' },
+                    { base: '3', aPow: '3^1', bPow: '3^2', gcdPow: '3', lcmPow: '3^2', note: '都有底數 3，取小為 3，取大為 3^2' },
+                    { base: '5', aPow: '5', bPow: '無', gcdPow: '無（不取）', lcmPow: '5', note: '只有甲有 5，公因數不取，公倍數照收' },
+                    { base: '7', aPow: '無', bPow: '7', gcdPow: '無（不取）', lcmPow: '7', note: '只有乙有 7，公因數不取，公倍數照收' }
                 ],
-                gcdAns: '2^2 \\times 3^2',
-                lcmAns: '2^3 \\times 3^3 \\times 5 \\times 7'
+                gcdAns: '2^2 \\times 3',
+                lcmAns: '2^3 \\times 3^2 \\times 5 \\times 7'
             },
             {
                 aExpr: '2^2 \\times 5^2',
                 bExpr: '2^4 \\times 3 \\times 5',
                 rows: [
-                    { base: '2', aPow: '2^2', bPow: '2^4', gcdPow: '2^2', lcmPow: '2^4', note: '共同底數 2：取較小次方 2^2、較大次方 2^4' },
-                    { base: '3', aPow: '無 (3^0)', bPow: '3^1', gcdPow: '無', lcmPow: '3', note: '只有 B 有 3：公因數不取，公倍數要全包' },
-                    { base: '5', aPow: '5^2', bPow: '5^1', gcdPow: '5^1', lcmPow: '5^2', note: '共同底數 5：取較小次方 5^1、較大次方 5^2' }
+                    { base: '2', aPow: '2^2', bPow: '2^4', gcdPow: '2^2', lcmPow: '2^4', note: '都有底數 2，取小為 2^2，取大為 2^4' },
+                    { base: '3', aPow: '無', bPow: '3', gcdPow: '無（不取）', lcmPow: '3', note: '只有乙有 3，公因數不取，公倍數照收' },
+                    { base: '5', aPow: '5^2', bPow: '5^1', gcdPow: '5', lcmPow: '5^2', note: '都有底數 5，取小為 5，取大為 5^2' }
                 ],
                 gcdAns: '2^2 \\times 5',
                 lcmAns: '2^4 \\times 3 \\times 5^2'
             }
         ];
+
         let currentStdDemoIdx = 0;
 
         function changeStandardFactorDemo() {
@@ -3992,96 +4022,93 @@ let isLabFormulasRevealed = false;
 
             area.innerHTML = `
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div class="p-4 bg-indigo-50 rounded-2xl border border-indigo-200 text-center">
-                        <span class="text-xs font-extrabold text-indigo-600 uppercase">數 A 的標準分解式</span>
-                        <div class="text-2xl font-black text-indigo-950 mt-1">$A = ${demo.aExpr}$</div>
+                    <div class="p-4 rounded-2xl bg-indigo-50 border-2 border-indigo-200 text-center">
+                        <div class="text-sm font-bold text-indigo-700">甲數的標準分解式</div>
+                        <div class="text-2xl font-black text-indigo-950 mt-1">$甲 = ${demo.aExpr}$</div>
                     </div>
-                    <div class="p-4 bg-purple-50 rounded-2xl border border-purple-200 text-center">
-                        <span class="text-xs font-extrabold text-purple-600 uppercase">數 B 的標準分解式</span>
-                        <div class="text-2xl font-black text-purple-950 mt-1">$B = ${demo.bExpr}$</div>
+                    <div class="p-4 rounded-2xl bg-purple-50 border-2 border-purple-200 text-center">
+                        <div class="text-sm font-bold text-purple-700">乙數的標準分解式</div>
+                        <div class="text-2xl font-black text-purple-950 mt-1">$乙 = ${demo.bExpr}$</div>
                     </div>
                 </div>
 
-                <div class="overflow-x-auto rounded-2xl border border-slate-200">
-                    <table class="w-full text-center border-collapse bg-white text-base">
+                <div class="overflow-x-auto bg-slate-50 rounded-2xl border border-slate-200 p-4">
+                    <table class="w-full text-center border-collapse min-w-[520px]">
                         <thead>
-                            <tr class="bg-slate-100 text-slate-700 font-extrabold border-b border-slate-200">
-                                <th class="p-3">質因數底數</th>
-                                <th class="p-3 text-indigo-700">A 的次方</th>
-                                <th class="p-3 text-purple-700">B 的次方</th>
-                                <th class="p-3 bg-blue-50 text-blue-900">最大公因數（取共同、次方小）</th>
-                                <th class="p-3 bg-teal-50 text-teal-900">最小公倍數（全都要、次方大）</th>
+                            <tr class="border-b-2 border-slate-300 text-slate-700 text-sm md:text-base">
+                                <th class="py-2 px-3">質因數底數</th>
+                                <th class="py-2 px-3 text-indigo-700">甲的次方</th>
+                                <th class="py-2 px-3 text-purple-700">乙的次方</th>
+                                <th class="py-2 px-3 bg-blue-100/70 text-blue-900 rounded-tl-xl">最大公因數（取共同＋小次方）</th>
+                                <th class="py-2 px-3 bg-teal-100/70 text-teal-900 rounded-tr-xl">最小公倍數（全都要＋大次方）</th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-slate-100 font-bold">
+                        <tbody class="divide-y divide-slate-200 text-base md:text-lg font-bold">
                             ${demo.rows.map(r => `
                                 <tr>
-                                    <td class="p-3 font-black text-slate-800">$${r.base}$</td>
-                                    <td class="p-3 text-indigo-800">$${r.aPow}$</td>
-                                    <td class="p-3 text-purple-800">$${r.bPow}$</td>
-                                    <td class="p-3 bg-blue-50/50 text-blue-900 font-black">${r.gcdPow === '無' ? '<span class="text-slate-400 text-sm">不取</span>' : `$${r.gcdPow}$`}</td>
-                                    <td class="p-3 bg-teal-50/50 text-teal-900 font-black">$${r.lcmPow}$</td>
+                                    <td class="py-3 px-3 font-black text-slate-900">$${r.base}$</td>
+                                    <td class="py-3 px-3 text-indigo-800">${r.aPow === '無' ? '<span class="text-slate-400 text-sm">無</span>' : `$${r.aPow}$`}</td>
+                                    <td class="py-3 px-3 text-purple-800">${r.bPow === '無' ? '<span class="text-slate-400 text-sm">無</span>' : `$${r.bPow}$`}</td>
+                                    <td class="py-3 px-3 bg-blue-50/70 text-blue-900">${r.gcdPow.includes('無') ? '<span class="text-slate-400 text-sm">無（不取）</span>' : `$${r.gcdPow}$`}</td>
+                                    <td class="py-3 px-3 bg-teal-50/70 text-teal-900">$${r.lcmPow}$</td>
                                 </tr>
                             `).join('')}
                         </tbody>
                     </table>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
-                    <div class="p-5 bg-blue-50/80 border-2 border-blue-200 rounded-2xl space-y-1.5">
-                        <div class="text-sm font-black text-blue-800">✅ 最大公因數 $(A, B)$：找「共同底數」，次方「取最小」</div>
-                        <div class="text-2xl font-black text-blue-950">$(A, B) = ${demo.gcdAns}$</div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="p-5 rounded-2xl bg-blue-50 border-2 border-blue-300 space-y-1.5">
+                        <div class="text-base font-black text-blue-900"><i class="fa-solid fa-compress"></i> 口訣一：最大公因數（找共同、次方取小）</div>
+                        <div class="text-xl md:text-2xl font-black text-blue-950">$(甲, 乙) = ${demo.gcdAns}$</div>
                     </div>
-                    <div class="p-5 bg-teal-50/80 border-2 border-teal-200 rounded-2xl space-y-1.5">
-                        <div class="text-sm font-black text-teal-800">✅ 最小公倍數 $[A, B]$：找「所有底數」，次方「取最大」</div>
-                        <div class="text-2xl font-black text-teal-950">$[A, B] = ${demo.lcmAns}$</div>
+                    <div class="p-5 rounded-2xl bg-teal-50 border-2 border-teal-300 space-y-1.5">
+                        <div class="text-base font-black text-teal-900"><i class="fa-solid fa-expand"></i> 口訣二：最小公倍數（全都要、次方取大）</div>
+                        <div class="text-xl md:text-2xl font-black text-teal-950">$[甲, 乙] = ${demo.lcmAns}$</div>
                     </div>
                 </div>
             `;
             triggerMathJax(area);
         }
 
-        let stdPracticeCurrent = {};
+        let standardPracticeData = {};
         function initStandardPractice() {
             const container = document.getElementById('standard-practice-container');
             if (!container) return;
 
-            const bank = [
+            const sets = [
                 {
                     a: '2^3 \\times 3^2',
                     b: '2^2 \\times 3^4 \\times 5',
-                    gcdOptions: ['2^2 \\times 3^2', '2^3 \\times 3^4', '2^2 \\times 3^2 \\times 5', '2^3 \\times 3^2 \\times 5'],
-                    gcdCorrect: 0,
-                    gcdReason: '最大公因數只能取「兩者共同擁有」的質因數（2 和 3），且次方取較小的：$2^2 \\times 3^2$。',
-                    lcmOptions: ['2^2 \\times 3^2', '2^3 \\times 3^4', '2^3 \\times 3^4 \\times 5', '2^2 \\times 3^4 \\times 5'],
-                    lcmCorrect: 2,
-                    lcmReason: '最小公倍數要把「出現過的所有質因數」都包進來（2、3、5），且次方取最大的：$2^3 \\times 3^4 \\times 5$。'
+                    gcdOptions: ['2^2 \\times 3^2', '2^3 \\times 3^4', '2^2 \\times 3^2 \\times 5', '2 \\times 3'],
+                    gcdAns: 0,
+                    lcmOptions: ['2^2 \\times 3^2', '2^3 \\times 3^4 \\times 5', '2^3 \\times 3^4', '2^5 \\times 3^6 \\times 5'],
+                    lcmAns: 1
                 },
                 {
-                    a: '2 \\times 5^3 \\times 7',
-                    b: '2^2 \\times 3 \\times 5^2',
-                    gcdOptions: ['2 \\times 5^2', '2^2 \\times 5^3', '2 \\times 3 \\times 5^2 \\times 7', '2^2 \\times 3 \\times 5^3 \\times 7'],
-                    gcdCorrect: 0,
-                    gcdReason: '共同質因數只有 2 和 5，次方各取較小者，得到 $2^1 \\times 5^2 = 2 \\times 5^2$。',
-                    lcmOptions: ['2 \\times 5^2', '2^2 \\times 5^3', '2^2 \\times 3 \\times 5^3 \\times 7', '2 \\times 3 \\times 5^2 \\times 7'],
-                    lcmCorrect: 2,
-                    lcmReason: '全部出現過的底數 2、3、5、7 都要取，次方各取最大者，得到 $2^2 \\times 3 \\times 5^3 \\times 7$。'
+                    a: '2 \\times 3^3 \\times 7',
+                    b: '2^3 \\times 3^2',
+                    gcdOptions: ['2^3 \\times 3^3 \\times 7', '2 \\times 3^2', '2 \\times 3^2 \\times 7', '2^3 \\times 3^3'],
+                    gcdAns: 1,
+                    lcmOptions: ['2 \\times 3^2', '2^3 \\times 3^3', '2^3 \\times 3^3 \\times 7', '2^4 \\times 3^5 \\times 7'],
+                    lcmAns: 2
                 }
             ];
-            stdPracticeCurrent = bank[Math.floor(Math.random() * bank.length)];
+
+            standardPracticeData = sets[Math.floor(Math.random() * sets.length)];
 
             container.innerHTML = `
-                <div class="p-4 bg-purple-50 rounded-2xl border border-purple-200 text-center text-lg md:text-xl font-black text-purple-950">
-                    已知 $A = ${stdPracticeCurrent.a}$ ， $B = ${stdPracticeCurrent.b}$
+                <div class="p-4 rounded-2xl bg-purple-50 border border-purple-200 text-lg font-bold text-purple-950">
+                    已知 $A = ${standardPracticeData.a}$，且 $B = ${standardPracticeData.b}$，請回答下列兩題：
                 </div>
 
                 <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-3">
                     <div class="text-lg font-extrabold text-slate-800">
-                        練習 1：請問 $A$ 與 $B$ 的<b>最大公因數</b> $(A, B)$ 是哪一個？
+                        練習 1：$A$ 與 $B$ 的<b>最大公因數</b> $(A, B)$ 的標準分解式為何？
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        ${stdPracticeCurrent.gcdOptions.map((opt, idx) => `
-                            <button onclick="checkStdPractice(1, ${idx})" class="p-3.5 bg-white hover:bg-blue-50 border-2 border-slate-300 hover:border-blue-500 rounded-xl font-black text-lg text-slate-800 cursor-pointer transition-all">
+                        ${standardPracticeData.gcdOptions.map((opt, i) => `
+                            <button onclick="checkStandardPractice1(${i})" class="py-3 px-4 bg-white hover:bg-blue-50 border-2 border-slate-300 hover:border-blue-500 rounded-xl font-bold text-lg text-slate-800 cursor-pointer transition-all">
                                 $${opt}$
                             </button>
                         `).join('')}
@@ -4091,11 +4118,11 @@ let isLabFormulasRevealed = false;
 
                 <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-3">
                     <div class="text-lg font-extrabold text-slate-800">
-                        練習 2：請問 $A$ 與 $B$ 的<b>最小公倍數</b> $[A, B]$ 是哪一個？
+                        練習 2：$A$ 與 $B$ 的<b>最小公倍數</b> $[A, B]$ 的標準分解式為何？
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        ${stdPracticeCurrent.lcmOptions.map((opt, idx) => `
-                            <button onclick="checkStdPractice(2, ${idx})" class="p-3.5 bg-white hover:bg-teal-50 border-2 border-slate-300 hover:border-teal-500 rounded-xl font-black text-lg text-slate-800 cursor-pointer transition-all">
+                        ${standardPracticeData.lcmOptions.map((opt, i) => `
+                            <button onclick="checkStandardPractice2(${i})" class="py-3 px-4 bg-white hover:bg-teal-50 border-2 border-slate-300 hover:border-teal-500 rounded-xl font-bold text-lg text-slate-800 cursor-pointer transition-all">
                                 $${opt}$
                             </button>
                         `).join('')}
@@ -4106,460 +4133,526 @@ let isLabFormulasRevealed = false;
             triggerMathJax(container);
         }
 
-        function checkStdPractice(qNum, chosenIdx) {
-            const fb = document.getElementById(`std-feedback-${qNum}`);
+        function checkStandardPractice1(idx) {
+            const fb = document.getElementById('std-feedback-1');
             if (!fb) return;
             fb.classList.remove('hidden');
-
-            const isCorrect = qNum === 1
-                ? chosenIdx === stdPracticeCurrent.gcdCorrect
-                : chosenIdx === stdPracticeCurrent.lcmCorrect;
-            const reason = qNum === 1 ? stdPracticeCurrent.gcdReason : stdPracticeCurrent.lcmReason;
-
-            if (isCorrect) {
+            if (idx === standardPracticeData.gcdAns) {
                 playCorrectSound();
                 fb.className = "p-4 rounded-xl text-base font-bold bg-emerald-50 border-2 border-emerald-300 text-emerald-900";
-                fb.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600"></i> 完全正確！${reason} 🎉`;
+                fb.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600"></i> 完全正確！最大公因數只挑「兩邊都有」的質因數，且次方取「較小」的喔！🎉`;
             } else {
                 playWrongSound();
                 fb.className = "p-4 rounded-xl text-base font-bold bg-rose-50 border-2 border-rose-300 text-rose-900";
-                fb.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-600"></i> 再檢查看看喔！${reason}`;
+                fb.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-600"></i> 再檢查看看！記得口訣：「找共同底數、次方取小」，只有一邊有的質因數不能放進公因數喔！`;
             }
-            triggerMathJax(fb);
+        }
+
+        function checkStandardPractice2(idx) {
+            const fb = document.getElementById('std-feedback-2');
+            if (!fb) return;
+            fb.classList.remove('hidden');
+            if (idx === standardPracticeData.lcmAns) {
+                playCorrectSound();
+                fb.className = "p-4 rounded-xl text-base font-bold bg-emerald-50 border-2 border-emerald-300 text-emerald-900";
+                fb.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600"></i> 完全正確！最小公倍數要把「所有出現過的質因數」都收進來，且次方取「較大」的喔！🎉`;
+            } else {
+                playWrongSound();
+                fb.className = "p-4 rounded-xl text-base font-bold bg-rose-50 border-2 border-rose-300 text-rose-900";
+                fb.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-600"></i> 再檢查看看！記得口訣：「所有底數全都要、次方取大」（次方不是相加，是比大小喔！）。`;
+            }
         }
 
         const QUESTION_BANK = {
             1: [
                 {
                     type: 'choice',
-                    prompt: "下列哪一個數字<strong>是 36 的因數</strong>？",
-                    options: ["5", "8", "9", "15"],
-                    correctIndex: 2,
-                    explanation: "因為 $36 \\div 9 = 4$ 可以整除，沒有餘數，所以 $9$ 是 $36$ 的因數！",
-                    hint: "試試看哪一個選項可以讓 $36$ 除以它之後「餘數是 0」！",
-                    rescueHTML: `
-                        <p class="font-bold text-slate-700 mb-2">我們一起用除法來檢驗 36 能不能被各選項整除：</p>
-                        <ul class="list-disc pl-5 space-y-1 text-slate-700">
-                            <li>$36 \\div 5 = 7 \\dots 1$ （不能整除）</li>
-                            <li>$36 \\div 8 = 4 \\dots 4$ （不能整除）</li>
-                            <li><strong>$36 \\div 9 = 4$</strong> （剛好整除！）</li>
-                        </ul>
-                    `
+                    prompt: '下列哪一個數字 <b>不是</b> $24$ 的因數？',
+                    options: ['$3$', '$4$', '$6$', '$9$'],
+                    answerIndex: 3,
+                    hint: '計算 $24$ 除以每個選項，找出無法整除的數。',
+                    explanation: '因為 $24 \\div 9 = 2 \\dots 6$（有餘數），無法整除，所以 $9$ 不是 $24$ 的因數。'
                 },
                 {
                     type: 'input',
-                    prompt: "請寫出 <strong>24 的最大因數</strong>是多少？（請輸入數字）",
-                    answer: "24",
-                    explanation: "任何正整數「最大的因數」都是它自己本身，因此 $24$ 的最大因數就是 $24$。",
-                    hint: "想一想，一個數字最大的因數是誰呢？就是它自己！",
-                    rescueHTML: `
-                        <p class="font-bold text-slate-700">把 $24$ 的所有因數從小到大列出來看看：</p>
-                        <div class="p-3 bg-white rounded-xl border border-amber-200 font-mono font-bold text-center text-indigo-800 my-2">
-                            1, 2, 3, 4, 6, 8, 12, <strong class="text-rose-600 text-xl">24</strong>
-                        </div>
-                        <p class="text-slate-600">最大的那一個永遠都是數字本身喔！</p>
-                    `
+                    prompt: '請寫出 $18$ 所有因數中，<b>最大</b>的那一個數字是？（請填入阿拉伯數字）',
+                    answer: '18',
+                    hint: '任何一個正整數的最大因數，都是它自己本身。',
+                    explanation: '$18$ 的因數有 $1, 2, 3, 6, 9, 18$，最大的是 $18$。'
                 },
                 {
                     type: 'choice',
-                    prompt: "下列哪一個數字<strong>是 7 的倍數</strong>？",
-                    options: ["24", "35", "45", "52"],
-                    correctIndex: 1,
-                    explanation: "因為 $7 \\times 5 = 35$，所以 $35$ 是 $7$ 的倍數。",
-                    hint: "想一想九九乘法表中，$7$ 乘以多少會等於選項中的數字？",
-                    rescueHTML: `
-                        <p class="font-bold text-slate-700 mb-2">從小到大列出 $7$ 的倍數：</p>
-                        <div class="p-3 bg-white rounded-xl border border-amber-200 font-mono font-bold text-indigo-800">
-                            $7 \\times 1 = 7$、$7 \\times 2 = 14$、$7 \\times 3 = 21$、$7 \\times 4 = 28$、<strong class="text-rose-600">$7 \\times 5 = 35$</strong>
-                        </div>
-                    `
+                    prompt: '下列哪一個數字是 $7$ 的倍數？',
+                    options: ['$24$', '$35$', '$45$', '$54$'],
+                    answerIndex: 1,
+                    hint: '回想九九乘法表中，$7$ 乘以多少會出現下列數字？',
+                    explanation: '因為 $7 \\times 5 = 35$，所以 $35$ 是 $7$ 的倍數。'
                 },
                 {
                     type: 'input',
-                    prompt: "1 到 30 之間，<strong>8 的倍數中最大的是多少</strong>？（請輸入數字）",
-                    answer: "24",
-                    explanation: "$8 \\times 1 = 8$，$8 \\times 2 = 16$，$8 \\times 3 = 24$，$8 \\times 4 = 32$（超過 30 了），所以最大的是 $24$。",
-                    hint: "把 $8$ 的倍數依序乘出來：$8, 16, 24, 32 \\dots$，找出不超過 30 的最大數字。",
-                    rescueHTML: `
-                        <p class="font-bold text-slate-700">把 $8$ 的倍數一個一個算出來比對：</p>
-                        <ul class="list-disc pl-5 space-y-1 text-slate-700 mt-1">
-                            <li>$8 \\times 1 = 8$</li>
-                            <li>$8 \\times 2 = 16$</li>
-                            <li><strong class="text-rose-600">$8 \\times 3 = 24$</strong> （還在 30 以內！）</li>
-                            <li>$8 \\times 4 = 32$ （超過 30 囉！）</li>
-                        </ul>
-                    `
+                    prompt: '在 $1 \\sim 30$ 之間，$6$ 的倍數中<b>最大</b>的數字是多少？',
+                    answer: '30',
+                    hint: '計算 $6 \\times 1, 6 \\times 2, 6 \\times 3, 6 \\times 4, 6 \\times 5\\dots$',
+                    explanation: '$6 \\times 5 = 30$，剛好不超過 $30$，是 $1 \\sim 30$ 中最大的倍數。'
                 },
                 {
                     type: 'choice',
-                    prompt: "關於「因數與倍數」的敘述，下列哪一項是<strong>正確的</strong>？",
-                    options: [
-                        "任何大於 0 的整數，最小的因數都是 0",
-                        "一個數的倍數有無限多個",
-                        "12 的因數只有 2, 3, 4, 6",
-                        "5 的倍數只有 5, 10, 15, 20"
-                    ],
-                    correctIndex: 1,
-                    explanation: "因為整數可以一直乘以 $1, 2, 3, 4 \\dots$ 無限延伸下去，所以一個數的倍數有無限多個！",
-                    hint: "思考一下：一個數字可以乘以 $1, 2, 3, 4, 5 \\dots$ 到多大呢？",
-                    rescueHTML: `
-                        <p class="font-bold text-slate-700 mb-2">我們一起逐條檢查每個選項：</p>
-                        <ul class="list-disc pl-5 space-y-1 text-slate-700">
-                            <li>最小的因數永遠是 <strong>1</strong>（不能除以 0）。</li>
-                            <li>12 的因數還要加上 <strong>1 和 12</strong> 才完整。</li>
-                            <li>一個數可以無限往後乘，所以倍數有<strong class="text-emerald-700">無限多個</strong>！</li>
-                        </ul>
-                    `
+                    prompt: '關於因數與倍數的敘述，哪一個是 <b>正確</b> 的？',
+                    options: ['$0$ 是任何數的因數', '$1$ 是任何整數的因數', '一個數的倍數只有有限個', '最大的因數比自己還大'],
+                    answerIndex: 1,
+                    hint: '任何數字除以 $1$ 都會等於原來的數字且沒有餘數。',
+                    explanation: '任何整數都可以被 $1$ 整除，所以 $1$ 是所有整數的最小因數！'
                 },
                 {
                     type: 'choice',
-                    prompt: "在 1 到 20 的整數中，下列哪一個數字是<strong>質數</strong>？",
-                    options: ["9", "15", "17", "21"],
-                    correctIndex: 2,
-                    explanation: "因為 $17$ 只有 $1$ 和 $17$ 兩個因數，無法再拆成其他整數相乘，所以 $17$ 是質數（$9=3\\times3$、$15=3\\times5$、$21=3\\times7$ 都是合數）。",
-                    hint: "檢查每個數字除了 1 和自己之外，還能被誰整除？",
-                    rescueHTML: `
-                        <ul class="list-disc pl-5 space-y-1 text-slate-700">
-                            <li>$9 = 3 \\times 3$（有 3 個因數，是合數）</li>
-                            <li>$15 = 3 \\times 5$（有 4 個因數，是合數）</li>
-                            <li><strong class="text-emerald-700">$17 = 1 \\times 17$</strong>（只有 2 個因數，是質數！）</li>
-                        </ul>
-                    `
+                    prompt: '下列哪一個數字同時是 $2$ 的倍數，也是 $3$ 的倍數？',
+                    options: ['$14$', '$15$', '$18$', '$21$'],
+                    answerIndex: 2,
+                    hint: '$2$ 的倍數是偶數，再看哪個偶數能被 $3$ 整除（各位數字和為 $3$ 的倍數）。',
+                    explanation: '$18$ 是偶數（$2$ 的倍數），且 $1 + 8 = 9$ 是 $3$ 的倍數，所以 $18$ 同時是 $2$ 與 $3$ 的倍數。'
+                },
+                {
+                    type: 'input',
+                    prompt: '已知 $5 \\times 8 = 40$，那麼 $40$ 的所有因數中，共有幾個因數？（請填入數字）',
+                    answer: '8',
+                    hint: '用配對法列出所有因數：$1 \\times 40, 2 \\times 20, 4 \\times 10, 5 \\times 8$。',
+                    explanation: '$40$ 的因數有 $1, 2, 4, 5, 8, 10, 20, 40$，共有 $8$ 個。'
+                },
+                {
+                    type: 'choice',
+                    prompt: '在 $40 \\sim 50$ 的整數中，哪一個是 $9$ 的倍數？',
+                    options: ['$42$', '$45$', '$48$', '$49$'],
+                    answerIndex: 1,
+                    hint: '背誦 $9$ 的乘法表：$9 \\times 4 = 36, 9 \\times 5 = ?$',
+                    explanation: '$9 \\times 5 = 45$，且 $45$ 介於 $40 \\sim 50$ 之間。'
+                },
+                {
+                    type: 'choice',
+                    prompt: '下列哪一個數字 <b>是質數</b>？',
+                    options: ['$1$', '$9$', '$15$', '$17$'],
+                    answerIndex: 3,
+                    hint: '質數「只有 $1$ 和自己」兩個因數；注意 $1$ 既不是質數也不是合數喔！',
+                    explanation: '$17$ 只有 $1$ 和 $17$ 兩個因數，是質數；$9 = 3 \\times 3$、$15 = 3 \\times 5$ 是合數；$1$ 既不是質數也不是合數。'
+                },
+                {
+                    type: 'choice',
+                    prompt: '把 $30$ 做「質因數分解」，正確的寫法是哪一個？',
+                    options: ['$5 \\times 6$', '$2 \\times 15$', '$2 \\times 3 \\times 5$', '$1 \\times 2 \\times 3 \\times 5$'],
+                    answerIndex: 2,
+                    hint: '質因數分解的每一個數字都必須是「質數」（$1$、$6$、$15$ 都不是質數）。',
+                    explanation: '$30 = 2 \\times 3 \\times 5$，三個數字全部都是質數，且由小到大排列。'
                 }
             ],
             2: [
                 {
                     type: 'input',
-                    prompt: "請計算 <strong>18 與 24 的最大公因數</strong>是多少？（請輸入數字）",
-                    answer: "6",
-                    explanation: "$18$ 的因數有 $1, 2, 3, 6, 9, 18$；$24$ 的因數有 $1, 2, 3, 4, 6, 8, 12, 24$，兩者最大的公因數為 $6$。",
-                    hint: "使用短除法！先用 $2$ 除，再用 $3$ 除，把左邊的數字相乘！",
-                    rescueHTML: `
-                        <div class="flex flex-col items-center">
-                            ${generateShortDivisionHTML(18, 24, false)}
-                            <p class="mt-3 font-bold text-indigo-800">把左邊的公因數相乘：$2 \\times 3 = \\mathbf{6}$</p>
-                        </div>
-                    `
+                    prompt: '請計算 $12$ 與 $18$ 的 <b>最大公因數</b> 是多少？',
+                    answer: '6',
+                    hint: '找出 $12$ 的因數 $(1, 2, 3, 4, 6, 12)$ 與 $18$ 的因數 $(1, 2, 3, 6, 9, 18)$，找出最大共同的。',
+                    explanation: '利用短除法共同除以 $2$ 和 $3$，$2 \\times 3 = 6$。',
+                    nums: [12, 18],
+                    isLcm: false
                 },
                 {
                     type: 'choice',
-                    prompt: "下列哪一個數字<strong>是 16 與 24 的公因數</strong>？",
-                    options: ["3", "6", "8", "12"],
-                    correctIndex: 2,
-                    explanation: "$16 \\div 8 = 2$ 且 $24 \\div 8 = 3$，$8$ 同時是 $16$ 與 $24$ 的因數，所以 $8$ 是它們的公因數。",
-                    hint: "把選項帶入看看，哪個數字可以同時整除 $16$ 和 $24$？",
-                    rescueHTML: `
-                        <p class="font-bold text-slate-700 mb-2">列出兩數的因數比對：</p>
-                        <div class="bg-white p-3 rounded-xl border border-amber-200 space-y-1 text-slate-700">
-                            <div>$16$ 的因數：1, 2, 4, <strong class="text-rose-600">8</strong>, 16</div>
-                            <div>$24$ 的因數：1, 2, 3, 4, 6, <strong class="text-rose-600">8</strong>, 12, 24</div>
-                        </div>
-                    `
+                    prompt: '$16$ 與 $24$ 的公因數中，<b>沒有</b> 下列哪一個數字？',
+                    options: ['$2$', '$4$', '$6$', '$8$'],
+                    answerIndex: 2,
+                    hint: '檢查 $16$ 能否被 $6$ 整除？',
+                    explanation: '$16 \\div 6 = 2 \\dots 4$ 無法整除，所以 $6$ 不是 $16$ 與 $24$ 的公因數。',
+                    nums: [16, 24],
+                    isLcm: false
                 },
                 {
                     type: 'input',
-                    prompt: "請計算 <strong>20 與 30 的最大公因數</strong>是多少？（請輸入數字）",
-                    answer: "10",
-                    explanation: "用短除法先用 $2$ 除得 $10, 15$，再用 $5$ 除得 $2, 3$，左側相乘 $2 \\times 5 = 10$。",
-                    hint: "$20$ 和 $30$ 的個位數都是 $0$，可以先用質因數 $2$ 和 $5$ 來短除！",
-                    rescueHTML: `
-                        <div class="flex flex-col items-center">
-                            ${generateShortDivisionHTML(20, 30, false)}
-                            <p class="mt-3 font-bold text-indigo-800">左邊除數相乘：$2 \\times 5 = \\mathbf{10}$</p>
-                        </div>
-                    `
+                    prompt: '使用短除法算算看，$20$ 與 $30$ 的 <b>最大公因數</b> 是多少？',
+                    answer: '10',
+                    hint: '$20$ 與 $30$ 都能同時被 $2$ 和 $5$ 整除。',
+                    explanation: '$20$ 與 $30$ 共同質因數有 $2$ 和 $5$，$2 \\times 5 = 10$。',
+                    nums: [20, 30],
+                    isLcm: false
                 },
                 {
                     type: 'choice',
-                    prompt: "<strong>15 與 25 的最大公因數</strong>是多少？",
-                    options: ["1", "3", "5", "15"],
-                    correctIndex: 2,
-                    explanation: "$15$ 和 $25$ 共同擁有的最大因數是 $5$（$15 = 5 \\times 3$，$25 = 5 \\times 5$）。",
-                    hint: "觀察 $15$ 和 $25$ 都可以被哪個數字整除？",
-                    rescueHTML: `
-                        <div class="flex flex-col items-center">
-                            ${generateShortDivisionHTML(15, 25, false)}
-                            <p class="mt-3 font-bold text-indigo-800">只有一個共同質因數，最大公因數就是 $\\mathbf{5}$！</p>
-                        </div>
-                    `
+                    prompt: '下列哪一組數字的最大公因數是 $1$（即兩數互質）？',
+                    options: ['$6$ 和 $9$', '$8$ 和 $12$', '$9$ 和 $10$', '$14$ 和 $21$'],
+                    answerIndex: 2,
+                    hint: '兩數除了 $1$ 以外，沒有其他共同的質因數。',
+                    explanation: '$9$ 的因數有 $1, 3, 9$；$10$ 的因數有 $1, 2, 5, 10$，它們的公因數只有 $1$！'
+                },
+                {
+                    type: 'input',
+                    prompt: '請計算 $24$ 與 $36$ 的 <b>最大公因數</b> 是多少？',
+                    answer: '12',
+                    hint: '嘗試用 $2, 2, 3$ 進行短除法。',
+                    explanation: '短除法左側公因數為 $2, 2, 3$，乘積 $2 \\times 2 \\times 3 = 12$。',
+                    nums: [24, 36],
+                    isLcm: false
                 },
                 {
                     type: 'choice',
-                    prompt: "已知 $A = 2^3 \\times 3^2$，$B = 2^2 \\times 3^3 \\times 5$，請問 $A$ 與 $B$ 的<strong>最大公因數</strong>為何？（7上標準分解式題型）",
-                    options: ["$2^2 \\times 3^2$", "$2^3 \\times 3^3$", "$2^2 \\times 3^2 \\times 5$", "$2^3 \\times 3^3 \\times 5$"],
-                    correctIndex: 0,
-                    explanation: "利用標準分解式求最大公因數：只取「兩者共同擁有」的質因數（2 和 3），且次方取「較小」的，因此為 $2^2 \\times 3^2$。",
-                    hint: "口訣：最大公因數「取共同底數，次方取小」！（5 只有 B 有，不能取喔）",
-                    rescueHTML: `
-                        <p class="font-bold text-slate-700">比較相同底數的次方大小：</p>
-                        <ul class="list-disc pl-5 space-y-1 text-slate-700 mt-1">
-                            <li>底數 $2$：$2^3$ 與 $2^2$ 共同擁有，取較小次方 $\\mathbf{2^2}$</li>
-                            <li>底數 $3$：$3^2$ 與 $3^3$ 共同擁有，取較小次方 $\\mathbf{3^2}$</li>
-                            <li>底數 $5$：只有 $B$ 有，$A$ 沒有，所以不取！</li>
-                        </ul>
-                    `
+                    prompt: '$18$ 與 $27$ 的最大公因數是多少？',
+                    options: ['$3$', '$6$', '$9$', '$18$'],
+                    answerIndex: 2,
+                    hint: '$18 = 2 \\times 9$，$27 = 3 \\times 9$。',
+                    explanation: '兩者都能被 $9$ 整除，且剩餘商為 $2$ 與 $3$ 已互質，故最大公因數為 $9$。',
+                    nums: [18, 27],
+                    isLcm: false
+                },
+                {
+                    type: 'input',
+                    prompt: '已知 $28$ 與 $42$ 的最大公因數為 $X$，請問 $X$ 是多少？',
+                    answer: '14',
+                    hint: '共同的質因數為 $2$ 和 $7$。',
+                    explanation: '短除法先除以 $2$ 得 $14, 21$，再除以 $7$ 得 $2, 3$，所以 $2 \\times 7 = 14$。',
+                    nums: [28, 42],
+                    isLcm: false
+                },
+                {
+                    type: 'choice',
+                    prompt: '$15$ 與 $25$ 共有幾個公因數？',
+                    options: ['$1$ 個', '$2$ 個', '$3$ 個', '$4$ 個'],
+                    answerIndex: 1,
+                    hint: '先求出最大公因數，再找最大公因數的所有因數。',
+                    explanation: '最大公因數為 $5$，公因數有 $1$ 和 $5$，共有 $2$ 個。',
+                    nums: [15, 25],
+                    isLcm: false
+                },
+                {
+                    type: 'choice',
+                    prompt: '（國一標準分解式）已知 $A = 2^3 \\times 3^2$，$B = 2^2 \\times 3^3 \\times 5$，則 $A$ 與 $B$ 的<b>最大公因數</b>為何？',
+                    options: ['$2^2 \\times 3^2$', '$2^3 \\times 3^3$', '$2^2 \\times 3^2 \\times 5$', '$2 \\times 3$'],
+                    answerIndex: 0,
+                    hint: '標準分解式求最大公因數口訣：「找兩邊都有的質因數，次方取較小的」。',
+                    explanation: '兩邊共同擁有的質因數為 $2$ 與 $3$，次方各自取較小者：$2^2$ 與 $3^2$，故最大公因數為 $2^2 \\times 3^2$。'
                 }
             ],
             3: [
                 {
                     type: 'input',
-                    prompt: "請計算 <strong>6 與 8 的最小公倍數</strong>是多少？（請輸入數字）",
-                    answer: "24",
-                    explanation: "$6$ 的倍數有 $6, 12, 18, 24, 30 \\dots$；$8$ 的倍數有 $8, 16, 24, 32 \\dots$，第一個共同倍數是 $24$。",
-                    hint: "用短除法！先用 $2$ 除得 $3, 4$，再把 $2 \\times 3 \\times 4$ 全部乘起來！",
-                    rescueHTML: `
-                        <div class="flex flex-col items-center">
-                            ${generateShortDivisionHTML(6, 8, true)}
-                            <p class="mt-3 font-bold text-teal-800">左邊與底部全部相乘：$2 \\times 3 \\times 4 = \\mathbf{24}$</p>
-                        </div>
-                    `
+                    prompt: '請計算 $6$ 與 $8$ 的 <b>最小公倍數</b> 是多少？',
+                    answer: '24',
+                    hint: '列出 $6$ 的倍數 $(6, 12, 18, 24\\dots)$ 和 $8$ 的倍數 $(8, 16, 24\\dots)$。',
+                    explanation: '短除法除以 $2$ 得商 $3$ 與 $4$，乘積 $2 \\times 3 \\times 4 = 24$。',
+                    nums: [6, 8],
+                    isLcm: true
                 },
                 {
                     type: 'choice',
-                    prompt: "下列哪一個數字<strong>是 4 與 6 的公倍數</strong>？",
-                    options: ["10", "16", "24", "30"],
-                    correctIndex: 2,
-                    explanation: "$24 \\div 4 = 6$ 且 $24 \\div 6 = 4$，所以 $24$ 同時是 $4$ 與 $6$ 的倍數。",
-                    hint: "看看哪一個選項可以同時被 $4$ 和 $6$ 整除？",
-                    rescueHTML: `
-                        <p class="font-bold text-slate-700 mb-2">列出兩數的倍數：</p>
-                        <div class="bg-white p-3 rounded-xl border border-amber-200 space-y-1 text-slate-700">
-                            <div>$4$ 的倍數：4, 8, <strong class="text-rose-600">12</strong>, 16, 20, <strong class="text-rose-600">24</strong>...</div>
-                            <div>$6$ 的倍數：6, <strong class="text-rose-600">12</strong>, 18, <strong class="text-rose-600">24</strong>, 30...</div>
-                        </div>
-                    `
+                    prompt: '下列哪一個數字是 $4$ 與 $10$ 的公倍數？',
+                    options: ['$10$', '$14$', '$20$', '$30$'],
+                    answerIndex: 2,
+                    hint: '必須同時能夠被 $4$ 整除，也能夠被 $10$ 整除。',
+                    explanation: '$20 \\div 4 = 5$ 且 $20 \\div 10 = 2$，它是 $4$ 和 $10$ 的最小公倍數。',
+                    nums: [4, 10],
+                    isLcm: true
                 },
                 {
                     type: 'input',
-                    prompt: "請計算 <strong>9 與 12 的最小公倍數</strong>是多少？（請輸入數字）",
-                    answer: "36",
-                    explanation: "用短除法先用 $3$ 除得 $3, 4$，將左側與下方數字全部相乘：$3 \\times 3 \\times 4 = 36$。",
-                    hint: "$9$ 與 $12$ 可以用 $3$ 進行短除，算算看 $3 \\times 3 \\times 4$ 是多少？",
-                    rescueHTML: `
-                        <div class="flex flex-col items-center">
-                            ${generateShortDivisionHTML(9, 12, true)}
-                            <p class="mt-3 font-bold text-teal-800">L 型全部相乘：$3 \\times 3 \\times 4 = \\mathbf{36}$</p>
-                        </div>
-                    `
+                    prompt: '請計算 $9$ 與 $12$ 的 <b>最小公倍數</b> 是多少？',
+                    answer: '36',
+                    hint: '短除法共同除以 $3$ 後，留下來的數是 $3$ 和 $4$。',
+                    explanation: '短除法算式為 $3 \\times 3 \\times 4 = 36$。',
+                    nums: [9, 12],
+                    isLcm: true
                 },
                 {
                     type: 'choice',
-                    prompt: "<strong>10 與 15 的最小公倍數</strong>是多少？",
-                    options: ["5", "25", "30", "150"],
-                    correctIndex: 2,
-                    explanation: "$10$ 的倍數：$10, 20, 30 \\dots$；$15$ 的倍數：$15, 30, 45 \\dots$，最小公倍數是 $30$。",
-                    hint: "注意別直接把 $10 \\times 15 = 150$ 喔！先用短除法除以 $5$ 看看！",
-                    rescueHTML: `
-                        <div class="flex flex-col items-center">
-                            ${generateShortDivisionHTML(10, 15, true)}
-                            <p class="mt-3 font-bold text-teal-800">L 型全部相乘：$5 \\times 2 \\times 3 = \\mathbf{30}$</p>
-                        </div>
-                    `
+                    prompt: '$5$ 與 $7$ 的最小公倍數是多少？',
+                    options: ['$12$', '$25$', '$35$', '$70$'],
+                    answerIndex: 2,
+                    hint: '兩數互質時，最小公倍數就是兩數直接相乘。',
+                    explanation: '$5$ 與 $7$ 互質，最小公倍數為 $5 \\times 7 = 35$。'
+                },
+                {
+                    type: 'input',
+                    prompt: '請計算 $12$ 與 $15$ 的 <b>最小公倍數</b> 是多少？',
+                    answer: '60',
+                    hint: '共同的因數是 $3$，商分別是 $4$ 和 $5$。',
+                    explanation: '短除法：$3 \\times 4 \\times 5 = 60$。',
+                    nums: [12, 15],
+                    isLcm: true
                 },
                 {
                     type: 'choice',
-                    prompt: "已知 $A = 2^2 \\times 3^3$，$B = 2^3 \\times 3 \\times 7$，請問 $A$ 與 $B$ 的<strong>最小公倍數</strong>為何？（7上標準分解式題型）",
-                    options: ["$2^2 \\times 3$", "$2^3 \\times 3^3$", "$2^3 \\times 3^3 \\times 7$", "$2^2 \\times 3 \\times 7$"],
-                    correctIndex: 2,
-                    explanation: "利用標準分解式求最小公倍數：所有出現過的質因數（2、3、7）全部都要取，且次方取「較大」的，因此為 $2^3 \\times 3^3 \\times 7$。",
-                    hint: "口訣：最小公倍數「所有底數都要取，次方取大」！",
-                    rescueHTML: `
-                        <p class="font-bold text-slate-700">比較所有質因數底數的最大次方：</p>
-                        <ul class="list-disc pl-5 space-y-1 text-slate-700 mt-1">
-                            <li>底數 $2$：$2^2$ 與 $2^3$ 取較大次方 $\\mathbf{2^3}$</li>
-                            <li>底數 $3$：$3^3$ 與 $3^1$ 取較大次方 $\\mathbf{3^3}$</li>
-                            <li>底數 $7$：只有 $B$ 有，公倍數必須包含所有因數，取 $\\mathbf{7}$</li>
-                        </ul>
-                    `
+                    prompt: '如果兩個數是 $6$ 和 $12$，那麼它們的最小公倍數是？',
+                    options: ['$2$', '$6$', '$12$', '$72$'],
+                    answerIndex: 2,
+                    hint: '$12$ 本身就是 $6$ 的倍數喔！',
+                    explanation: '大數是小數的倍數時，大數 ($12$) 就是最小公倍數！',
+                    nums: [6, 12],
+                    isLcm: true
+                },
+                {
+                    type: 'input',
+                    prompt: '$8$ 與 $10$ 的公倍數中，最接近 $100$ 但小於 $100$ 的數字是多少？',
+                    answer: '80',
+                    hint: '先算出最小公倍數是 $40$，再看 $40$ 的倍數。',
+                    explanation: '最小公倍數為 $40$，公倍數有 $40, 80, 120\\dots$ 小於 $100$ 最大的是 $80$。',
+                    nums: [8, 10],
+                    isLcm: true
+                },
+                {
+                    type: 'choice',
+                    prompt: '$10$ 與 $15$ 的最小公倍數是多少？',
+                    options: ['$15$', '$30$', '$45$', '$150$'],
+                    answerIndex: 1,
+                    hint: '$15 \\times 2 = 30$，$30$ 也是 $10$ 的倍數。',
+                    explanation: '短除法除以 $5$ 得 $2, 3$，乘積 $5 \\times 2 \\times 3 = 30$。',
+                    nums: [10, 15],
+                    isLcm: true
+                },
+                {
+                    type: 'choice',
+                    prompt: '（國一標準分解式）已知 $A = 2^2 \\times 3 \\times 5$，$B = 2^3 \\times 3^2$，則 $A$ 與 $B$ 的<b>最小公倍數</b>為何？',
+                    options: ['$2^2 \\times 3$', '$2^3 \\times 3^2$', '$2^3 \\times 3^2 \\times 5$', '$2^5 \\times 3^3 \\times 5$'],
+                    answerIndex: 2,
+                    hint: '標準分解式求最小公倍數口訣：「所有出現過的質因數全都要，次方取較大的」。',
+                    explanation: '出現過的底數有 $2, 3, 5$，次方各自取較大者：$2^3$、$3^2$、$5^1$，故最小公倍數為 $2^3 \\times 3^2 \\times 5$。'
                 }
             ],
             4: [
                 {
                     type: 'input',
-                    prompt: "老師買了 <strong>24 顆蘋果</strong>和 <strong>36 顆橘子</strong>，要平分裝進禮盒裡，每個禮盒裡的蘋果一樣多、橘子也一樣多，<strong>最多可以裝成幾盒</strong>？（請輸入數字）",
-                    answer: "12",
-                    explanation: "要平分裝成「最多盒」，就是在求 $24$ 與 $36$ 的<strong>最大公因數</strong>。用短除法可得 $2 \\times 2 \\times 3 = 12$ 盒。",
-                    hint: "關鍵字「平分」、「最多幾盒」 $\\rightarrow$ 這是在求「最大公因數」喔！",
-                    rescueHTML: `
-                        <div class="flex flex-col items-center">
-                            <p class="font-bold text-slate-700 mb-2">求 24 與 36 的最大公因數：</p>
-                            ${generateShortDivisionHTML(24, 36, false)}
-                            <p class="mt-3 font-bold text-indigo-800">左側公因數相乘：$2 \\times 2 \\times 3 = \\mathbf{12}$ 盒</p>
-                        </div>
-                    `
+                    prompt: '【分糖果】老師買了 $24$ 顆草莓糖和 $36$ 顆檸檬糖，要平均分裝到幾個禮盒中，每個禮盒裡的草莓糖一樣多、檸檬糖也一樣多，且全部裝完不剩下。請問 <b>最多</b> 可以分裝成幾個禮盒？',
+                    answer: '12',
+                    hint: '「平分、不剩下、最多」代表我們要尋找 $24$ 與 $36$ 的最大公因數！',
+                    explanation: '$24$ 與 $36$ 的最大公因數為 $12$，最多可分裝成 $12$ 個禮盒（每盒有 $2$ 顆草莓糖和 $3$ 顆檸檬糖）。',
+                    nums: [24, 36],
+                    isLcm: false
                 },
                 {
                     type: 'input',
-                    prompt: "公車 1 號每 <strong>12 分鐘</strong>發一班車，公車 2 號每 <strong>18 分鐘</strong>發一班車。早上 8:00 兩車同時發車後，<strong>至少要經過幾分鐘</strong>才會再次同時發車？（請輸入數字）",
-                    answer: "36",
-                    explanation: "同時發車的時間點是兩者發車間隔的<strong>最小公倍數</strong>。求 $12$ 與 $18$ 的最小公倍數為 $36$ 分鐘。",
-                    hint: "關鍵字「同時發車」、「再次相遇」 $\\rightarrow$ 這是在求「最小公倍數」喔！",
-                    rescueHTML: `
-                        <div class="flex flex-col items-center">
-                            <p class="font-bold text-slate-700 mb-2">求 12 與 18 的最小公倍數：</p>
-                            ${generateShortDivisionHTML(12, 18, true)}
-                            <p class="mt-3 font-bold text-teal-800">L 型全部相乘：$2 \\times 3 \\times 2 \\times 3 = \\mathbf{36}$ 分鐘</p>
-                        </div>
-                    `
+                    prompt: '【公車發車】藍線公車每 $10$ 分鐘發一班車，紅線公車每 $15$ 分鐘發一班車。早上 $8:00$ 兩班公車同時發車後，下一次同時發車是在幾分鐘後？',
+                    answer: '30',
+                    hint: '「同時再次相遇」是在尋找時間的「最小公倍數」！',
+                    explanation: '$10$ 與 $15$ 的最小公倍數是 $30$，所以 $30$ 分鐘後（早上 $8:30$）兩班車會再次同時發車。',
+                    nums: [10, 15],
+                    isLcm: true
+                },
+                {
+                    type: 'input',
+                    prompt: '【鋪地磚】有一張長 $18$ 公分、寬 $12$ 公分的長方形紙張，想要剪成大小相同且邊長為整數的正方形紙片，且剛好剪完沒有剩餘。正方形的邊長 <b>最大</b> 是幾公分？',
+                    answer: '6',
+                    hint: '要能同時整除長 $18$ 和寬 $12$，需計算 $18$ 與 $12$ 的最大公因數。',
+                    explanation: '$18$ 與 $12$ 的最大公因數為 $6$，正方形邊長最大是 $6$ 公分。',
+                    nums: [18, 12],
+                    isLcm: false
+                },
+                {
+                    type: 'input',
+                    prompt: '【排積木】用長 $8$ 公分、寬 $6$ 公分的長方形卡片，同方向拼成一個實心的正方形，請問拼成的正方形 <b>邊長最小</b> 是幾公分？',
+                    answer: '24',
+                    hint: '將卡片拼成更大的正方形，需要尋找邊長 $8$ 與 $6$ 的「最小公倍數」。',
+                    explanation: '$8$ 與 $6$ 的最小公倍數是 $24$，最小能拼出邊長為 $24$ 公分的正方形。',
+                    nums: [8, 6],
+                    isLcm: true
                 },
                 {
                     type: 'choice',
-                    prompt: "用長 <strong>8 公分</strong>、寬 <strong>6 公分</strong>的長方形磁磚，要拼成一個<strong>最小的正方形</strong>，請問這個正方形的邊長是多少公分？",
-                    options: ["14 公分", "24 公分", "36 公分", "48 公分"],
-                    correctIndex: 1,
-                    explanation: "正方形的四條邊一樣長，所以邊長必須是 $8$ 和 $6$ 的<strong>最小公倍數</strong>，計算可得 $24$ 公分。",
-                    hint: "用小磁磚「向外拼成」更大的正方形 $\\rightarrow$ 邊長要找 $8$ 和 $6$ 的「最小公倍數」！",
-                    rescueHTML: `
-                        <div class="flex flex-col items-center">
-                            <p class="font-bold text-slate-700 mb-2">求 8 與 6 的最小公倍數：</p>
-                            ${generateShortDivisionHTML(8, 6, true)}
-                            <p class="mt-3 font-bold text-teal-800">L 型全部相乘：$2 \\times 4 \\times 3 = \\mathbf{24}$ 公分</p>
-                        </div>
-                    `
+                    prompt: '【童軍分組】六年級男生有 $30$ 人，女生有 $25$ 人，男女混合分組活動，每組男生人數一樣多，每組女生人數也一樣多。最多可以分成幾組？',
+                    options: ['$3$ 組', '$5$ 組', '$10$ 組', '$15$ 組'],
+                    answerIndex: 1,
+                    hint: '組數必須能同時整除 $30$ 和 $25$，尋找它們的最大公因數。',
+                    explanation: '$30$ 與 $25$ 的最大公因數是 $5$，最多可以分成 $5$ 組（每組有 $6$ 男 $5$ 女）。',
+                    nums: [30, 25],
+                    isLcm: false
                 },
                 {
                     type: 'input',
-                    prompt: "一張長 <strong>30 公分</strong>、寬 <strong>20 公分</strong>的長方形色紙，要剪成數個大小相同且最大的正方形（不能有剩餘），請問<strong>正方形的邊長最大是多少公分</strong>？（請輸入數字）",
-                    answer: "10",
-                    explanation: "把大色紙「向內切割」成正方形且不剩餘，正方形邊長必須是 $30$ 與 $20$ 的<strong>最大公因數</strong>，為 $10$ 公分。",
-                    hint: "把大色紙「向內裁剪」成小正方形 $\\rightarrow$ 邊長要找 $30$ 和 $20$ 的「最大公因數」！",
-                    rescueHTML: `
-                        <div class="flex flex-col items-center">
-                            <p class="font-bold text-slate-700 mb-2">求 30 與 20 的最大公因數：</p>
-                            ${generateShortDivisionHTML(30, 20, false)}
-                            <p class="mt-3 font-bold text-indigo-800">左側公因數相乘：$2 \\times 5 = \\mathbf{10}$ 公分</p>
-                        </div>
-                    `
+                    prompt: '【跑步相遇】爸爸跑操場一圈要 $4$ 分鐘，小明跑一圈要 $6$ 分鐘。兩人同時從起點出發，最快幾分鐘後兩人在起點再次相遇？',
+                    answer: '12',
+                    hint: '計算兩人時間 $4$ 與 $6$ 的最小公倍數。',
+                    explanation: '$4$ 與 $6$ 的最小公倍數是 $12$，$12$ 分鐘後兩人會同時回到起點。',
+                    nums: [4, 6],
+                    isLcm: true
+                },
+                {
+                    type: 'choice',
+                    prompt: '【花朵包裝】花店有 $24$ 朵紅玫瑰和 $32$ 朵白百合，想綁成一樣的花束且全部用完。下列哪一個 <b>不可能</b> 是綁出的花束數量？',
+                    options: ['$2$ 束', '$4$ 束', '$6$ 束', '$8$ 束'],
+                    answerIndex: 2,
+                    hint: '花束數量必須是 $24$ 和 $32$ 的公因數。',
+                    explanation: '$24$ 與 $32$ 的公因數有 $1, 2, 4, 8$，不包含 $6$（$32$ 無法被 $6$ 整除）。',
+                    nums: [24, 32],
+                    isLcm: false
                 },
                 {
                     type: 'input',
-                    prompt: "一袋糖果數量在 <strong>40 到 50 顆之間</strong>，如果每 6 顆裝一盒或每 8 顆裝一盒都<strong>剛好分完沒有剩下</strong>，請問這袋糖果有幾顆？（請輸入數字）",
-                    answer: "48",
-                    explanation: "糖果數量既是 $6$ 的倍數，也是 $8$ 的倍數（公倍數）。$6$ 和 $8$ 的最小公倍數是 $24$，下一個公倍數是 $24 \\times 2 = 48$，剛好落在 40 到 50 之間！",
-                    hint: "先求出 $6$ 與 $8$ 的最小公倍數 $24$，再乘以 $2$ 倍找出介於 $40 \\sim 50$ 的數字！",
-                    rescueHTML: `
-                        <p class="font-bold text-slate-700 mb-2">先找 $6$ 和 $8$ 的公倍數：</p>
-                        <div class="bg-white p-3 rounded-xl border border-amber-200 text-slate-700 font-bold space-y-1">
-                            <div>最小公倍數：$24$ （不在 40~50 之間）</div>
-                            <div>第 2 個公倍數：$24 \\times 2 = \\mathbf{48}$ （剛好在 40~50 之間！）</div>
-                        </div>
-                    `
+                    prompt: '【值班排程】護理師小美每 $4$ 天值班一次，小華每 $7$ 天值班一次。今天兩人剛好一起值班，下次兩人同一天值班是在幾天後？',
+                    answer: '28',
+                    hint: '$4$ 與 $7$ 互質，計算兩數的最小公倍數。',
+                    explanation: '$4$ 與 $7$ 的最小公倍數是 $4 \\times 7 = 28$，下次一起值班在 $28$ 天後。',
+                    nums: [4, 7],
+                    isLcm: true
                 }
             ]
         };
 
         function startQuizStage(stageNum) {
             gameState.currentStage = stageNum;
-            gameState.lastPrompt = '';
-            document.getElementById('quizStageSelectScreen').classList.add('hidden');
-            document.getElementById('activeQuizArea').classList.remove('hidden');
+            
+            const selectScreen = document.getElementById('quizStageSelectScreen');
+            const activeArea = document.getElementById('activeQuizArea');
+            const stageBadge = document.getElementById('currentStageBadge');
+
+            if (selectScreen) selectScreen.classList.add('hidden');
+            if (activeArea) activeArea.classList.remove('hidden');
 
             const stageNames = {
-                1: "關卡 1：因倍數",
-                2: "關卡 2：公因數與最大公因數",
-                3: "關卡 3：公倍數與最小公倍數",
-                4: "關卡 4：生活應用大挑戰"
+                1: "關卡 1：因倍數基礎",
+                2: "關卡 2：最大公因數",
+                3: "關卡 3：最小公倍數",
+                4: "關卡 4：生活應用題"
             };
-            document.getElementById('currentStageBadge').innerText = stageNames[stageNum];
-            loadRandomQuestion();
+            if (stageBadge) {
+                stageBadge.innerText = stageNames[stageNum] || `關卡 ${stageNum}`;
+            }
+
+            generateRandomQuestion(stageNum);
         }
 
         function exitQuizToStageSelect() {
-            const stageSelect = document.getElementById('quizStageSelectScreen');
+            const selectScreen = document.getElementById('quizStageSelectScreen');
             const activeArea = document.getElementById('activeQuizArea');
-            if (stageSelect) stageSelect.classList.remove('hidden');
+
             if (activeArea) activeArea.classList.add('hidden');
-            gameState.currentQuestion = null;
+            if (selectScreen) selectScreen.classList.remove('hidden');
+
+            updateGamificationUI();
         }
 
-        function loadRandomQuestion() {
-            const stageQuestions = QUESTION_BANK[gameState.currentStage];
-            if (!stageQuestions || stageQuestions.length === 0) return;
-
-            let candidateQuestions = stageQuestions;
-            if (stageQuestions.length > 1 && gameState.lastPrompt) {
-                candidateQuestions = stageQuestions.filter(q => q.prompt !== gameState.lastPrompt);
+        function generateRandomQuestion(stageNum) {
+            const pool = QUESTION_BANK[stageNum] || QUESTION_BANK[1];
+            
+            let candidate = pool[Math.floor(Math.random() * pool.length)];
+            let attempts = 0;
+            while (pool.length > 1 && candidate.prompt === gameState.lastPrompt && attempts < 10) {
+                candidate = pool[Math.floor(Math.random() * pool.length)];
+                attempts++;
             }
 
-            const chosen = candidateQuestions[Math.floor(Math.random() * candidateQuestions.length)];
-            gameState.currentQuestion = chosen;
-            gameState.lastPrompt = chosen.prompt;
+            gameState.currentQuestion = candidate;
+            gameState.lastPrompt = candidate.prompt;
             gameState.selectedOptionIndex = null;
             gameState.currentWrongCount = 0;
 
             const qContainer = document.getElementById('quizQuestionContainer');
-            const aArea = document.getElementById('quizAnswerArea');
-            const feedbackBox = document.getElementById('quizFeedbackBox');
-            const actionContainer = document.getElementById('quizActionContainer');
+            if (qContainer) {
+                qContainer.innerHTML = candidate.prompt;
+            }
 
             const rescueCard = document.getElementById('quizRescueCard');
-            const btnRescueText = document.getElementById('btnQuizRescueText');
-            const rescueContent = document.getElementById('quizRescueContent');
+            const rescueText = document.getElementById('btnQuizRescueText');
             if (rescueCard) rescueCard.classList.add('hidden');
-            if (btnRescueText) btnRescueText.innerText = '💡 需要提示救援嗎？（點擊展開短除法步驟圖解）';
-            if (rescueContent) rescueContent.innerHTML = chosen.rescueHTML || '觀察兩數的因倍數關係再算算看喔！';
+            if (rescueText) rescueText.innerText = '💡 需要提示救援嗎？（點擊展開短除法步驟圖解）';
 
-            feedbackBox.classList.add('hidden');
-            actionContainer.innerHTML = `
-                <button id="btnSubmitAnswer" onclick="submitCurrentAnswer()" class="w-full py-4 bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-extrabold rounded-2xl shadow-lg hover:shadow-indigo-300 hover:opacity-95 active:scale-98 transition-all text-lg cursor-pointer">
-                    提交答案
-                </button>
-            `;
+            const feedbackBox = document.getElementById('quizFeedbackBox');
+            if (feedbackBox) {
+                feedbackBox.classList.add('hidden');
+                feedbackBox.innerHTML = '';
+            }
 
-            qContainer.innerHTML = chosen.prompt;
+            const actionContainer = document.getElementById('quizActionContainer');
+            if (actionContainer) {
+                actionContainer.innerHTML = `
+                    <button id="btnSubmitAnswer" onclick="submitCurrentAnswer()" class="w-full py-4 bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-extrabold rounded-2xl shadow-lg hover:shadow-indigo-300 hover:opacity-95 active:scale-98 transition-all text-lg cursor-pointer">
+                        提交答案
+                    </button>
+                `;
+            }
 
-            if (chosen.type === 'choice') {
+            const answerArea = document.getElementById('quizAnswerArea');
+            if (!answerArea) return;
+
+            if (candidate.type === 'choice') {
                 const letters = ['A', 'B', 'C', 'D'];
-                let optHTML = '<div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">';
-                chosen.options.forEach((optText, idx) => {
-                    optHTML += `
-                        <button onclick="selectChoiceOption(${idx})" id="quiz-opt-btn-${idx}" class="quiz-option-btn p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-indigo-400 hover:bg-indigo-50/40 text-left font-bold text-slate-700 text-lg transition-all flex items-center gap-3.5 cursor-pointer shadow-sm">
-                            <span class="w-9 h-9 rounded-xl bg-slate-100 text-slate-600 font-extrabold flex items-center justify-center shrink-0 border border-slate-200 opt-letter">${letters[idx]}</span>
-                            <span class="flex-1">${optText}</span>
+                let optionsHTML = '<div class="grid grid-cols-1 md:grid-cols-2 gap-3">';
+                candidate.options.forEach((opt, idx) => {
+                    optionsHTML += `
+                        <button onclick="selectChoiceOption(${idx})" id="opt-btn-${idx}" 
+                            class="quiz-option-btn p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-indigo-400 hover:bg-indigo-50/40 text-left flex items-center gap-3 font-bold text-slate-700 transition-all cursor-pointer shadow-sm">
+                            <span class="w-8 h-8 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center font-black text-sm shrink-0">${letters[idx]}</span>
+                            <span class="text-lg">${opt}</span>
                         </button>
                     `;
                 });
-                optHTML += '</div>';
-                aArea.innerHTML = optHTML;
+                optionsHTML += '</div>';
+                answerArea.innerHTML = optionsHTML;
             } else {
-                aArea.innerHTML = `
-                    <div class="space-y-2">
-                        <label class="text-sm font-bold text-slate-500">請在下方輸入數字答案：</label>
-                        <input type="text" id="quizTextInput" placeholder="請在此輸入答案..." class="w-full p-4 rounded-2xl border-2 border-indigo-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white font-extrabold text-2xl text-indigo-900 shadow-inner">
+                answerArea.innerHTML = `
+                    <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-2">
+                        <label class="block text-sm font-bold text-slate-600">請輸入你的答案（只能填入大於 0 的數字）：</label>
+                        <input type="number" id="quizTextInput" min="1" placeholder="請在這裡輸入正整數..." 
+                            class="w-full p-4 rounded-xl border-2 border-slate-300 font-extrabold text-xl text-indigo-900 focus:outline-none focus:border-indigo-500 bg-white shadow-inner"
+                            oninput="if(this.value<1)this.value=''"
+                            onkeypress="if(event.key==='Enter') submitCurrentAnswer()">
                     </div>
                 `;
             }
 
-            triggerMathJax(qContainer);
-            triggerMathJax(aArea);
-            if (rescueContent) triggerMathJax(rescueContent);
+            triggerMathJax(document.getElementById('activeQuizArea'));
         }
 
         function toggleQuizRescueHint() {
             const card = document.getElementById('quizRescueCard');
+            const content = document.getElementById('quizRescueContent');
             const btnText = document.getElementById('btnQuizRescueText');
-            if (!card || !btnText) return;
+            const q = gameState.currentQuestion;
+            if (!card || !content || !q) return;
 
-            if (card.classList.contains('hidden')) {
-                card.classList.remove('hidden');
-                btnText.innerText = '▲ 收起救援步驟圖解';
-                triggerMathJax(card);
-            } else {
+            if (!card.classList.contains('hidden')) {
                 card.classList.add('hidden');
-                btnText.innerText = '💡 需要提示救援嗎？（點擊展開短除法步驟圖解）';
+                if (btnText) btnText.innerText = '💡 需要提示救援嗎？（點擊展開短除法步驟圖解）';
+                return;
             }
+
+            card.classList.remove('hidden');
+            if (btnText) btnText.innerText = '🔼 收合提示救援卡片';
+
+            let rescueHTML = `<div class="font-bold text-indigo-900 text-base">${q.hint}</div>`;
+
+            if (q.nums && q.nums.length === 2) {
+                const a = q.nums[0];
+                const b = q.nums[1];
+                const details = getGcdDetails(a, b);
+                const shortDivHtml = generateShortDivisionHTML(a, b, q.isLcm);
+                const calcText = q.isLcm 
+                    ? `左側共同因數相乘 $\\times$ 底部商相乘 $= ${details.gcd} \\times ${details.remA} \\times ${details.remB}$`
+                    : `左側共同質因數相乘 $= ${details.steps.length > 0 ? details.steps.map(s => s.divisor).join(' \\times ') : '1'}$`;
+
+                rescueHTML += `
+                    <div class="mt-3 p-4 bg-white rounded-xl border border-amber-200 flex flex-col items-center space-y-2 shadow-sm rwd-scroll-x">
+                        <span class="text-sm font-bold text-slate-600">${a} 與 ${b} 的短除法算式如下：</span>
+                        ${shortDivHtml}
+                        <div class="text-sm font-bold text-indigo-700 bg-indigo-50 px-3 py-1.5 rounded-lg text-center mt-2">
+                            👉 計算方式：${calcText}
+                        </div>
+                    </div>
+                `;
+            } else {
+                rescueHTML += `
+                    <div class="mt-2 p-3 bg-white rounded-xl border border-amber-200 text-sm text-slate-700">
+                        💡 思考策略：先寫下題目給的數字條件，檢查整除或倍數關係，就能輕鬆算出答案囉！
+                    </div>
+                `;
+            }
+
+            content.innerHTML = rescueHTML;
+            triggerMathJax(card);
         }
 
-        function selectChoiceOption(index) {
-            gameState.selectedOptionIndex = index;
-            document.querySelectorAll('.quiz-option-btn').forEach((btn, idx) => {
-                const letterSpan = btn.querySelector('.opt-letter');
-                if (idx === index) {
-                    btn.className = "quiz-option-btn p-4 rounded-2xl border-2 border-indigo-600 bg-indigo-50 text-left font-extrabold text-indigo-900 text-lg transition-all flex items-center gap-3.5 cursor-pointer shadow-md";
-                    if (letterSpan) letterSpan.className = "w-9 h-9 rounded-xl bg-indigo-600 text-white font-extrabold flex items-center justify-center shrink-0 opt-letter";
+        function selectChoiceOption(idx) {
+            gameState.selectedOptionIndex = idx;
+
+            document.querySelectorAll('.quiz-option-btn').forEach((btn, i) => {
+                const badge = btn.querySelector('span:first-child');
+                if (i === idx) {
+                    btn.className = "quiz-option-btn p-4 rounded-2xl border-2 border-indigo-600 bg-indigo-50 text-left flex items-center gap-3 font-extrabold text-indigo-900 transition-all cursor-pointer shadow-md";
+                    if (badge) badge.className = "w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-black text-sm shrink-0";
                 } else {
-                    btn.className = "quiz-option-btn p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-indigo-400 hover:bg-indigo-50/40 text-left font-bold text-slate-700 text-lg transition-all flex items-center gap-3.5 cursor-pointer shadow-sm";
-                    if (letterSpan) letterSpan.className = "w-9 h-9 rounded-xl bg-slate-100 text-slate-600 font-extrabold flex items-center justify-center shrink-0 border border-slate-200 opt-letter";
+                    btn.className = "quiz-option-btn p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-indigo-400 hover:bg-indigo-50/40 text-left flex items-center gap-3 font-bold text-slate-700 transition-all cursor-pointer shadow-sm";
+                    if (badge) badge.className = "w-8 h-8 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center font-black text-sm shrink-0";
                 }
             });
         }
@@ -4569,23 +4662,22 @@ let isLabFormulasRevealed = false;
             if (!q) return;
 
             let isCorrect = false;
-            let userAnsStr = '';
 
             if (q.type === 'choice') {
                 if (gameState.selectedOptionIndex === null) {
-                    alert("請先點選一個選項再提交喔！");
+                    alert('請先點選一個選項喔！');
                     return;
                 }
-                isCorrect = (gameState.selectedOptionIndex === q.correctIndex);
+                isCorrect = (gameState.selectedOptionIndex === q.answerIndex);
             } else {
                 const inputEl = document.getElementById('quizTextInput');
                 if (!inputEl) return;
-                userAnsStr = inputEl.value.trim();
-                if (!userAnsStr) {
-                    alert("請輸入你的答案再提交喔！");
+                const userVal = inputEl.value.trim();
+                if (!userVal || parseInt(userVal) <= 0) {
+                    alert('請先輸入一個大於 0 的數字答案喔！');
                     return;
                 }
-                isCorrect = (userAnsStr === q.answer);
+                isCorrect = (userVal === q.answer);
             }
 
             const feedbackBox = document.getElementById('quizFeedbackBox');
@@ -4596,46 +4688,61 @@ let isLabFormulasRevealed = false;
                 triggerPetalRain(2200);
 
                 gameState.combo += 1;
-                const currentStage = gameState.currentStage;
-                if (gameState.combo > (gameState.stageMaxCombo[currentStage] || 0)) {
-                    gameState.stageMaxCombo[currentStage] = gameState.combo;
+                const stage = gameState.currentStage;
+                if (gameState.combo > (gameState.stageMaxCombo[stage] || 0)) {
+                    gameState.stageMaxCombo[stage] = gameState.combo;
                 }
 
                 gameState.totalCorrect += 1;
-                if (currentStage === 2 || currentStage === 3) {
+                if (stage === 2 || stage === 3) {
                     gameState.gcdLcmCorrectCount += 1;
                 }
 
-                const comboBonus = Math.min(gameState.combo * 5, 50);
-                const gainedStars = 10 + comboBonus;
-                gameState.score += gainedStars;
+                const baseScore = 10;
+                const comboBonus = (gameState.combo > 1) ? gameState.combo * 2 : 0;
+                const earnedScore = baseScore + comboBonus;
+                gameState.score += earnedScore;
 
                 const praise = PRAISE_MESSAGES[Math.floor(Math.random() * PRAISE_MESSAGES.length)];
 
-                feedbackBox.classList.remove('hidden');
-                feedbackBox.className = "p-6 rounded-2xl space-y-3 border-2 border-emerald-300 bg-emerald-50/90 text-emerald-950 transition-all shadow-md";
-                feedbackBox.innerHTML = `
-                    <div class="flex items-center gap-3 text-xl font-black text-emerald-700">
-                        <i class="fa-solid fa-circle-check text-2xl"></i>
-                        <span>${praise}</span>
-                    </div>
-                    <div class="flex flex-wrap gap-2 text-sm font-extrabold">
-                        <span class="px-3 py-1 bg-amber-100 text-amber-800 rounded-full">+${gainedStars} 星星積分</span>
-                        <span class="px-3 py-1 bg-indigo-100 text-indigo-800 rounded-full">+25 EXP 經驗值</span>
-                        ${gameState.combo >= 2 ? `<span class="px-3 py-1 bg-orange-100 text-orange-700 rounded-full">🔥 ${gameState.combo} 連擊加分！</span>` : ''}
-                    </div>
-                    <div class="p-4 bg-white/80 rounded-xl border border-emerald-200 text-slate-700 text-base leading-relaxed">
-                        <span class="font-bold text-emerald-800">解析說明：</span>${q.explanation}
-                    </div>
-                `;
+                if (feedbackBox) {
+                    feedbackBox.classList.remove('hidden');
+                    feedbackBox.className = "p-6 rounded-2xl space-y-4 border-2 border-emerald-300 bg-emerald-50/90 text-emerald-950 transition-all shadow-md";
+                    feedbackBox.innerHTML = `
+                        <div class="flex items-center gap-3 text-emerald-700 font-black text-xl">
+                            <i class="fa-solid fa-circle-check text-2xl"></i>
+                            <span>${praise}</span>
+                        </div>
+                        <div class="flex flex-wrap gap-2 text-xs font-extrabold">
+                            <span class="px-3 py-1 bg-amber-100 text-amber-800 rounded-lg border border-amber-300">⭐ 獲得 +${earnedScore} 星星積分</span>
+                            <span class="px-3 py-1 bg-indigo-100 text-indigo-800 rounded-lg border border-indigo-300">✨ 經驗值 +25 EXP</span>
+                            ${gameState.combo >= 2 ? `<span class="px-3 py-1 bg-orange-100 text-orange-700 rounded-lg border border-orange-300">🔥 ${gameState.combo} 連擊 Bonus!</span>` : ''}
+                        </div>
+                        <div class="p-4 bg-white/80 rounded-xl border border-emerald-200/80 text-sm text-slate-700 leading-relaxed">
+                            <span class="font-extrabold text-emerald-800 block mb-1">💡 詳解解析：</span>
+                            ${q.explanation}
+                        </div>
+                    `;
+                }
 
-                actionContainer.innerHTML = `
-                    <button onclick="loadRandomQuestion()" class="w-full py-4 bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-extrabold rounded-2xl shadow-lg hover:opacity-95 active:scale-98 transition-all text-lg cursor-pointer flex items-center justify-center gap-2">
-                        <span>挑戰下一題</span> <i class="fa-solid fa-arrow-right"></i>
-                    </button>
-                `;
+                if (actionContainer) {
+                    actionContainer.innerHTML = `
+                        <button onclick="generateRandomQuestion(${gameState.currentStage})" class="w-full py-4 bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-extrabold rounded-2xl shadow-lg hover:opacity-95 active:scale-98 transition-all text-lg flex items-center justify-center gap-2 cursor-pointer">
+                            <span>挑戰下一題</span> <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    `;
+                }
+
+                if (q.type === 'choice') {
+                    document.querySelectorAll('.quiz-option-btn').forEach(btn => btn.disabled = true);
+                } else {
+                    const inputEl = document.getElementById('quizTextInput');
+                    if (inputEl) inputEl.disabled = true;
+                }
 
                 addExp(25);
+                updateGamificationUI();
+                saveGameState();
                 triggerMathJax(feedbackBox);
 
             } else {
@@ -4645,43 +4752,19 @@ let isLabFormulasRevealed = false;
 
                 const encourage = ENCOURAGE_MESSAGES[Math.floor(Math.random() * ENCOURAGE_MESSAGES.length)];
 
-                feedbackBox.classList.remove('hidden');
-                feedbackBox.className = "p-6 rounded-2xl space-y-3 border-2 border-rose-300 bg-rose-50/90 text-rose-950 transition-all shadow-md";
-
-                if (gameState.currentWrongCount === 1) {
+                if (feedbackBox) {
+                    feedbackBox.classList.remove('hidden');
+                    feedbackBox.className = "p-6 rounded-2xl space-y-3 border-2 border-rose-300 bg-rose-50/90 text-rose-950 transition-all shadow-sm";
                     feedbackBox.innerHTML = `
-                        <div class="flex items-center gap-3 text-xl font-black text-rose-700">
+                        <div class="flex items-center gap-3 text-rose-700 font-black text-xl">
                             <i class="fa-solid fa-circle-xmark text-2xl"></i>
                             <span>${encourage}</span>
                         </div>
-                        <div class="p-4 bg-white/80 rounded-xl border border-rose-200 text-slate-700 text-base leading-relaxed">
-                            <span class="font-bold text-rose-700">💡 解題小提示：</span>${q.hint}
+                        <div class="p-4 bg-white/80 rounded-xl border border-rose-200 text-sm text-slate-700 leading-relaxed">
+                            <span class="font-extrabold text-amber-700 block mb-1">💡 解題小提示：</span>
+                            ${q.hint}
                         </div>
-                        <p class="text-sm font-bold text-rose-600">請重新調整你的答案後，再次按下提交按鈕吧！</p>
-                    `;
-                    if (q.type === 'input') {
-                        const inputEl = document.getElementById('quizTextInput');
-                        if (inputEl) {
-                            inputEl.value = '';
-                            inputEl.focus();
-                        }
-                    }
-                } else {
-                    const correctDisplay = q.type === 'choice' ? q.options[q.correctIndex] : q.answer;
-                    feedbackBox.innerHTML = `
-                        <div class="flex items-center gap-3 text-xl font-black text-rose-700">
-                            <i class="fa-solid fa-lightbulb text-2xl text-amber-500"></i>
-                            <span>別灰心！我們一起來看看正確解答吧！</span>
-                        </div>
-                        <div class="p-4 bg-white/90 rounded-xl border border-rose-200 text-slate-800 text-base space-y-2 leading-relaxed">
-                            <div class="text-lg font-extrabold text-indigo-900">正確答案：<span class="text-emerald-600">${correctDisplay}</span></div>
-                            <div><span class="font-bold text-slate-700">詳解說明：</span>${q.explanation}</div>
-                        </div>
-                    `;
-                    actionContainer.innerHTML = `
-                        <button onclick="loadRandomQuestion()" class="w-full py-4 bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-extrabold rounded-2xl shadow-lg hover:opacity-95 active:scale-98 transition-all text-lg cursor-pointer flex items-center justify-center gap-2">
-                            <span>繼續挑戰下一題</span> <i class="fa-solid fa-arrow-right"></i>
-                        </button>
+                        <div class="text-xs font-bold text-rose-600">👉 你可以修改你的答案，或是點擊上方「需要提示救援嗎？」查看短除法步驟！</div>
                     `;
                 }
 
@@ -4691,14 +4774,32 @@ let isLabFormulasRevealed = false;
             }
         }
 
-        window.addEventListener('DOMContentLoaded', () => {
-			initCandyChoiceGrid();
-			loadGameState();
-			updateBadgesUI();
+        document.addEventListener('DOMContentLoaded', () => {
+			try {
+				loadGameState();
+				initCandyChoiceGrid();
+				setBlockLabValues(12, 3);
+				generateRainbow();
+				initPrimeSieveGrid();
+				changePrimeFactorDemo();
+				initPrimePractice();
+				changeGcdNumbers();
+				initGcdPractice();
+				changeLcmNumbers();
+				initLcmPractice();
+				changeStandardFactorDemo();
+				initStandardPractice();
+				initNumberGrid(50);
 
-			switchTab('tab-prereq', {
-				prereqSubPage: 1
-			});
+				prereqInitialized = true;
+				conceptInitialized = true;
+			} catch (err) {
+				console.error('初始化過程發生非預期錯誤：', err);
+			} finally {
+				// 無論如何都強制鎖定在「1. 新手任務 -> 任務 1」，並確保兩個頁籤都亮起變色
+				enforceDefaultPrereqTab1();
+				saveSessionNavigation();
+			}
 		});
     </script>
 </body>
