@@ -1874,159 +1874,104 @@
             </div>
         </section>
 
-		<!-- ================= MODULE 3: 闖關挑戰 ================= -->
+		<!-- ================= MODULE 3: 闖關挑戰（年級／主題／任務制） ================= -->
 		<section id="tab-quiz" class="tab-content hidden space-y-6">
-		<div class="bg-gradient-to-r from-amber-500 via-orange-500 to-red-500 rounded-3xl p-6 md:p-8 text-white shadow-xl relative overflow-hidden">
-			<div class="relative z-10 space-y-2">
-				<span class="inline-block px-4 py-1.5 text-lg bg-white/20 rounded-full font-semibold backdrop-blur-md">極限挑戰館</span>
-				<h2 class="text-3xl md:text-4xl font-extrabold">因倍數大冒險：關卡挑戰</h2>
-				<p class="text-amber-50 text-lg md:text-xl mt-2 leading-relaxed opacity-95">
-					選擇關卡開始挑戰！連續答對賺取高分與經驗值，觸發精彩連擊 Bonus 與落花慶賀！
-				</p>
-			</div>
-			<i class="fa-solid fa-gamepad absolute -right-6 -bottom-6 text-9xl text-white/10 transform -rotate-12 pointer-events-none"></i>
-		</div>
+		  <div class="bg-gradient-to-r from-amber-500 via-orange-500 to-red-500 rounded-3xl p-6 md:p-8 text-white shadow-xl relative overflow-hidden">
+		    <div class="relative z-10 space-y-2">
+		      <span class="inline-block px-4 py-1.5 text-lg bg-white/20 rounded-full font-bold backdrop-blur-md">數學練功房</span>
+		      <h2 class="text-3xl md:text-4xl font-extrabold tracking-wide">因數與倍數｜闖關挑戰</h2>
+		      <p class="text-amber-50 text-lg md:text-xl font-medium leading-relaxed">依年級選擇學習主題，再挑戰基礎任務或熟練任務。完成後仍可重複練習。</p>
+		    </div>
+		    <i class="fa-solid fa-gamepad absolute -right-6 -bottom-6 text-9xl text-white/10 transform -rotate-12 pointer-events-none"></i>
+		  </div>
 
-		<div id="quizStageSelectScreen" class="grid grid-cols-1 md:grid-cols-2 gap-6">
-			<div onclick="startQuizStage(1)" class="bg-white rounded-3xl p-6 border-2 border-indigo-100 hover:border-indigo-500 hover:shadow-xl transition-all cursor-pointer flex flex-col justify-between group relative overflow-hidden">
-				<div class="space-y-3">
-					<div class="flex items-start justify-between">
-						<div class="flex items-center gap-3">
-							<div class="w-12 h-12 rounded-2xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-xl shadow-md group-hover:scale-105 transition-transform">
-								1
-							</div>
-							<div>
-								<h3 class="font-extrabold text-slate-800 group-hover:text-indigo-600 transition-colors text-2xl">關卡 1：因倍數</h3>
-								<span class="text-sm font-bold text-amber-600 inline-flex items-center gap-1 mt-0.5">
-									<i class="fa-solid fa-fire text-orange-500"></i> 最高連勝：<span id="combo-stage-1">0</span> 次
-								</span>
-							</div>
-						</div>
-						<span class="px-3 py-1 bg-indigo-50 text-indigo-600 text-sm font-extrabold rounded-full">基礎篇</span>
-					</div>
-					<p class="text-lg text-slate-500 leading-relaxed">測驗對單一數字的因數與倍數認知，建立基本算力！</p>
-				</div>
-				<button class="w-full mt-6 py-3.5 bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white font-extrabold rounded-2xl text-xl shadow-md transition-all flex items-center justify-center gap-2">
-					<i class="fa-solid fa-play text-xl"></i> 開始關卡
-				</button>
-			</div>
+		  <div id="challengeHome" class="space-y-6">
+		    <div class="bg-white rounded-3xl p-6 md:p-7 border border-slate-200 shadow-sm space-y-4">
+		      <h3 class="text-2xl font-black text-slate-800 flex items-center gap-2">
+		        <span class="w-8 h-8 rounded-xl bg-indigo-600 text-white text-base font-black flex items-center justify-center">1</span>
+		        選擇年級
+		      </h3>
+		      <div id="challengeGradeCards" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+		    </div>
 
-			<div onclick="startQuizStage(2)" class="bg-white rounded-3xl p-6 border-2 border-purple-100 hover:border-purple-500 hover:shadow-xl transition-all cursor-pointer flex flex-col justify-between group relative overflow-hidden">
-				<div class="space-y-3">
-					<div class="flex items-start justify-between">
-						<div class="flex items-center gap-3">
-							<div class="w-12 h-12 rounded-2xl bg-purple-600 text-white flex items-center justify-center font-extrabold text-xl shadow-md group-hover:scale-105 transition-transform">
-								2
-							</div>
-							<div>
-								<h3 class="font-extrabold text-slate-800 group-hover:text-purple-600 transition-colors text-2xl">關卡 2：公因數與最大公因數</h3>
-								<span class="text-sm font-bold text-amber-600 inline-flex items-center gap-1 mt-0.5">
-									<i class="fa-solid fa-fire text-orange-500"></i> 最高連勝：<span id="combo-stage-2">0</span> 次
-								</span>
-							</div>
-						</div>
-						<span class="px-3 py-1 bg-purple-50 text-purple-600 text-sm font-extrabold rounded-full">進階篇</span>
-					</div>
-					<p class="text-lg text-slate-500 leading-relaxed">計算兩數的公因數與最大公因數，掌握列舉與短除法技巧。</p>
-				</div>
-				<button class="w-full mt-6 py-3.5 bg-purple-600 hover:bg-purple-700 active:scale-95 text-white font-extrabold rounded-2xl text-xl shadow-md transition-all flex items-center justify-center gap-2">
-					<i class="fa-solid fa-play text-xl"></i> 開始關卡
-				</button>
-			</div>
+		    <div id="challengeTopicPanel" class="hidden bg-white rounded-3xl p-6 md:p-7 border border-slate-200 shadow-sm space-y-4">
+		      <div class="flex items-center justify-between gap-3">
+		        <h3 class="text-2xl font-black text-slate-800 flex items-center gap-2">
+		          <span class="w-8 h-8 rounded-xl bg-indigo-600 text-white text-base font-black flex items-center justify-center">2</span>
+		          選擇主題關卡
+		        </h3>
+		        <button type="button" onclick="challengeBackToGrades()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition-all cursor-pointer">
+		          更換年級
+		        </button>
+		      </div>
+		      <div id="challengeTopicCards" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+		    </div>
 
-			<div onclick="startQuizStage(3)" class="bg-white rounded-3xl p-6 border-2 border-teal-100 hover:border-teal-500 hover:shadow-xl transition-all cursor-pointer flex flex-col justify-between group relative overflow-hidden">
-				<div class="space-y-3">
-					<div class="flex items-start justify-between">
-						<div class="flex items-center gap-3">
-							<div class="w-12 h-12 rounded-2xl bg-teal-600 text-white flex items-center justify-center font-extrabold text-xl shadow-md group-hover:scale-105 transition-transform">
-								3
-							</div>
-							<div>
-								<h3 class="font-extrabold text-slate-800 group-hover:text-teal-600 transition-colors text-2xl">關卡 3：公倍數與最小公倍數</h3>
-								<span class="text-sm font-bold text-amber-600 inline-flex items-center gap-1 mt-0.5">
-									<i class="fa-solid fa-fire text-orange-500"></i> 最高連勝：<span id="combo-stage-3">0</span> 次
-								</span>
-							</div>
-						</div>
-						<span class="px-3 py-1 bg-teal-50 text-teal-600 text-sm font-extrabold rounded-full">進階篇</span>
-					</div>
-					<p class="text-lg text-slate-500 leading-relaxed">尋找兩數的公倍數與最小公倍數，靈活運用觀念！</p>
-				</div>
-				<button class="w-full mt-6 py-3.5 bg-teal-600 hover:bg-teal-700 active:scale-95 text-white font-extrabold rounded-2xl text-xl shadow-md transition-all flex items-center justify-center gap-2">
-					<i class="fa-solid fa-play text-xl"></i> 開始關卡
-				</button>
-			</div>
+		    <div id="challengeDifficultyPanel" class="hidden bg-white rounded-3xl p-6 md:p-7 border border-slate-200 shadow-sm space-y-4">
+		      <div class="flex items-center justify-between gap-3">
+		        <h3 class="text-2xl font-black text-slate-800 flex items-center gap-2">
+		          <span class="w-8 h-8 rounded-xl bg-indigo-600 text-white text-base font-black flex items-center justify-center">3</span>
+		          選擇練習難度
+		        </h3>
+		        <button type="button" onclick="challengeBackToTopics()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition-all cursor-pointer">
+		          返回主題
+		        </button>
+		      </div>
+		      <div id="challengeDifficultyCards" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+		    </div>
 
-			<div onclick="startQuizStage(4)" class="bg-white rounded-3xl p-6 border-2 border-amber-100 hover:border-amber-500 hover:shadow-xl transition-all cursor-pointer flex flex-col justify-between group relative overflow-hidden">
-				<div class="space-y-3">
-					<div class="flex items-start justify-between">
-						<div class="flex items-center gap-3">
-							<div class="w-12 h-12 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 text-white flex items-center justify-center font-extrabold text-xl shadow-md group-hover:scale-105 transition-transform">
-								4
-							</div>
-							<div>
-								<h3 class="font-extrabold text-slate-800 group-hover:text-amber-500 transition-colors text-2xl">關卡 4：生活應用大挑戰</h3>
-								<span class="text-sm font-bold text-amber-600 inline-flex items-center gap-1 mt-0.5">
-									<i class="fa-solid fa-fire text-orange-500"></i> 最高連勝：<span id="combo-stage-4">0</span> 次
-								</span>
-							</div>
-						</div>
-						<span class="px-3 py-1 bg-amber-50 text-amber-600 text-sm font-extrabold rounded-full">素養挑戰</span>
-					</div>
-					<p class="text-lg text-slate-500 leading-relaxed">解決日常生活中常見的因倍數素養問題，挑戰大滿貫！</p>
-				</div>
-				<button class="w-full mt-6 py-3.5 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 active:scale-95 text-white font-extrabold rounded-2xl text-xl shadow-md transition-all flex items-center justify-center gap-2">
-					<i class="fa-solid fa-fire text-xl"></i> 挑戰終極關卡
-				</button>
-			</div>
-		</div>
+		    <div id="challengeMissionPanel" class="hidden bg-white rounded-3xl p-6 md:p-7 border border-slate-200 shadow-sm space-y-4">
+		      <div class="flex items-center justify-between gap-3">
+		        <h3 class="text-2xl font-black text-slate-800 flex items-center gap-2">
+		          <span class="w-8 h-8 rounded-xl bg-indigo-600 text-white text-base font-black flex items-center justify-center">4</span>
+		          任務列表
+		        </h3>
+		        <button type="button" onclick="challengeBackToDifficulty()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition-all cursor-pointer">
+		          返回難度
+		        </button>
+		      </div>
+		      <p id="challengeMissionIntro" class="text-base font-semibold text-slate-600 bg-slate-50 px-4 py-3 rounded-2xl border border-slate-200/80"></p>
+		      <div id="challengeMissionCards" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+		    </div>
+		  </div>
 
-				<div id="activeQuizArea" class="hidden bg-white rounded-3xl p-6 md:p-8 shadow-xl border border-indigo-100 space-y-6">
-					<div class="flex justify-between items-center border-b border-slate-100 pb-4">
-						<div class="flex items-center gap-2">
-							<span id="currentStageBadge" class="px-3.5 py-1 bg-indigo-100 text-indigo-700 font-extrabold text-sm rounded-full">
-								關卡 1
-							</span>
-							<span class="text-xs text-slate-400 font-semibold">隨機出題中</span>
-						</div>
-						<button onclick="exitQuizToStageSelect()" class="text-slate-400 hover:text-slate-600 text-sm font-bold flex items-center gap-1 cursor-pointer">
-							<i class="fa-solid fa-xmark"></i> 離開關卡
-						</button>
-					</div>
+		  <div id="challengePlayArea" class="hidden bg-white rounded-3xl p-6 md:p-8 shadow-sm border-2 border-indigo-200 space-y-6">
+		    <div class="flex flex-wrap justify-between items-center gap-3 border-b border-slate-100 pb-4">
+		      <div>
+		        <div id="challengeBreadcrumb" class="text-sm font-bold text-indigo-600"></div>
+		        <h3 id="challengePlayTitle" class="text-2xl font-black text-slate-800 mt-1"></h3>
+		      </div>
+		      <button type="button" onclick="challengeExitToMissions()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition-all cursor-pointer flex items-center gap-1.5">
+		        <i class="fa-solid fa-arrow-left"></i> 回任務列表
+		      </button>
+		    </div>
 
-					<div class="space-y-4">
-						<div class="text-sm font-bold text-indigo-600 uppercase tracking-wider">題目：</div>
-						<div id="quizQuestionContainer" class="text-xl md:text-2xl font-bold text-slate-800 bg-slate-50 p-6 rounded-2xl border border-slate-200/80 min-h-[100px] leading-relaxed block"></div>
-					</div>
+		    <div class="flex flex-wrap items-center justify-between gap-3">
+		      <div class="flex flex-wrap gap-2 text-sm font-bold">
+		        <span id="challengeQuestionCount" class="px-3.5 py-1.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">第 1／3 題</span>
+		        <span id="challengeRoundScore" class="px-3.5 py-1.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">本回合答對 0 題</span>
+		      </div>
+		      <button type="button" id="challengeHintBtn" onclick="challengeShowNextHint()" class="px-4 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 font-bold text-sm transition-all cursor-pointer flex items-center gap-1.5">
+		        <i class="fa-solid fa-lightbulb text-amber-500"></i>
+		        <span id="challengeHintBtnText">需要提示嗎？（1／2）</span>
+		      </button>
+		    </div>
 
-					<div id="quizAnswerArea" class="space-y-4"></div>
+		    <div id="challengeHints" class="hidden rounded-2xl border border-amber-200 bg-amber-50/90 px-4 py-3 text-base font-semibold text-amber-950"></div>
 
-					<!-- 💡 提示與救援按鈕區塊 -->
-					<div class="pt-2">
-						<button id="btnQuizRescue" onclick="toggleQuizRescueHint()" class="w-full px-4 py-3 bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-300 font-bold rounded-xl text-base transition-all flex items-center justify-center gap-2 cursor-pointer shadow-sm">
-							<i class="fa-solid fa-lightbulb text-amber-500 text-xl"></i>
-							<span id="btnQuizRescueText">💡 需要提示救援嗎？（點擊展開短除法步驟圖解）</span>
-						</button>
+		    <div id="challengeQuestion" class="text-xl md:text-2xl font-bold text-slate-800 bg-slate-50 p-6 rounded-2xl border border-slate-200 min-h-[100px] leading-relaxed"></div>
 
-						<!-- 展開救援短除法步驟卡片 -->
-						<div id="quizRescueCard" class="hidden mt-3 p-5 bg-gradient-to-r from-amber-50 to-orange-50 border-2 border-amber-300 rounded-2xl space-y-3 transition-all shadow-sm">
-							<div class="text-base font-extrabold text-amber-900 flex items-center gap-2 border-b border-amber-200 pb-2">
-								<i class="fa-solid fa-life-ring text-orange-500 text-xl"></i>
-								<span>救援指導：短除法步驟拆解圖解</span>
-							</div>
-							<div id="quizRescueContent" class="text-base text-slate-800 space-y-2"></div>
-						</div>
-					</div>
+		    <div id="challengeOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
 
-					<div id="quizActionContainer" class="pt-2">
-						<button id="btnSubmitAnswer" onclick="submitCurrentAnswer()" class="w-full py-4 bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-extrabold rounded-2xl shadow-lg hover:shadow-indigo-300 hover:opacity-95 active:scale-98 transition-all text-lg cursor-pointer">
-							提交答案
-						</button>
-					</div>
+		    <div id="challengeFeedback" class="hidden p-5 rounded-2xl border-2 space-y-2"></div>
 
-					<div id="quizFeedbackBox" class="hidden p-6 rounded-2xl space-y-4 border transition-all"></div>
-				</div>
-			</section>
+		    <div id="challengeAction">
+		      <button type="button" onclick="challengeSubmitAnswer()" class="w-full py-4 bg-gradient-to-r from-indigo-600 to-purple-600 hover:opacity-95 text-white font-extrabold rounded-2xl shadow-md text-lg transition-all cursor-pointer">
+		        確認答案
+		      </button>
+		    </div>
+		  </div>
+		</section>
 
 		<!-- ================= MODULE 4: 英雄榜 ================= -->
 		<section id="tab-dashboard" class="tab-content hidden space-y-6">
@@ -2040,7 +1985,7 @@
 						</p>
 					</div>
 					<div>
-						<button onclick="resetGameState()" class="px-4 py-2 bg-rose-600/80 hover:bg-rose-700 text-white rounded-xl font-bold text-sm shadow transition-all active:scale-95 cursor-pointer flex items-center gap-2">
+						<button type="button" onclick="resetGameState()" class="px-4 py-2 bg-rose-600/80 hover:bg-rose-700 text-white rounded-xl font-bold text-sm shadow transition-all active:scale-95 cursor-pointer flex items-center gap-2">
 							<i class="fa-solid fa-rotate-left"></i> 重新開始冒險（重置數據）
 						</button>
 					</div>
@@ -2106,6 +2051,121 @@
 						<div id="statBadgesCount" class="text-3xl md:text-4xl font-black text-amber-500 mt-0.5">0 / 6</div>
 					</div>
 				</div>
+			</div>
+
+			<div class="bg-white p-6 md:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+				<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+					<div>
+						<h3 class="text-2xl font-black text-slate-800 flex items-center gap-2">
+							<i class="fa-solid fa-shoe-prints text-indigo-600 text-2xl"></i> 回家闖關練習足跡
+						</h3>
+						<p class="text-sm font-medium text-slate-500 mt-1">有動手練習就是進步！卡住時可以看提示，或回課堂請老師帶你一起看。</p>
+					</div>
+					<button type="button" id="toggleTeacherViewBtn" onclick="toggleTeacherChallengeView()" aria-expanded="false"
+						class="self-start sm:self-auto inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-200 text-slate-600 hover:text-indigo-700 text-xs font-bold transition-all cursor-pointer">
+						<i class="fa-solid fa-chalkboard-user"></i>
+						<span id="toggleTeacherViewText">教師檢視：關閉</span>
+					</button>
+				</div>
+
+				<!-- 學生預設檢視：低壓力累積型足跡 -->
+				<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+					<div class="rounded-2xl bg-indigo-50/80 border border-indigo-100 p-4 flex items-center justify-between">
+						<div>
+							<div class="text-xs font-bold text-indigo-700">已完成任務</div>
+							<div id="challengeDashTasks" class="text-3xl font-black text-indigo-900 mt-1">0</div>
+						</div>
+						<div class="w-11 h-11 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-xl">
+							<i class="fa-solid fa-flag-checkered"></i>
+						</div>
+					</div>
+					<div class="rounded-2xl bg-emerald-50/80 border border-emerald-100 p-4 flex items-center justify-between">
+						<div>
+							<div class="text-xs font-bold text-emerald-700">已完成主題</div>
+							<div id="challengeDashTopics" class="text-3xl font-black text-emerald-900 mt-1">0</div>
+						</div>
+						<div class="w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl">
+							<i class="fa-solid fa-book-open-reader"></i>
+						</div>
+					</div>
+					<div class="rounded-2xl bg-amber-50/80 border border-amber-100 p-4 flex items-center justify-between">
+						<div>
+							<div class="text-xs font-bold text-amber-700">累積練習回合</div>
+							<div id="challengeDashRounds" class="text-3xl font-black text-amber-900 mt-1">0</div>
+						</div>
+						<div class="w-11 h-11 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl">
+							<i class="fa-solid fa-rotate"></i>
+						</div>
+					</div>
+				</div>
+
+				<!-- 教師檢視面板：預設隱藏，點擊右上角開關展開完整診斷數據 -->
+				<div id="teacherChallengePanel" class="hidden pt-4 border-t border-dashed border-slate-200 space-y-4">
+					<div class="flex items-center justify-between">
+						<span class="text-xs font-extrabold tracking-wide text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full">
+							<i class="fa-solid fa-clipboard-list mr-1"></i> 教師課堂輔助檢視（完整練習指標）
+						</span>
+						<span class="text-xs text-slate-400">供老師觀察回家練習與卡關點</span>
+					</div>
+
+					<div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+						<div class="rounded-2xl bg-purple-50/80 border border-purple-100 p-4">
+							<div class="text-xs font-bold text-purple-700">闖關答對率</div>
+							<div id="challengeDashAccuracy" class="text-2xl font-black text-purple-900 mt-1">0%</div>
+						</div>
+						<div class="rounded-2xl bg-sky-50/80 border border-sky-100 p-4">
+							<div class="text-xs font-bold text-sky-700">首次獨立答對率</div>
+							<div id="challengeDashIndependent" class="text-2xl font-black text-sky-900 mt-1">0%</div>
+						</div>
+						<div class="rounded-2xl bg-violet-50/80 border border-violet-100 p-4">
+							<div class="text-xs font-bold text-violet-700">已精熟難度</div>
+							<div id="challengeDashMastered" class="text-2xl font-black text-violet-900 mt-1">0</div>
+						</div>
+						<div class="rounded-2xl bg-rose-50/80 border border-rose-100 p-4">
+							<div class="text-xs font-bold text-rose-700">提示使用次數</div>
+							<div id="challengeDashHints" class="text-2xl font-black text-rose-900 mt-1">0</div>
+						</div>
+					</div>
+
+					<div id="challengeDashBreakdown" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+				</div>
+			</div>
+
+			<div class="bg-white p-6 md:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-5">
+				<div class="border-b border-slate-100 pb-4">
+					<h3 class="text-2xl font-black text-slate-800 flex items-center gap-2">
+						<i class="fa-solid fa-box-archive text-indigo-600"></i> 學習紀錄備份與還原
+					</h3>
+					<p class="text-sm text-slate-500 font-medium mt-2 leading-relaxed">
+						學習紀錄目前保存在這台裝置的瀏覽器中。更換電腦或平板前，請先下載備份檔；在另一台裝置開啟網站後，再匯入備份即可接續練習。
+					</p>
+				</div>
+				<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+					<div class="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-5 space-y-3">
+						<div class="flex items-center gap-2 text-emerald-800 font-black text-lg">
+							<i class="fa-solid fa-download"></i> 下載學習紀錄
+						</div>
+						<p class="text-sm text-emerald-900/80 leading-relaxed">將一般戰績、等級、成就勳章、闖關完成狀態及練習統計，打包成一份備份檔。</p>
+						<button type="button" onclick="exportLearningBackup()" class="w-full px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold shadow-sm transition-all cursor-pointer">
+							<i class="fa-solid fa-file-arrow-down mr-1"></i> 下載備份檔
+						</button>
+					</div>
+					<div class="rounded-2xl border border-sky-200 bg-sky-50/70 p-5 space-y-3">
+						<div class="flex items-center gap-2 text-sky-800 font-black text-lg">
+							<i class="fa-solid fa-upload"></i> 匯入學習紀錄
+						</div>
+						<p class="text-sm text-sky-900/80 leading-relaxed">選擇之前下載的 JSON 備份檔。匯入前會先備份這台裝置目前的紀錄，並確認是否要還原。</p>
+						<input type="file" id="learningBackupFile" accept=".json,application/json" class="hidden" onchange="importLearningBackup(event)">
+						<button type="button" onclick="document.getElementById('learningBackupFile').click()" class="w-full px-4 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold shadow-sm transition-all cursor-pointer">
+							<i class="fa-solid fa-folder-open mr-1"></i> 選擇備份檔並還原
+						</button>
+					</div>
+				</div>
+				<div class="rounded-xl bg-amber-50 border border-amber-200 p-4 text-sm text-amber-900 leading-relaxed">
+					<strong><i class="fa-solid fa-circle-info mr-1"></i> 使用提醒：</strong>
+					備份檔請妥善保存在自己的資料夾、隨身碟或雲端硬碟。匯入會以備份檔取代目前這台裝置的學習紀錄；若要保留兩邊資料，請先分別下載備份。此功能不會自動同步不同裝置。
+				</div>
+				<p id="learningBackupStatus" class="text-sm font-bold text-slate-500" aria-live="polite">尚未匯出或匯入紀錄。</p>
 			</div>
 
 			<div class="bg-white p-6 md:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
@@ -2296,14 +2356,23 @@
 		}
 
         function resetGameState() {
-            if (confirm('確定要重新開始冒險嗎？這將會清空你的等級、分數與成就勳章喔！')) {
-                localStorage.removeItem('math_adventure_save');
-                sessionStorage.removeItem('math_adventure_nav');
-                gameState = { ...defaultGameState, unlockedBadges: new Set() };
-                updateGamificationUI();
-                switchTab('tab-prereq', { prereqSubPage: 1 });
-                alert('冒險資料已清空，開始新的挑戰吧！');
-            }
+            if (!confirm('確定要重新開始嗎？這會清空本機的等級、分數、成就勳章，以及所有闖關完成紀錄與練習統計。建議先下載備份檔。')) return;
+
+            // 清除一般遊戲資料與闖關挑戰資料
+            localStorage.removeItem('math_adventure_save');
+            localStorage.removeItem('challenge_data_v2');
+            sessionStorage.removeItem('math_adventure_nav');
+
+            // 重設記憶體中的資料，避免畫面仍讀取舊紀錄
+            gameState = { ...defaultGameState, unlockedBadges: new Set() };
+            challengeData = createEmptyChallengeData();
+
+            updateGamificationUI();
+            if (typeof challengeRenderDashboard === 'function') challengeRenderDashboard();
+            if (typeof challengeRenderHome === 'function') challengeRenderHome();
+
+            switchTab('tab-prereq', { prereqSubPage: 1 });
+            alert('所有本機學習紀錄已清空，可以重新開始了！');
         }
 
 		const LEVEL_TITLES = [
@@ -4407,8 +4476,8 @@ let isLabFormulasRevealed = false;
         }
 
         function exitQuizToStageSelect() {
-            const activeArea = document.getElementById('activeQuizArea');
-            const selectScreen = document.getElementById('quizStageSelectScreen');
+            const activeArea = document.getElementById('challengePlayArea');
+            const selectScreen = document.getElementById('challengeHome');
             if (activeArea) activeArea.classList.add('hidden');
             if (selectScreen) selectScreen.classList.remove('hidden');
             updateGamificationUI();
@@ -4552,8 +4621,8 @@ let isLabFormulasRevealed = false;
 						<div class="space-y-2">
 							<p class="font-bold text-slate-800">📌 尋找 <b>$${num}$ 的倍數</b>小秘訣：</p>
 							<div class="bg-white p-4 rounded-xl border border-amber-200 text-slate-700 font-semibold space-y-1">
-								<div>倍數就是把 $${num}$ 乘以 $1, 2, 3, 4 \dots$ 所得的結果：</div>
-								<div class="text-indigo-700 font-bold text-lg">$${num}, ${num*2}, ${num*3}, ${num*4}, ${num*5}, ${num*6} \dots$</div>
+								<div>倍數就是把 $${num}$ 乘以 $1, 2, 3, 4 \\dots$ 所得的結果：</div>
+								<div class="text-indigo-700 font-bold text-lg">$${num}, ${num*2}, ${num*3}, ${num*4}, ${num*5}, ${num*6} \\dots$</div>
 								<div class="text-rose-600 font-bold pt-1">👉 檢查哪一個選項可以被 $${num}$ 剛好整除（餘數為 0）！</div>
 							</div>
 						</div>
@@ -4742,5 +4811,1315 @@ let isLabFormulasRevealed = false;
 			}
 		});
     </script>
+<script>
+/* ===== 闖關挑戰 V2：年級／主題／難度／任務制（5、6、7 年級完善題庫與題型） ===== */
+const CHALLENGE_CURRICULUM = {
+  g5: {
+    name: '國小五年級',
+    subtitle: '概念建立・整除與列舉法',
+    topics: [
+      { id: 'factor', name: '因數與整除', method: '除法整除、因數對與個數', desc: '理解因數與整除關係，找出因數、因數對與正因數個數。' },
+      { id: 'multiple', name: '倍數與乘法', method: '乘法找倍數、指定範圍倍數', desc: '認識倍數關係，找出指定數的倍數與區間內倍數。' },
+      { id: 'div510', name: '2、5、10 的倍數判別', method: '觀察個位數字', desc: '利用個位數字快速判別 2、5、10 的倍數與缺空數字。' },
+      { id: 'gcd5', name: '最大公因數（列舉法）', method: '列舉因數、找公因數與最大公因數', desc: '列出兩數因數找出共同因數，並解決平分裝盒情境。' },
+      { id: 'lcm5', name: '最小公倍數（列舉法）', method: '列舉倍數、找公倍數與最小公倍數', desc: '列出兩數倍數找出共同倍數，並解決週期相遇情境。' }
+    ]
+  },
+  g6: {
+    name: '國小六年級',
+    subtitle: '質數與合數・短除法',
+    topics: [
+      { id: 'prime', name: '質數與合數', method: '因數個數、1 的特例與百數篩法', desc: '辨認 1、質數與合數，掌握 2 為唯一偶數質數與常見質數。' },
+      { id: 'primefactor', name: '質因數分解', method: '質因數辨認、短除法拆解', desc: '使用短除法找出合數的質因數，並將質因數逐一寫成連乘算式。' },
+      { id: 'div3', name: '3 的倍數判別', method: '各位數字和是否為 3 的倍數', desc: '運用各位數字和判別 3 的倍數，並處理缺空填數問題。' },
+      { id: 'gcd6', name: '最大公因數（短除法）', method: '共同質因數短除、互質判斷', desc: '使用短除法求最大公因數，並應用於剪正方形與分組問題。' },
+      { id: 'lcm6', name: '最小公倍數（短除法）', method: '短除法連乘、排磁磚與週期應用', desc: '使用短除法求最小公倍數，並應用於拼正方形與發車/排隊問題。' }
+    ]
+  },
+  g7: {
+    name: '國中一年級',
+    subtitle: '倍數判別進階・標準分解式',
+    topics: [
+      { id: 'divadvanced', name: '3、4、9、11 的倍數判別', method: '數字和、末兩位、交錯和', desc: '熟練 3、4、9、11 的倍數判別規則與缺空數字推理。' },
+      { id: 'standard', name: '質因數分解與標準分解式', method: '質因數由小到大、次方表示', desc: '正確寫出標準分解式，辨識底數、次方與正因數個數。' },
+      { id: 'gcd7', name: '最大公因數（標準分解式）', method: '共同底數、次方取小', desc: '利用標準分解式求最大公因數與共同因數個數。' },
+      { id: 'lcm7', name: '最小公倍數（標準分解式）', method: '所有底數、次方取大', desc: '利用標準分解式求最小公倍數與完全平方數/倍數判斷。' }
+    ]
+  }
+};
+
+const CHALLENGE_MISSIONS = [
+  { name: '觀念偵察', question: '我知道這個概念嗎？', desc: '概念辨認、特例迷思判斷與規則理解。' },
+  { name: '技能練習', question: '我會使用這個方法嗎？', desc: '計算、列舉、短除法或標準分解式操作。' },
+  { name: '小小應用家', question: '我能用它解決問題嗎？', desc: '生活情境、條件推理與跨題型應用。' }
+];
+
+/* 5、6、7 年級精選題庫（搭配動態題型產生器，確保每回合 3 題不重複且涵蓋多元題型） */
+const CHALLENGE_QUESTION_BANK = {
+  // ===== 國小五年級 =====
+  'g5|factor|basic|0': [
+    {
+      prompt: '關於「因數與整除」，下列哪一項敘述是<b>正確</b>的？',
+      answer: '24 ÷ 6 = 4 餘數為 0，所以 6 是 24 的因數',
+      distractors: [
+        '24 ÷ 5 = 4 … 4，所以 5 是 24 的因數',
+        '1 的因數有很多個，所以 1 是所有數的倍數',
+        '任何數最小的因數是 0，最大的因數是自己'
+      ],
+      explanation: '被除數 ÷ 除數 剛好整除（餘數為 0）時，除數和商都是被除數的因數；1 是所有正整數的因數，最大因數是自己。',
+      hints: [
+        '想一想：什麼叫做「整除」？分完之後能不能有剩下？',
+        '檢查除法算式的餘數是否為 0，再對照因數的定義。'
+      ]
+    },
+    {
+      prompt: '下列哪一組數字<b>全部</b>都是 <b>$18$</b> 的因數？',
+      answer: '1, 2, 3, 6, 9, 18',
+      distractors: ['1, 2, 4, 6, 9, 18', '2, 3, 4, 6, 12, 18', '1, 3, 5, 6, 9, 18'],
+      explanation: '18 = 1×18 = 2×9 = 3×6，所以 18 的因數有 1, 2, 3, 6, 9, 18（4 和 5 都不能整除 18）。',
+      hints: [
+        '用乘法成對找找看：哪兩個整數相乘會等於 18？',
+        '排除不能整除 18 的數字（例如 18 ÷ 4 有餘數）。'
+      ]
+    }
+  ],
+  'g5|factor|basic|1': [
+    {
+      prompt: '已知 $28 = 4 \\times 7$，請問下列哪一個數<b>不是</b> $28$ 的因數？',
+      answer: '8',
+      distractors: ['4', '7', '14'],
+      explanation: '28 = 1×28 = 2×14 = 4×7，所以 4、7、14 都是 28 的因數；28 ÷ 8 = 3 … 4 有餘數，8 不是 28 的因數。',
+      hints: [
+        '先找出 28 的其他因數對（例如 2 和 14）。',
+        '把各選項拿來除 28，找出有餘數的那一個。'
+      ]
+    }
+  ],
+  'g5|factor|basic|2': [
+    {
+      prompt: '小美有 <b>$16$</b> 顆貼紙，想平分給幾位小朋友且剛好分完（每人至少 1 顆），下列哪一種分法<b>不行</b>？',
+      answer: '平分給 6 位小朋友',
+      distractors: ['平分給 2 位小朋友', '平分給 4 位小朋友', '平分給 8 位小朋友'],
+      explanation: '16 ÷ 6 = 2 … 4，會剩下 4 顆貼紙無法剛好分完，所以 6 不是 16 的因數。',
+      hints: [
+        '「剛好分完」代表總數可以被小朋友的人數整除。',
+        '算算看 16 除以各選項的人數，哪一個會剩下貼紙？'
+      ]
+    }
+  ],
+  'g5|factor|practice|0': [
+    {
+      prompt: '關於正因數個數的觀念，下列哪一句話是<b>正確</b>的？',
+      answer: '只有 1 和自己兩個因數的數，一定是質數（大於 1）',
+      distractors: [
+        '數字越大，它的因數個數一定越多',
+        '所有的偶數都至少有 4 個因數',
+        '一個數的最大因數一定比它的最小倍數大'
+      ],
+      explanation: '例如 16 有 5 個因數（1,2,4,8,16），但比它大的 17 只有 2 個因數；2 是偶數但只有 2 個因數；任何數的最大因數與最小倍數都是「它自己」，兩者相等。',
+      hints: [
+        '舉反例檢驗看看：2 的因數有幾個？它是不是偶數？',
+        '一個數最大的因數是自己，最小的倍數也是自己。'
+      ]
+    }
+  ],
+  'g5|factor|practice|2': [
+    {
+      prompt: '有 <b>$36$</b> 張色紙，平分給全班同學後剛好分完，已知全班人數在 <b>$10$～$15$</b> 人之間，全班有幾人？',
+      answer: '12 人',
+      distractors: ['10 人', '14 人', '15 人'],
+      explanation: '36 的因數有 1, 2, 3, 4, 6, 9, 12, 18, 36，其中介於 10 到 15 之間的只有 12，所以全班有 12 人。',
+      hints: [
+        '全班人數必須是 36 的因數，且落在 10 到 15 之間。',
+        '列出 36 的因數，挑出符合範圍的那一個數字。'
+      ]
+    }
+  ],
+  'g5|multiple|basic|0': [
+    {
+      prompt: '下列哪一組數<b>全部</b>都是 <b>$7$</b> 的倍數？',
+      answer: '14, 21, 35, 49',
+      distractors: ['7, 14, 24, 28', '14, 21, 27, 42', '21, 28, 35, 45'],
+      explanation: '7×2=14、7×3=21、7×5=35、7×7=49，都是 7 的倍數；24、27、45 都不能被 7 整除。',
+      hints: [
+        '背誦 7 的乘法表，或用每個數字除以 7 看看有沒有餘數。',
+        '找出四個數都能被 7 整除的選項。'
+      ]
+    }
+  ],
+  'g5|multiple|practice|2': [
+    {
+      prompt: '阿豪每天存 <b>$15$</b> 元，請問存了幾天後，累積的存款金額<b>不可能</b>是下列哪一個數字？',
+      answer: '100 元',
+      distractors: ['90 元', '120 元', '150 元'],
+      explanation: '15 的倍數個位數只能是 0 或 5，且要能被 15 整除；100 ÷ 15 = 6 … 10，不是 15 的倍數。',
+      hints: [
+        '累積存款必須是 15 的倍數，也就是能被 15 整除。',
+        '把各選項除以 15，找出無法整除的金額。'
+      ]
+    }
+  ],
+  'g5|div510|basic|0': [
+    {
+      prompt: '一個整數同時是 <b>$2$</b> 的倍數和 <b>$5$</b> 的倍數，它的個位數字一定是多少？',
+      answer: '0',
+      distractors: ['2', '5', '8'],
+      explanation: '2 的倍數個位是 0,2,4,6,8；5 的倍數個位是 0 或 5。同時滿足兩者，個位數字一定是 0（也就是 10 的倍數）。',
+      hints: [
+        '先列出 2 的倍數個位數（0,2,4,6,8），再列出 5 的倍數個位數（0,5）。',
+        '找出兩個條件交集的個位數字。'
+      ]
+    }
+  ],
+  'g5|div510|practice|2': [
+    {
+      prompt: '四位數 <b>$436\\square$</b> 是 <b>$2$</b> 的倍數，但<b>不是</b> <b>$5$</b> 的倍數，$\\square$ 裡可以填入幾個不同的數字？',
+      answer: '4 個',
+      distractors: ['2 個', '3 個', '5 個'],
+      explanation: '是 2 的倍數代表 $\\square$ 可為 0, 2, 4, 6, 8；不是 5 的倍數代表不能是 0 或 5。排除 0 後剩下 2, 4, 6, 8，共 4 個數字。',
+      hints: [
+        '先寫出個位數是 2 的倍數的所有可能：0, 2, 4, 6, 8。',
+        '再去掉個位數是 0 或 5 的數字，數數看還剩幾個。'
+      ]
+    }
+  ],
+  'g5|gcd5|basic|2': [
+    {
+      prompt: '老師買了 <b>$18$</b> 枝鉛筆和 <b>$24$</b> 塊橡皮擦，平分給幾組同學，每組分到的鉛筆一樣多、橡皮擦也一樣多，且都剛好分完，最多可以分成幾組？',
+      answer: '6 組',
+      distractors: ['3 組', '9 組', '12 組'],
+      explanation: '18 的因數有 1,2,3,6,9,18；24 的因數有 1,2,3,4,6,8,12,24。共同因數是 1,2,3,6，最多可分 6 組。',
+      hints: [
+        '組數必須同時能整除 18 和 24，這是找公因數還是公倍數？',
+        '分別列出 18 與 24 的因數，找出最大的共同因數。'
+      ]
+    }
+  ],
+  'g5|lcm5|basic|2': [
+    {
+      prompt: '哥哥每 <b>$4$</b> 天去游泳一次，妹妹每 <b>$6$</b> 天去游泳一次。今天兩人一起去游泳，至少再過幾天兩人會再次一起去游泳？',
+      answer: '12 天',
+      distractors: ['6 天', '10 天', '24 天'],
+      explanation: '4 的倍數有 4, 8, 12, 16, 24…；6 的倍數有 6, 12, 18, 24…。共同倍數中最小的是 12，所以至少再過 12 天。',
+      hints: [
+        '兩人再次同時去游泳的天數，必須同時是 4 和 6 的倍數。',
+        '分別寫出 4 與 6 的倍數，找出共同出現的最小數字。'
+      ]
+    }
+  ],
+
+  // ===== 國小六年級 =====
+  'g6|prime|basic|0': [
+    {
+      prompt: '關於數字 <b>$1$</b> 與「質數、合數」的關係，下列哪一項說法<b>正確</b>？',
+      answer: '1 既不是質數，也不是合數',
+      distractors: [
+        '1 是最小的質數',
+        '1 是最小的合數',
+        '1 只有 1 個因數，所以它是質數'
+      ],
+      explanation: '大於 1 的整數才討論質數與合數；質數要有 2 個不同正因數，合數要有 3 個以上正因數，1 只有 1 個因數，因此兩者皆非。',
+      hints: [
+        '回想質數與合數的定義：質數需要幾個因數？',
+        '1 只有 1 個因數（就是 1 自己），所以它屬於特例。'
+      ]
+    }
+  ],
+  'g6|prime|practice|0': [
+    {
+      prompt: '下列關於質數的敘述，哪一項是<b>正確</b>的？',
+      answer: '2 是唯一的偶數質數',
+      distractors: [
+        '所有的質數都是奇數',
+        '91 是質數',
+        '兩個質數相乘一定是質數'
+      ],
+      explanation: '2 只有 1 和 2 兩個因數，是質數且為偶數；其他偶數都能被 2 整除不是質數。91 = 7 × 13 是合數；兩質數相乘至少有 4 個因數，是合數。',
+      hints: [
+        '想一想：2 是偶數嗎？它的因數有幾個？',
+        '試著算算看 91 能不能被 7 整除。'
+      ]
+    }
+  ],
+  'g6|primefactor|basic|0': [
+    {
+      prompt: '在進行短除法「質因數分解」時，左邊寫的除數必須符合什麼條件？',
+      answer: '必須是質數',
+      distractors: ['必須是偶數', '可以是任意合數', '必須是比被除數大的數'],
+      explanation: '質因數分解要把數拆成質數相乘，因此短除法左邊的除數只能用質數（如 2, 3, 5, 7…）來除。',
+      hints: [
+        '名稱叫做「質因數」分解，除數應該要是什麼數？',
+        '像 4、6、9 都是合數，應該繼續拆成質因數再除。'
+      ]
+    }
+  ],
+  'g6|div3|basic|0': [
+    {
+      prompt: '判斷一個多位數是不是 <b>$3$</b> 的倍數，最簡便的方法是看什麼？',
+      answer: '各位數字的和是不是 3 的倍數',
+      distractors: [
+        '個位數字是不是 3、6、9',
+        '個位數字是不是偶數',
+        '末兩位數是不是 3 的倍數'
+      ],
+      explanation: '3 的倍數判別法是將「各位數字全部加起來」，若總和是 3 的倍數，原數就是 3 的倍數（不能只看個位數）。',
+      hints: [
+        '12 和 21 的個位數不同，但它們都是 3 的倍數，為什麼？',
+        '把每個位數的數字加在一起看看總和。'
+      ]
+    }
+  ],
+  'g6|div3|practice|2': [
+    {
+      prompt: '五位數 <b>$52\\square 14$</b> 是 <b>$3$</b> 的倍數，$\\square$ 裡<b>不可能</b>填入下列哪一個數字？',
+      answer: '2',
+      distractors: ['0', '3', '6'],
+      explanation: '已知數字和為 5 + 2 + 1 + 4 = 12。若 $\\square$ 填入 2，總和為 14，14 不是 3 的倍數；填入 0, 3, 6 總和分別為 12, 15, 18，都是 3 的倍數。',
+      hints: [
+        '先把已知的數字加起來：5 + 2 + 1 + 4 = 12。',
+        '把各選項加進 12 裡，找出不是 3 的倍數的那一個。'
+      ]
+    }
+  ],
+  'g6|gcd6|practice|2': [
+    {
+      prompt: '有一張長 <b>$30$</b> 公分、寬 <b>$24$</b> 公分的長方形紙，要剪成大小相同、沒有剩餘的最大正方形，最多可以剪成幾個？',
+      answer: '20 個',
+      distractors: ['6 個', '12 個', '30 個'],
+      explanation: '30 與 24 的最大公因數是 6（正方形邊長 6 公分）。長可剪 30 ÷ 6 = 5 塊，寬可剪 24 ÷ 6 = 4 塊，共 5 × 4 = 20 個。',
+      hints: [
+        '先求 30 和 24 的最大公因數，這就是正方形的邊長。',
+        '算出「長可以剪幾排」與「寬可以剪幾排」，再相乘求總個數。'
+      ]
+    }
+  ],
+  'g6|lcm6|practice|2': [
+    {
+      prompt: '用長 <b>$12$</b> 公分、寬 <b>$8$</b> 公分的長方形磁磚拼成一個最小的正方形，一共需要幾塊磁磚？',
+      answer: '6 塊',
+      distractors: ['24 塊', '12 塊', '4 塊'],
+      explanation: '12 與 8 的最小公倍數是 24（正方形邊長 24 公分）。長需要 24 ÷ 12 = 2 塊，寬需要 24 ÷ 8 = 3 塊，共 2 × 3 = 6 塊。',
+      hints: [
+        '先找出 12 和 8 的最小公倍數，求出最小正方形的邊長。',
+        '別忘了題目問的是「幾塊磁磚」，要用邊長分別除以長與寬再相乘！'
+      ]
+    }
+  ],
+
+  // ===== 國中一年級 =====
+  'g7|divadvanced|basic|0': [
+    {
+      prompt: '下列關於倍數判別法則的敘述，哪一項是<b>正確</b>的？',
+      answer: '末兩位數是 4 的倍數（或 00），原數就是 4 的倍數',
+      distractors: [
+        '各位數字和是 4 的倍數，原數就是 4 的倍數',
+        '個位數字是 9 的數，一定是 9 的倍數',
+        '一個數是 9 的倍數，它就一定是 3 的倍數，反過來也成立'
+      ],
+      explanation: '4 的倍數看末兩位；9 的倍數看各位數字和；9 的倍數一定是 3 的倍數，但 3 的倍數不一定是 9 的倍數（如 6 是 3 的倍數但不是 9 的倍數）。',
+      hints: [
+        '因為 $100$ 是 $4$ 的倍數，百位以上的數字都能被 $4$ 整除，所以只需看末兩位。',
+        '想想看：6 是 3 的倍數，它是 9 的倍數嗎？'
+      ]
+    }
+  ],
+  'g7|divadvanced|practice|2': [
+    {
+      prompt: '六位數 <b>$27183\\square$</b> 是 <b>$4$</b> 的倍數，且也是 <b>$3$</b> 的倍數，$\\square$ 裡應該填入哪一個數字？',
+      answer: '6',
+      distractors: ['0', '2', '4'],
+      explanation: '末兩位 $3\\square$ 要是 4 的倍數，可能是 32 或 36。已知數字和為 2+7+1+8+3 = 21（已是 3 的倍數），所以 $\\square$ 也要是 3 的倍數，故選 6。',
+      hints: [
+        '先看末兩位「3□」，哪幾個數字能讓它變成 4 的倍數？',
+        '再檢查各位數字和 21 + □ 是不是 3 的倍數。'
+      ]
+    }
+  ],
+  'g7|standard|basic|0': [
+    {
+      prompt: '下列哪一個式子符合<b>「標準分解式」</b>的規定？',
+      answer: '2^3 \\times 3^2 \\times 5',
+      distractors: ['2^2 \\times 9 \\times 5', '3^2 \\times 2^3 \\times 5', '2^2 \\times 4 \\times 7'],
+      explanation: '標準分解式要求「底數皆為質數」且「由小到大排列」，次方為 1 時通常省略不寫（如 5）。9 與 4 是合數，3²×2³×5 順序未由小到大。',
+      hints: [
+        '檢查每個底數是不是質數（不能有 4、6、8、9）。',
+        '檢查底數有沒有由小到大排列（例如 2 在前、3 在中、5 在後）。'
+      ]
+    }
+  ],
+  'g7|standard|practice|2': [
+    {
+      prompt: '已知 $180 = 2^2 \\times 3^2 \\times 5$，請問 $180$ 一共有<b>幾個</b>正因數？',
+      answer: '18 個',
+      distractors: ['6 個', '12 個', '24 個'],
+      explanation: '由標準分解式 $2^2 \\times 3^2 \\times 5^1$，正因數個數為 $(2+1)\\times(2+1)\\times(1+1) = 3\\times 3\\times 2 = 18$ 個。',
+      hints: [
+        '標準分解式 $p^a \\times q^b \\times r^c$ 的正因數個數公式是 $(a+1)(b+1)(c+1)$。',
+        '別忘了 5 的次方是 1，加 1 後是 2。'
+      ]
+    }
+  ],
+  'g7|gcd7|basic|0': [
+    {
+      prompt: '若甲數 $= 2^3 \\times 3^2$，乙數 $= 2^2 \\times 3^4 \\times 5$，求甲、乙兩數的最大公因數時，底數 $2$ 和 $3$ 的次方應該如何選取？',
+      answer: '2 的次方取 2，3 的次方取 2',
+      distractors: [
+        '2 的次方取 3，3 的次方取 4',
+        '2 的次方取 2，3 的次方取 4，並乘上 5',
+        '兩個數的次方相加'
+      ],
+      explanation: '最大公因數只取「共同質因數」且「次方取小」：2³ 與 2² 取 2²；3² 與 3⁴ 取 3²；5 只出現在乙數，不列入最大公因數。',
+      hints: [
+        '牢記口訣：公因數「取共同、次方取小」。',
+        '5 只有乙數有，甲數沒有，所以不會是公因數。'
+      ]
+    }
+  ],
+  'g7|lcm7|practice|2': [
+    {
+      prompt: '已知甲數 $= 2^2 \\times 3 \\times 5$，乙數 $= 2^3 \\times 3^2$，若 $k$ 是甲、乙兩數的最小公倍數，則 $k$ 的標準分解式為何？',
+      answer: '2^3 \\times 3^2 \\times 5',
+      distractors: ['2^2 \\times 3', '2^5 \\times 3^3 \\times 5', '2^3 \\times 3^2'],
+      explanation: '最小公倍數要收集「所有出現的質因數底數」且「次方取大」：2 取 2³、3 取 3²、5 取 5¹，故為 $2^3 \\times 3^2 \\times 5$。',
+      hints: [
+        '牢記口訣：公倍數「全部都要、次方取大」。',
+        '2 的次方比較 2 與 3 取大；3 的次方比較 1 與 2 取大；5 也要保留。'
+      ]
+    }
+  ]
+};
+
+let challengeV2 = {
+  grade: null, topic: null, difficulty: null, mission: 0,
+  questionIndex: 0, correctInRound: 0, selected: null, wrongCount: 0,
+  disabledOptions: [], questions: [], current: null, hintLevel: 0,
+  firstAttemptCorrect: false, hadWrong: false, solvedCorrectly: false,
+  finalized: false, answeredCurrent: false, usedPrompts: []
+};
+function createEmptyChallengeData(){
+  return {
+    completed: {},
+    stats: { answered: 0, correct: 0, firstTryCorrect: 0, hints: 0, rounds: 0, missions: 0, topics: 0, independentAttempts: 0, independentCorrect: 0 },
+    bestCombo: 0, mastery: {}, dailyXp: { date: '', earned: 0 }, xpClaimed: {}
+  };
+}
+
+let challengeData = createEmptyChallengeData();
+
+const LEARNING_BACKUP_FORMAT = 'math-adventure-learning-backup';
+const LEARNING_BACKUP_VERSION = 1;
+
+function setLearningBackupStatus(message, isError = false){
+  const el = document.getElementById('learningBackupStatus');
+  if(!el) return;
+  el.textContent = message;
+  el.className = 'text-sm font-bold ' + (isError ? 'text-rose-600' : 'text-emerald-700');
+}
+
+function readStoredJson(key){
+  const raw = localStorage.getItem(key);
+  if(!raw) return null;
+  return JSON.parse(raw);
+}
+
+function exportLearningBackup(){
+  try{
+    const backup = {
+      format: LEARNING_BACKUP_FORMAT,
+      version: LEARNING_BACKUP_VERSION,
+      exportedAt: new Date().toISOString(),
+      appName: '因數與倍數數學學習網站',
+      data: {
+        math_adventure_save: readStoredJson('math_adventure_save'),
+        challenge_data_v2: readStoredJson('challenge_data_v2')
+      }
+    };
+
+    const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    const date = new Date();
+    const dateText = [
+      date.getFullYear(),
+      String(date.getMonth() + 1).padStart(2, '0'),
+      String(date.getDate()).padStart(2, '0')
+    ].join('');
+    link.href = url;
+    link.download = `數學學習紀錄_${dateText}.json`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+    setLearningBackupStatus('備份檔已產生，請確認瀏覽器已完成下載，並妥善保存檔案。');
+  }catch(error){
+    console.error('匯出學習紀錄失敗：', error);
+    setLearningBackupStatus('匯出失敗，可能是瀏覽器儲存資料格式異常。', true);
+    alert('無法匯出學習紀錄，請重新整理頁面後再試一次。');
+  }
+}
+
+function validateLearningBackup(backup){
+  if(!backup || typeof backup !== 'object') throw new Error('檔案內容不是有效的物件。');
+  if(backup.format !== LEARNING_BACKUP_FORMAT) throw new Error('這不是本網站產生的學習紀錄備份檔。');
+  if(backup.version !== LEARNING_BACKUP_VERSION) throw new Error('備份檔版本不相容，請使用相同或更新版本的網站還原。');
+  if(!backup.data || typeof backup.data !== 'object') throw new Error('備份檔缺少學習資料。');
+
+  const game = backup.data.math_adventure_save;
+  const challenge = backup.data.challenge_data_v2;
+  if(game !== null && (typeof game !== 'object' || Array.isArray(game))) throw new Error('一般戰績資料格式不正確。');
+  if(challenge !== null && (typeof challenge !== 'object' || Array.isArray(challenge))) throw new Error('闖關紀錄資料格式不正確。');
+  if(game && game.unlockedBadges !== undefined && !Array.isArray(game.unlockedBadges)) throw new Error('成就勳章資料格式不正確。');
+  if(challenge && challenge.completed !== undefined && (typeof challenge.completed !== 'object' || Array.isArray(challenge.completed))) throw new Error('關卡完成紀錄格式不正確。');
+  return true;
+}
+
+async function importLearningBackup(event){
+  const input = event.target;
+  const file = input.files && input.files[0];
+  if(!file) return;
+
+  try{
+    if(file.size > 5 * 1024 * 1024) throw new Error('備份檔超過 5 MB，請確認選取的是本網站的 JSON 備份檔。');
+    const backup = JSON.parse(await file.text());
+    validateLearningBackup(backup);
+
+    const exportedAt = backup.exportedAt ? new Date(backup.exportedAt).toLocaleString('zh-TW') : '未知時間';
+    const ok = confirm(
+      `備份時間：${exportedAt}\n\n匯入後會以備份檔取代這台裝置目前的學習紀錄。\n系統會先在本機保留一份還原前備份。\n\n確定要繼續嗎？`
+    );
+    if(!ok) return;
+
+    // 匯入前先在本機保留目前資料，避免選錯備份後無法回復。
+    const safetyCopy = {
+      format: LEARNING_BACKUP_FORMAT,
+      version: LEARNING_BACKUP_VERSION,
+      exportedAt: new Date().toISOString(),
+      data: {
+        math_adventure_save: readStoredJson('math_adventure_save'),
+        challenge_data_v2: readStoredJson('challenge_data_v2')
+      }
+    };
+    localStorage.setItem('math_adventure_restore_safety_backup', JSON.stringify(safetyCopy));
+
+    if(backup.data.math_adventure_save){
+      localStorage.setItem('math_adventure_save', JSON.stringify(backup.data.math_adventure_save));
+    }else{
+      localStorage.removeItem('math_adventure_save');
+    }
+    if(backup.data.challenge_data_v2){
+      localStorage.setItem('challenge_data_v2', JSON.stringify(backup.data.challenge_data_v2));
+    }else{
+      localStorage.removeItem('challenge_data_v2');
+    }
+
+    setLearningBackupStatus('紀錄匯入成功，正在重新載入網站……');
+    alert('學習紀錄已還原！網站即將重新載入。');
+    window.location.reload();
+  }catch(error){
+    console.error('匯入學習紀錄失敗：', error);
+    setLearningBackupStatus('匯入失敗：' + (error.message || '檔案格式錯誤。'), true);
+    alert('匯入失敗：' + (error.message || '請確認檔案是否正確。'));
+  }finally{
+    input.value = '';
+  }
+}
+
+function challengeLoadData(){
+  try{
+    const d = JSON.parse(localStorage.getItem('challenge_data_v2') || '{}');
+    challengeData = {
+      ...challengeData, ...d,
+      completed: d.completed || {}, mastery: d.mastery || {},
+      dailyXp: d.dailyXp || { date: '', earned: 0 }, xpClaimed: d.xpClaimed || {},
+      stats: { ...challengeData.stats, ...(d.stats || {}) }
+    };
+  }catch(e){ console.warn(e); }
+}
+
+function challengeSaveData(){
+  try{ localStorage.setItem('challenge_data_v2', JSON.stringify(challengeData)); }
+  catch(e){ console.warn('闖關進度儲存失敗', e); }
+  challengeRenderDashboard();
+}
+
+let isTeacherChallengeView = false;
+function toggleTeacherChallengeView(){
+  isTeacherChallengeView = !isTeacherChallengeView;
+  const panel = document.getElementById('teacherChallengePanel');
+  const btn = document.getElementById('toggleTeacherViewBtn');
+  const text = document.getElementById('toggleTeacherViewText');
+  if(panel) panel.classList.toggle('hidden', !isTeacherChallengeView);
+  if(btn){
+    btn.setAttribute('aria-expanded', String(isTeacherChallengeView));
+    btn.classList.toggle('bg-indigo-600', isTeacherChallengeView);
+    btn.classList.toggle('text-white', isTeacherChallengeView);
+    btn.classList.toggle('border-indigo-600', isTeacherChallengeView);
+    btn.classList.toggle('bg-slate-50', !isTeacherChallengeView);
+    btn.classList.toggle('text-slate-600', !isTeacherChallengeView);
+    btn.classList.toggle('border-slate-200', !isTeacherChallengeView);
+  }
+  if(text) text.textContent = isTeacherChallengeView ? '教師檢視：開啟' : '教師檢視：關閉';
+}
+
+function challengeRenderDashboard(){
+  const ids = Object.keys(challengeData.completed || {}), done = ids.filter(k => challengeData.completed[k]).length;
+  const topicDone = new Set(ids.filter(k => challengeData.completed[k]).map(k => k.split('|').slice(0, 2).join('|'))).size;
+  const st = challengeData.stats || {}, acc = st.answered ? Math.round(st.correct / st.answered * 100) : 0;
+  const independent = st.independentAttempts ? Math.round((st.independentCorrect || 0) / st.independentAttempts * 100) : 0;
+  const mastered = Object.values(challengeData.mastery || {}).filter(x => x && x.mastered).length;
+  const set = (id, v) => { const e = document.getElementById(id); if(e) e.textContent = v; };
+  set('challengeDashTasks', done); set('challengeDashTopics', topicDone); set('challengeDashRounds', st.rounds || 0); set('challengeDashAccuracy', acc + '%');
+  set('challengeDashIndependent', independent + '%'); set('challengeDashMastered', mastered); set('challengeDashHints', st.hints || 0);
+  const box = document.getElementById('challengeDashBreakdown');
+  if(box){
+    const names = { g5: '國小五年級', g6: '國小六年級', g7: '國中一年級' };
+    const gradeCounts = {};
+    ids.filter(k => challengeData.completed[k]).forEach(k => { const g = k.split('|')[0]; gradeCounts[g] = (gradeCounts[g] || 0) + 1; });
+    box.innerHTML = Object.entries(names).map(([g, n]) => `<div class="flex items-center justify-between rounded-2xl bg-slate-50 border border-slate-200/80 px-4 py-3"><span class="font-bold text-slate-700">${n} 任務完成</span><span class="font-black text-indigo-700 text-lg">${gradeCounts[g] || 0}</span></div>`).join('');
+  }
+}
+
+function challengeKey(g, t, d, m){ return `${g}|${t}|${d}|${m}`; }
+function challengeIsDone(g, t, d, m){ return !!challengeData.completed[challengeKey(g, t, d, m)]; }
+function challengeTopicDone(g, t, d){ return [0, 1, 2].every(m => challengeIsDone(g, t, d, m)); }
+function challengeDifficultyDone(g, t){ return challengeTopicDone(g, t, 'basic'); }
+function challengeMissionUnlocked(g, t, d, m){ if(m === 0) return true; return challengeIsDone(g, t, d, m - 1); }
+function challengeGetCurriculum(){ return CHALLENGE_CURRICULUM[challengeV2.grade]; }
+function challengeGetTopic(){ return challengeGetCurriculum().topics.find(t => t.id === challengeV2.topic); }
+
+function challengeFormatOptionHtml(text){
+  const str = String(text).trim();
+  const hasChinese = /[一-龥]/.test(str);
+  return hasChinese ? str : `$${str}$`;
+}
+
+function challengeRenderGradeCards(){
+  const gradeBox = document.getElementById('challengeGradeCards');
+  if(!gradeBox) return;
+  gradeBox.innerHTML = Object.entries(CHALLENGE_CURRICULUM).map(([id, g]) => {
+    const isActive = challengeV2.grade === id;
+    const cardClass = isActive
+      ? 'text-left p-5 rounded-2xl border-2 border-indigo-600 bg-indigo-600 text-white shadow-md transition-all cursor-pointer'
+      : 'text-left p-5 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:border-indigo-400 hover:bg-indigo-50/50 text-slate-800 transition-all cursor-pointer';
+    const titleClass = isActive ? 'text-2xl font-black text-white' : 'text-2xl font-black text-indigo-700';
+    const subClass = isActive ? 'text-sm font-bold text-indigo-100 mt-1' : 'text-sm font-bold text-slate-500 mt-1';
+    const countClass = isActive ? 'text-sm font-bold text-white/90 mt-3' : 'text-sm font-semibold text-slate-600 mt-3';
+    return `<button type="button" aria-pressed="${isActive}" onclick="challengeSelectGrade('${id}')" class="${cardClass}"><div class="${titleClass}">${g.name}</div><div class="${subClass}">${g.subtitle}</div><div class="${countClass}">${g.topics.length} 個主題關卡</div></button>`;
+  }).join('');
+}
+
+function challengeRenderTopicCards(){
+  const g = challengeV2.grade;
+  if(!g) return;
+  const topics = CHALLENGE_CURRICULUM[g].topics;
+  document.getElementById('challengeTopicCards').innerHTML = topics.map((t, i) => {
+    const isActive = challengeV2.topic === t.id;
+    const isDone = challengeTopicDone(g, t.id, 'basic');
+    const cardClass = isActive
+      ? 'text-left p-4 rounded-2xl border-2 border-indigo-600 bg-indigo-600 text-white shadow-md transition-all cursor-pointer'
+      : 'text-left p-4 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:border-indigo-400 hover:bg-indigo-50/50 text-slate-800 transition-all cursor-pointer';
+    const badgeClass = isActive
+      ? 'w-9 h-9 rounded-xl bg-white text-indigo-600 font-black flex items-center justify-center shrink-0'
+      : 'w-9 h-9 rounded-xl bg-indigo-100 text-indigo-700 font-black flex items-center justify-center shrink-0';
+    const nameClass = isActive ? 'font-black text-lg text-white' : 'font-black text-lg text-slate-800';
+    const methodClass = isActive ? 'text-sm text-indigo-100 mt-1' : 'text-sm text-slate-500 mt-1';
+    const statusClass = isActive
+      ? 'text-xs font-bold mt-2 text-amber-200'
+      : `text-xs font-bold mt-2 ${isDone ? 'text-emerald-700' : 'text-slate-500'}`;
+    return `<button type="button" aria-pressed="${isActive}" onclick="challengeSelectTopic('${t.id}')" class="${cardClass}"><div class="flex items-start gap-3"><span class="${badgeClass}">${i + 1}</span><div><div class="${nameClass}">${t.name}</div><div class="${methodClass}">${t.method}</div><div class="${statusClass}">基礎關卡：${isDone ? '✓ 已完成' : '尚未完成'}</div></div></div></button>`;
+  }).join('');
+}
+
+function challengeRenderDifficultyCards(){
+  const g = challengeV2.grade, t = challengeV2.topic;
+  if(!g || !t) return;
+  const basicDone = challengeTopicDone(g, t, 'basic');
+  const unlockedPractice = challengeDifficultyDone(g, t);
+  const basicActive = challengeV2.difficulty === 'basic';
+  const practiceActive = challengeV2.difficulty === 'practice';
+
+  const basicClass = basicActive
+    ? 'text-left p-5 rounded-2xl border-2 border-indigo-600 bg-indigo-600 text-white shadow-md transition-all cursor-pointer'
+    : 'text-left p-5 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:border-indigo-400 hover:bg-indigo-50/50 text-slate-800 transition-all cursor-pointer';
+
+  const practiceClass = !unlockedPractice
+    ? 'text-left p-5 rounded-2xl border-2 border-slate-200 bg-slate-100 text-slate-400 opacity-65 cursor-not-allowed'
+    : practiceActive
+      ? 'text-left p-5 rounded-2xl border-2 border-indigo-600 bg-indigo-600 text-white shadow-md transition-all cursor-pointer'
+      : 'text-left p-5 rounded-2xl border-2 border-slate-200 bg-slate-50 hover:border-indigo-400 hover:bg-indigo-50/50 text-slate-800 transition-all cursor-pointer';
+
+  document.getElementById('challengeDifficultyCards').innerHTML = `
+    <button type="button" aria-pressed="${basicActive}" onclick="challengeSelectDifficulty('basic')" class="${basicClass}">
+      <div class="text-2xl font-black ${basicActive ? 'text-white' : 'text-emerald-700'}">基礎任務</div>
+      <div class="${basicActive ? 'text-indigo-100' : 'text-slate-600'} mt-2 font-medium">先熟悉觀念與基本操作</div>
+      <div class="text-sm font-bold mt-3 ${basicActive ? 'text-amber-200' : 'text-emerald-700'}">${basicDone ? '✓ 已完成，可繼續練習' : '依序完成 3 個任務'}</div>
+    </button>
+    <button type="button" aria-pressed="${practiceActive}" onclick="challengeSelectDifficulty('practice')" ${unlockedPractice ? '' : 'disabled'} class="${practiceClass}">
+      <div class="text-2xl font-black ${!unlockedPractice ? 'text-slate-400' : practiceActive ? 'text-white' : 'text-amber-700'}">熟練任務</div>
+      <div class="${!unlockedPractice ? 'text-slate-400' : practiceActive ? 'text-indigo-100' : 'text-slate-600'} mt-2 font-medium">增加條件、步驟與應用思考</div>
+      <div class="text-sm font-bold mt-3 ${!unlockedPractice ? 'text-slate-400' : practiceActive ? 'text-amber-200' : 'text-amber-700'}">${unlockedPractice ? '已解鎖' : '完成基礎任務後解鎖'}</div>
+    </button>`;
+}
+
+function challengeRenderHome(){
+  challengeLoadData();
+  challengeRenderGradeCards();
+}
+
+function challengeSelectGrade(g){
+  challengeV2.grade = g;
+  challengeV2.topic = null;
+  challengeV2.difficulty = null;
+  challengeRenderGradeCards();
+  document.getElementById('challengeTopicPanel').classList.remove('hidden');
+  document.getElementById('challengeDifficultyPanel').classList.add('hidden');
+  document.getElementById('challengeMissionPanel').classList.add('hidden');
+  challengeRenderTopicCards();
+}
+
+function challengeSelectTopic(t){
+  challengeV2.topic = t;
+  challengeV2.difficulty = null;
+  challengeRenderTopicCards();
+  document.getElementById('challengeDifficultyPanel').classList.remove('hidden');
+  document.getElementById('challengeMissionPanel').classList.add('hidden');
+  challengeRenderDifficultyCards();
+}
+
+function challengeSelectDifficulty(d){
+  if(d === 'practice' && !challengeDifficultyDone(challengeV2.grade, challengeV2.topic)) return;
+  challengeV2.difficulty = d;
+  challengeRenderDifficultyCards();
+  document.getElementById('challengeMissionPanel').classList.remove('hidden');
+  document.getElementById('challengeMissionIntro').textContent = `${challengeGetCurriculum().name}｜${challengeGetTopic().name}｜${d === 'basic' ? '基礎任務' : '熟練任務'}。每個任務每回合 3 題，融合題庫與動態題型，可重複練習。`;
+  challengeRenderMissions();
+}
+
+function challengeRenderMissions(){
+  const g = challengeV2.grade, t = challengeV2.topic, d = challengeV2.difficulty;
+  document.getElementById('challengeMissionCards').innerHTML = CHALLENGE_MISSIONS.map((m, i) => {
+    const done = challengeIsDone(g, t, d, i), unlocked = challengeMissionUnlocked(g, t, d, i);
+    return `<div class="p-5 rounded-2xl border-2 flex flex-col justify-between ${done ? 'border-emerald-200 bg-emerald-50/70' : unlocked ? 'border-slate-200 bg-slate-50' : 'border-slate-200 bg-slate-100 opacity-65'}">
+      <div>
+        <div class="font-black text-lg text-slate-800">任務 ${i + 1}｜${m.name}</div>
+        <div class="text-sm text-slate-600 mt-1.5 leading-relaxed">${m.desc}</div>
+        <div class="text-sm font-bold mt-3 ${done ? 'text-emerald-700' : unlocked ? 'text-indigo-700' : 'text-slate-400'}">${done ? '✓ 已完成，可再練習' : unlocked ? '已解鎖' : '完成前一任務後解鎖'}</div>
+      </div>
+      <button type="button" ${unlocked ? '' : 'disabled'} onclick="challengeStartMission(${i})" class="w-full mt-4 py-3 rounded-xl font-extrabold transition-all ${unlocked ? 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm cursor-pointer' : 'bg-slate-200 text-slate-400 cursor-not-allowed'}">${done ? '再練一次' : '開始任務'}</button>
+    </div>`;
+  }).join('');
+}
+
+function challengeBackToGrades(){
+  challengeV2.grade = null; challengeV2.topic = null; challengeV2.difficulty = null;
+  challengeRenderGradeCards();
+  document.getElementById('challengeTopicPanel').classList.add('hidden');
+  document.getElementById('challengeDifficultyPanel').classList.add('hidden');
+  document.getElementById('challengeMissionPanel').classList.add('hidden');
+}
+function challengeBackToTopics(){
+  challengeV2.topic = null; challengeV2.difficulty = null;
+  challengeRenderTopicCards();
+  document.getElementById('challengeDifficultyPanel').classList.add('hidden');
+  document.getElementById('challengeMissionPanel').classList.add('hidden');
+}
+function challengeBackToDifficulty(){
+  challengeV2.difficulty = null;
+  challengeRenderDifficultyCards();
+  document.getElementById('challengeMissionPanel').classList.add('hidden');
+}
+function challengeExitToMissions(){
+  document.getElementById('challengePlayArea').classList.add('hidden');
+  document.getElementById('challengeHome').classList.remove('hidden');
+  challengeRenderMissions();
+}
+
+function challengeToday(){ const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+function challengeAwardXP(amount, reason = 'answer'){
+  const today = challengeToday(); if(challengeData.dailyXp.date !== today) challengeData.dailyXp = { date: today, earned: 0 };
+  const dailyCap = 150, available = Math.max(0, dailyCap - (challengeData.dailyXp.earned || 0)), award = Math.min(amount, available);
+  if(award > 0){ addExp(award); challengeData.dailyXp.earned = (challengeData.dailyXp.earned || 0) + award; }
+  return award;
+}
+function challengeQuestionFingerprint(q){ return `${challengeV2.grade}|${challengeV2.topic}|${challengeV2.difficulty}|${q.prompt}|${q.answer}`; }
+function challengeFinalizeQuestion(){
+  if(challengeV2.finalized || !challengeV2.current) return; challengeV2.finalized = true;
+  const q = challengeV2.current, key = challengeKey(challengeV2.grade, challengeV2.topic, challengeV2.difficulty, 'mastery');
+  const record = challengeData.mastery[key] || { recent: [], mastered: false };
+  const independent = challengeV2.firstAttemptCorrect && challengeV2.hintLevel === 0;
+  record.recent.push(!!independent); if(record.recent.length > 9) record.recent.shift();
+  challengeData.stats.independentAttempts = (challengeData.stats.independentAttempts || 0) + 1;
+  if(independent) challengeData.stats.independentCorrect = (challengeData.stats.independentCorrect || 0) + 1;
+  if(record.recent.length >= 9 && record.recent.filter(Boolean).length >= 8) record.mastered = true;
+  record.lastScore = record.recent.filter(Boolean).length; record.updatedAt = challengeToday(); challengeData.mastery[key] = record;
+  const fingerprint = challengeQuestionFingerprint(q);
+  if(challengeV2.solvedCorrectly && !challengeData.xpClaimed[fingerprint]){
+    challengeData.xpClaimed[fingerprint] = true;
+    challengeAwardXP(independent ? 20 : challengeV2.hintLevel > 0 ? 12 : 8, 'question');
+    const claimKeys = Object.keys(challengeData.xpClaimed); if(claimKeys.length > 600) claimKeys.slice(0, claimKeys.length - 600).forEach(k => delete challengeData.xpClaimed[k]);
+  }
+}
+
+function challengeStartMission(m){
+  if(!challengeMissionUnlocked(challengeV2.grade, challengeV2.topic, challengeV2.difficulty, m)) return;
+  challengeV2.mission = m;
+  challengeV2.questionIndex = 0;
+  challengeV2.correctInRound = 0;
+  challengeV2.questions = [];
+  challengeV2.usedPrompts = [];
+  challengeV2.hintLevel = 0;
+  challengeData.stats.rounds++;
+  challengeSaveData();
+  document.getElementById('challengeHome').classList.add('hidden');
+  document.getElementById('challengePlayArea').classList.remove('hidden');
+  document.getElementById('challengePlayTitle').textContent = `任務 ${m + 1}｜${CHALLENGE_MISSIONS[m].name}`;
+  document.getElementById('challengeBreadcrumb').textContent = `${challengeGetCurriculum().name} › ${challengeGetTopic().name} › ${challengeV2.difficulty === 'basic' ? '基礎任務' : '熟練任務'}`;
+  challengeLoadQuestion();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function challengeRand(min, max){ return Math.floor(Math.random() * (max - min + 1)) + min; }
+function challengeShuffle(a){ return [...a].sort(() => Math.random() - 0.5); }
+function challengeFactors(n){ let a = []; for(let i = 1; i <= n; i++) if(n % i === 0) a.push(i); return a; }
+function challengeGcd(a, b){ while(b){ [a, b] = [b, a % b]; } return a; }
+function challengeLcm(a, b){ return a / challengeGcd(a, b) * b; }
+function challengeIsPrime(n){ if(n < 2) return false; for(let i = 2; i * i <= n; i++) if(n % i === 0) return false; return true; }
+function challengePF(n){ let f = {}; for(let p = 2; p * p <= n; p++) while(n % p === 0){ f[p] = (f[p] || 0) + 1; n /= p; } if(n > 1) f[n] = (f[n] || 0) + 1; return f; }
+function challengeFmtPF(f){ return Object.keys(f).sort((a, b) => a - b).map(p => f[p] > 1 ? `${p}^{${f[p]}}` : p).join(' \\times ') || '1'; }
+// 國小六年級尚未學習指數，質因數分解需將相同質因數逐一連乘。
+function challengeFmtPFExpanded(f){
+  return Object.keys(f).sort((a, b) => a - b)
+    .flatMap(p => Array(f[p]).fill(p))
+    .join(' \\times ') || '1';
+}
+function challengeFactorCountFromPF(f){ return Object.values(f).reduce((prod, exp) => prod * (exp + 1), 1); }
+
+function challengeBuildOptions(answer, distractorList){
+  const ansStr = String(answer).trim();
+  const uniqueDistractors = [];
+  for(const item of distractorList){
+    const s = String(item).trim();
+    if(s && s !== ansStr && !uniqueDistractors.includes(s)){
+      uniqueDistractors.push(s);
+    }
+    if(uniqueDistractors.length === 3) break;
+  }
+  const combined = [ansStr, ...uniqueDistractors];
+  const shuffled = challengeShuffle(combined);
+  return {
+    options: shuffled,
+    correctIndex: shuffled.indexOf(ansStr)
+  };
+}
+
+function challengeMakePFVariants(n, pf, formatter = challengeFmtPF){
+  const primes = Object.keys(pf).map(Number).sort((a, b) => a - b);
+  const variants = [];
+
+  if(pf[2] >= 2){
+    const rest = { ...pf };
+    if(rest[2] === 2) delete rest[2]; else rest[2] -= 2;
+    const restStr = formatter(rest);
+    variants.push(restStr === '1' ? '4' : `4 \\times ${restStr}`);
+  }
+  if(pf[3] >= 2){
+    const rest = { ...pf };
+    if(rest[3] === 2) delete rest[3]; else rest[3] -= 2;
+    const restStr = formatter(rest);
+    variants.push(restStr === '1' ? '9' : `9 \\times ${restStr}`);
+  }
+  if(pf[2] >= 1 && pf[3] >= 1){
+    const rest = { ...pf };
+    if(rest[2] === 1) delete rest[2]; else rest[2] -= 1;
+    if(rest[3] === 1) delete rest[3]; else rest[3] -= 1;
+    const restStr = formatter(rest);
+    variants.push(restStr === '1' ? '6' : `6 \\times ${restStr}`);
+  }
+
+  primes.forEach(p => {
+    const plusOne = { ...pf, [p]: pf[p] + 1 };
+    variants.push(formatter(plusOne));
+    if(pf[p] > 1){
+      const minusOne = { ...pf, [p]: pf[p] - 1 };
+      variants.push(formatter(minusOne));
+    }
+  });
+
+  if(primes.length >= 2){
+    const reversedOrder = [...primes].reverse()
+      .flatMap(p => Array(pf[p]).fill(String(p))).join(' \\times ');
+    variants.push(reversedOrder);
+  }
+
+  [n + 6, n + 12, Math.max(6, n - 6), n * 2].forEach(cand => {
+    variants.push(formatter(challengePF(cand)));
+  });
+
+  return variants;
+}
+
+function challengePickBankQuestion(g, t, d, m){
+  const exactKey = `${g}|${t}|${d}|${m}`;
+  const fallbackKeys = [
+    exactKey,
+    `${g}|${t}|${d === 'basic' ? 'practice' : 'basic'}|${m}`,
+    `${g}|${t}|basic|0`,
+    `${g}|${t}|basic|1`,
+    `${g}|${t}|basic|2`,
+    `${g}|${t}|practice|0`,
+    `${g}|${t}|practice|2`
+  ];
+  const pool = [];
+  fallbackKeys.forEach(k => {
+    if(Array.isArray(CHALLENGE_QUESTION_BANK[k])){
+      CHALLENGE_QUESTION_BANK[k].forEach(item => {
+        if(!pool.some(existing => existing.prompt === item.prompt)){
+          pool.push(item);
+        }
+      });
+    }
+  });
+  const unused = pool.filter(item => !challengeV2.usedPrompts.includes(item.prompt));
+  if(unused.length === 0) return null;
+  const chosen = unused[challengeRand(0, unused.length - 1)];
+  const built = challengeBuildOptions(chosen.answer, chosen.distractors);
+  return {
+    prompt: chosen.prompt,
+    answer: String(chosen.answer).trim(),
+    options: built.options,
+    correctIndex: built.correctIndex,
+    explanation: chosen.explanation,
+    hints: [...chosen.hints, `解題示範：${chosen.explanation}`],
+    topic: t,
+    mission: m
+  };
+}
+
+function challengeMakeDynamicQuestion(){
+  const g = challengeV2.grade, t = challengeV2.topic, d = challengeV2.difficulty, m = challengeV2.mission;
+  const easy = d === 'basic';
+  let a = challengeRand(12, 45), b = challengeRand(10, 36), ans, rawDistractors, prompt, explain, hints;
+
+  if(t === 'factor'){
+    const subMode = m === 0 ? 'pair_or_count' : (m === 1 ? 'find_factor' : 'word_factor');
+    if(subMode === 'pair_or_count' && !easy){
+      a = [12, 18, 24, 30, 36, 48][challengeRand(0, 5)];
+      const cnt = challengeFactors(a).length;
+      ans = `${cnt} 個`;
+      rawDistractors = [`${cnt - 1} 個`, `${cnt + 1} 個`, `${cnt + 2} 個`, `${Math.max(2, cnt - 2)} 個`];
+      prompt = `數字 <b>$${a}$</b> 一共有幾個正因數？`;
+      explain = `$${a}$ 的正因數有：${challengeFactors(a).join(', ')}，總共有 ${cnt} 個。`;
+      hints = [
+        '建議用「乘法成對法」由小到大找因數，才不會漏掉。',
+        `從 1 開始試除 $${a}$，記得把每一對因數都算進去。`
+      ];
+    } else {
+      a = (easy ? [12, 18, 20, 24, 30, 36] : [48, 54, 60, 72, 84, 90])[challengeRand(0, 5)];
+      const fs = challengeFactors(a).filter(x => x > 1 && x < a);
+      ans = fs[challengeRand(0, fs.length - 1)];
+      rawDistractors = [ans + 1, Math.max(2, ans - 1), ans + 3, a - 1, a + 2, Math.floor(a / 2) + 1].filter(x => a % x !== 0 && x > 1);
+      prompt = m === 2
+        ? `有 <b>$${a}$</b> 顆小球，要每袋裝相同數量且剛好裝完。下列哪一個「每袋顆數」可行？`
+        : `下列哪一個數是 <b>$${a}$</b> 的因數？`;
+      explain = `因為 $${a} \\div ${ans} = ${a / ans}$，沒有餘數，所以 $${ans}$ 是 $${a}$ 的因數。`;
+      hints = [
+        '因數表示可以把一個數平均分完，不會有餘數。',
+        `試著用 $${a}$ 除以各個選項，找出能剛好整除的數字。`
+      ];
+    }
+  } else if(t === 'multiple'){
+    a = easy ? challengeRand(3, 12) : challengeRand(11, 25);
+    const k = challengeRand(easy ? 3 : 4, easy ? 8 : 12);
+    ans = a * k;
+    rawDistractors = [ans + 1, ans - 1, ans + 2, ans - 2, a * k + Math.floor(a / 2) + 1].filter(x => x > 0 && x % a !== 0);
+    prompt = m === 2
+      ? `每盒放 <b>$${a}$</b> 個文具，哪一個總數可以裝成完整的盒數？`
+      : `下列哪一個數是 <b>$${a}$</b> 的倍數？`;
+    explain = `$${a}$ 的倍數是 $${a}$ 乘以整數所得，因為 $${a} \\times ${k} = ${ans}$，所以答案是 $${ans}$。`;
+    hints = [
+      '倍數是由某個整數乘以 1、2、3……所得到的數。',
+      `檢查哪一個選項除以 $${a}$ 時，餘數剛好是 0。`
+    ];
+  } else if(t === 'div510'){
+    a = easy ? challengeRand(24, 995) : challengeRand(1020, 9985);
+    const rule = [2, 5, 10][challengeRand(0, 2)];
+    ans = (rule === 2 ? a % 2 === 0 : rule === 5 ? a % 5 === 0 : a % 10 === 0) ? '是' : '不是';
+    rawDistractors = ['是', '不是', '不一定', '無法判斷'];
+    prompt = `數字 <b>$${a}$</b> 是 $${rule}$ 的倍數嗎？`;
+    explain = `${rule === 2 ? '2 的倍數個位數字是 0、2、4、6、8。' : rule === 5 ? '5 的倍數個位數字是 0 或 5。' : '10 的倍數個位數字是 0。'} $${a}$ 的個位數字是 ${String(a).slice(-1)}，所以答案是「${ans}」。`;
+    hints = [
+      '判斷 2、5、10 的倍數時，只需要觀察數字的「個位數」。',
+      rule === 10 ? '10 的倍數，個位數字必須是 0。' : rule === 5 ? '5 的倍數，個位數字必須是 0 或 5。' : '2 的倍數，個位數字必須是 0、2、4、6 或 8。'
+    ];
+  } else if(t === 'gcd5' || t === 'lcm5' || t === 'gcd6' || t === 'lcm6' || t === 'gcd7' || t === 'lcm7'){
+    const isG = t.startsWith('gcd');
+    a = (easy ? [12, 18, 20, 24, 30, 36, 16, 28, 40, 45] : [48, 54, 60, 72, 84, 90, 96, 108, 120, 132])[challengeRand(0, 9)];
+    b = (easy ? [15, 18, 21, 24, 27, 30, 32, 35, 42, 48] : [42, 56, 63, 72, 80, 90, 96, 105, 112, 144])[challengeRand(0, 9)];
+    if(a === b) b = easy ? 18 : 72;
+    const gVal = challengeGcd(a, b);
+    const lVal = challengeLcm(a, b);
+    ans = isG ? gVal : lVal;
+    rawDistractors = isG
+      ? [lVal, gVal * 2, Math.max(1, Math.floor(gVal / 2)), Math.min(a, b), gVal + 2]
+      : [gVal, a * b, lVal * 2, Math.max(a, b), Math.floor(lVal / 2)];
+    prompt = m === 2
+      ? (isG
+        ? `有 <b>$${a}$</b> 個紅色和 <b>$${b}$</b> 個藍色物品，要平均分成最多相同組數且剛好分完，最多可以分幾組？`
+        : `兩個活動分別每 <b>$${a}$</b> 天、每 <b>$${b}$</b> 天舉行一次，今天同時舉行，最少幾天後再次同時舉行？`)
+      : `請計算 <b>$${a}$</b> 和 <b>$${b}$</b> 的${isG ? '最大公因數' : '最小公倍數'}。`;
+    explain = g === 'g5'
+      ? `分別列出 $${a}$ 與 $${b}$ 的${isG ? '因數' : '倍數'}，找出共同的部分，${isG ? '最大' : '最小'}的是 $${ans}$。`
+      : g === 'g6'
+        ? `使用短除法分解 $${a}$ 與 $${b}$，${isG ? '將左側共同質因數相乘' : '將左側與底部所有數相乘'}，得到 $${ans}$。`
+        : `寫出標準分解式後，${isG ? '取共同底數的較小次方相乘' : '取所有底數的較大次方相乘'}，結果是 $${ans}$。`;
+    hints = [
+      isG ? '這題是要找能同時整除兩數的「公因數」中最大的一個。' : '這題是要找同時為兩數倍數的「公倍數」中最小的一個。',
+      g === 'g5' ? '把兩數的因數或倍數依序列出來，圈出相同的數字比較看看。' : g === 'g6' ? '用短除法找出兩數共同的質因數，注意最後要乘哪些位置。' : '先換成標準分解式，再依口訣「最大公因數取小、最小公倍數取大」比較次方。'
+    ];
+  } else if(t === 'prime'){
+    const pool = easy ? [2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 15, 17, 19, 21, 23, 25, 27, 29] : [31, 33, 37, 39, 41, 43, 47, 49, 51, 53, 57, 59, 61, 63, 67, 71, 73, 79, 81, 83, 87, 89, 91, 93, 97];
+    a = pool[challengeRand(0, pool.length - 1)];
+    ans = challengeIsPrime(a) ? '質數' : '合數';
+    rawDistractors = ['質數', '合數', '奇數就是質數', '無法判斷'];
+    prompt = `數字 <b>$${a}$</b> 是質數還是合數？`;
+    explain = challengeIsPrime(a) ? `$${a}$ 只有 $1$ 和 $${a}$ 兩個正因數，因此是質數。` : `$${a}$ 除了 $1$ 和自己以外，還有其他因數，因此是合數。`;
+    hints = [
+      '質數只有 1 和自己兩個因數；合數則有 3 個以上的因數。',
+      `試著檢查 $${a}$ 能不能被 $2, 3, 5, 7$ 整除。`
+    ];
+  } else if(t === 'primefactor' || t === 'standard'){
+    a = (easy ? [18, 24, 30, 36, 40, 48] : [60, 72, 84, 90, 96, 120])[challengeRand(0, 5)];
+    const pf = challengePF(a);
+    const isGrade6PrimeFactor = (g === 'g6' && t === 'primefactor');
+    const formatter = isGrade6PrimeFactor ? challengeFmtPFExpanded : challengeFmtPF;
+    ans = formatter(pf);
+    rawDistractors = challengeMakePFVariants(a, pf, formatter);
+    prompt = isGrade6PrimeFactor
+      ? `<b>$${a}$</b> 的質因數分解，哪一個算式正確？（請將相同的質因數逐一寫出）`
+      : `下列哪一個是 <b>$${a}$</b> 的標準分解式？`;
+    explain = isGrade6PrimeFactor
+      ? `把 $${a}$ 用短除法拆解成質數相乘，將每個質因數逐一寫出，得到 $${ans}$。`
+      : `把 $${a}$ 拆解成質數相乘，底數由小到大排列並用次方表示，得到 $${ans}$。`;
+    hints = isGrade6PrimeFactor
+      ? [
+          '短除法左邊要使用質數，並把每次得到的質因數記錄下來。',
+          '相同的質因數也要逐一寫出，不要合併成右上角的次方。'
+        ]
+      : [
+          '標準分解式的底數必須全部都是「質數」（不能出現 4、6、9 等合數）。',
+          '確認所有底數已由小到大排列，並檢查相乘起來是否等於原數。'
+        ];
+  } else if(t === 'div3'){
+    a = easy ? challengeRand(112, 987) : challengeRand(1024, 9876);
+    const sum = Array.from(String(a)).reduce((s, c) => s + Number(c), 0);
+    ans = (sum % 3 === 0) ? '是' : '不是';
+    rawDistractors = ['是', '不是', '不一定', '無法判斷'];
+    prompt = `數字 <b>$${a}$</b> 是 $3$ 的倍數嗎？`;
+    explain = `$${a}$ 的各位數字和為 $${sum}$，因為 $${sum}$ ${sum % 3 === 0 ? '是' : '不是'} $3$ 的倍數，所以 $${a}$ ${ans === '是' ? '是' : '不是'} $3$ 的倍數。`;
+    hints = [
+      '判斷 3 的倍數不能只看個位數，要把「所有位數的數字加起來」。',
+      `先算出 $${a}$ 各位數字的總和，再看這個和能不能被 3 整除。`
+    ];
+  } else if(t === 'divadvanced'){
+    a = easy ? challengeRand(124, 988) : challengeRand(1024, 9988);
+    const rule = [3, 4, 9, 11][challengeRand(0, 3)];
+    const yes = rule === 3
+      ? Array.from(String(a)).reduce((s, c) => s + Number(c), 0) % 3 === 0
+      : rule === 9
+        ? Array.from(String(a)).reduce((s, c) => s + Number(c), 0) % 9 === 0
+        : rule === 4
+          ? Number(String(a).slice(-2)) % 4 === 0
+          : ((Array.from(String(a)).reduce((s, c, i) => s + (i % 2 === 0 ? 1 : -1) * Number(c), 0)) % 11 === 0);
+    ans = yes ? '是' : '不是';
+    rawDistractors = ['是', '不是', '不一定', '無法判斷'];
+    prompt = `數字 <b>$${a}$</b> 是 $${rule}$ 的倍數嗎？`;
+    explain = rule === 3 || rule === 9
+      ? `各位數字和為 $${Array.from(String(a)).reduce((s, c) => s + Number(c), 0)}$，依 $${rule}$ 的倍數判別規則，答案是「${ans}」。`
+      : rule === 4
+        ? `末兩位數是 $${String(a).slice(-2)}$，${Number(String(a).slice(-2)) % 4 === 0 ? '能' : '不能'}被 $4$ 整除，所以答案是「${ans}」。`
+        : `由右往左交錯加減各位數字，得到的差為 $${Array.from(String(a)).reverse().reduce((s, c, i) => s + (i % 2 === 0 ? 1 : -1) * Number(c), 0)}$；若差為 0 或 11 的倍數，原數就是 11 的倍數。答案是「${ans}」。`;
+    hints = [
+      rule === 3 || rule === 9 ? `判斷 ${rule} 的倍數，要計算「各位數字的總和」。` : rule === 4 ? '判斷 4 的倍數，只需要檢查「末兩位數」。' : '判斷 11 的倍數，要比較「奇數位數字和」與「偶數位數字和」的差。',
+      rule === 3 || rule === 9 ? `把 $${a}$ 的每個數字加起來，看看總和是不是 ${rule} 的倍數。` : rule === 4 ? `只看 $${a}$ 最後兩位組成的二位數，檢查它能不能被 4 整除。` : '分別算出奇數位和與偶數位和，相減後看結果是不是 0 或 11 的倍數。'
+    ];
+  } else {
+    a = (easy ? [72, 84, 90, 96, 120] : [144, 180, 210, 240, 360])[challengeRand(0, 4)];
+    const pf = challengePF(a);
+    ans = challengeFmtPF(pf);
+    rawDistractors = challengeMakePFVariants(a, pf);
+    prompt = `請選出 <b>$${a}$</b> 的標準分解式。`;
+    explain = `標準分解式將質因數由小到大排列，重複的質因數用次方表示：$${ans}$。`;
+    hints = [
+      '標準分解式的底數必須是質數，且要由小到大排列。',
+      '檢查選項中有沒有出現合數（如 4、6、8、9）或順序排反的情況。'
+    ];
+  }
+
+  if(m === 2 && !prompt.includes('生活') && !['factor', 'multiple', 'gcd5', 'lcm5', 'gcd6', 'lcm6', 'gcd7', 'lcm7'].includes(t)){
+    prompt = '生活情境：' + prompt;
+  }
+
+  const built = challengeBuildOptions(ans, rawDistractors);
+  return {
+    prompt,
+    answer: String(ans).trim(),
+    options: built.options,
+    correctIndex: built.correctIndex,
+    explanation: explain,
+    hints: [...hints, `解題示範：${explain}`],
+    topic: t,
+    mission: m
+  };
+}
+
+function challengeMakeQuestion(){
+  const g = challengeV2.grade, t = challengeV2.topic, d = challengeV2.difficulty, m = challengeV2.mission;
+  // 每回合 3 題中優先抽 1～2 題精選題庫題目，其餘搭配動態題型，且嚴格避免同回合重複
+  let q = null;
+  if(challengeV2.questionIndex === 0 || (challengeV2.questionIndex === 1 && Math.random() < 0.65)){
+    q = challengePickBankQuestion(g, t, d, m);
+  }
+  let guard = 0;
+  while((!q || challengeV2.usedPrompts.includes(q.prompt)) && guard < 15){
+    q = challengeMakeDynamicQuestion();
+    guard++;
+  }
+  challengeV2.usedPrompts.push(q.prompt);
+  return q;
+}
+
+function challengeUpdateHintUI(){
+  const btn = document.getElementById('challengeHintBtn');
+  const btnText = document.getElementById('challengeHintBtnText');
+  const box = document.getElementById('challengeHints');
+  if(!btn || !btnText || !box || !challengeV2.current) return;
+
+  const totalHints = challengeV2.current.hints.length;
+  if(challengeV2.hintLevel === 0){
+    box.classList.add('hidden');
+    box.innerHTML = '';
+    btn.disabled = false;
+    btn.className = 'px-4 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 font-bold text-sm transition-all cursor-pointer flex items-center gap-1.5';
+    btnText.textContent = `需要提示嗎？（1／${totalHints}）`;
+  } else {
+    const count = Math.min(challengeV2.hintLevel, totalHints);
+    const itemsHtml = challengeV2.current.hints.slice(0, count).map((hintText, idx) => {
+      const label = idx === 0 ? '方向提示' : idx === 1 ? '方法提示' : '解題示範';
+      return `<div class="flex items-start gap-2">
+        <span class="px-2 py-0.5 rounded-lg bg-amber-200 text-amber-900 text-xs font-black shrink-0 mt-0.5">${label} ${idx + 1}/${totalHints}</span>
+        <span>${hintText}</span>
+      </div>`;
+    }).join('');
+
+    box.classList.remove('hidden');
+    box.innerHTML = `<div class="space-y-2">${itemsHtml}</div>`;
+    triggerMathJax(box);
+
+    if(challengeV2.hintLevel < totalHints){
+      btn.disabled = false;
+      btnText.textContent = `再看下一條提示（${challengeV2.hintLevel + 1}／${totalHints}）`;
+    } else {
+      btn.disabled = true;
+      btn.className = 'px-4 py-2 rounded-xl bg-slate-100 text-slate-400 border border-slate-200 font-bold text-sm cursor-not-allowed flex items-center gap-1.5';
+      btnText.textContent = `已顯示全部提示（${totalHints}／${totalHints}）`;
+    }
+  }
+}
+
+function challengeShowNextHint(){
+  if(!challengeV2.current || challengeV2.answeredCurrent) return;
+  const totalHints = challengeV2.current.hints.length;
+  if(challengeV2.hintLevel < totalHints){
+    challengeV2.hintLevel++;
+    challengeData.stats.hints++;
+    challengeSaveData();
+    challengeUpdateHintUI();
+  }
+}
+
+function challengeRenderOptions(){
+  const q = challengeV2.current;
+  const container = document.getElementById('challengeOptions');
+  if(!q || !container) return;
+
+  container.innerHTML = q.options.map((o, i) => {
+    const isDisabled = challengeV2.disabledOptions.includes(i) || challengeV2.answeredCurrent;
+    const isSelected = challengeV2.selected === i;
+    const isCorrectShown = challengeV2.answeredCurrent && i === q.correctIndex;
+
+    let btnClass = 'p-4 rounded-2xl border-2 text-left font-bold flex items-center gap-3 transition-all ';
+    let badgeClass = 'w-8 h-8 rounded-xl font-black flex items-center justify-center shrink-0 ';
+
+    if(isCorrectShown){
+      btnClass += 'border-emerald-500 bg-emerald-50 text-emerald-950 shadow-sm';
+      badgeClass += 'bg-emerald-600 text-white';
+    } else if(challengeV2.disabledOptions.includes(i)){
+      btnClass += 'border-rose-200 bg-rose-50/60 text-rose-400 line-through opacity-75 cursor-not-allowed';
+      badgeClass += 'bg-rose-200 text-rose-700';
+    } else if(isSelected){
+      btnClass += 'border-indigo-600 bg-indigo-600 text-white shadow-md cursor-pointer';
+      badgeClass += 'bg-white text-indigo-600';
+    } else if(challengeV2.answeredCurrent){
+      btnClass += 'border-slate-200 bg-slate-50 text-slate-400 cursor-default';
+      badgeClass += 'bg-slate-200 text-slate-500';
+    } else {
+      btnClass += 'border-slate-200 bg-white hover:border-indigo-400 hover:bg-indigo-50/40 text-slate-700 cursor-pointer';
+      badgeClass += 'bg-slate-100 text-slate-600';
+    }
+
+    return `<button type="button" ${isDisabled ? 'disabled' : ''} onclick="challengeSelectOption(${i})" id="challenge-option-${i}" class="${btnClass}">
+      <span class="${badgeClass}">${'ABCD'[i]}</span>
+      <span class="text-lg">${challengeFormatOptionHtml(o)}</span>
+    </button>`;
+  }).join('');
+
+  triggerMathJax(container);
+}
+
+function challengeLoadQuestion(){
+  challengeV2.current = challengeMakeQuestion();
+  challengeV2.selected = null;
+  challengeV2.wrongCount = 0;
+  challengeV2.disabledOptions = [];
+  challengeV2.hintLevel = 0;
+  challengeV2.firstAttemptCorrect = false;
+  challengeV2.hadWrong = false;
+  challengeV2.solvedCorrectly = false;
+  challengeV2.finalized = false;
+  challengeV2.answeredCurrent = false;
+
+  document.getElementById('challengeQuestionCount').textContent = `第 ${challengeV2.questionIndex + 1}／3 題`;
+  document.getElementById('challengeRoundScore').textContent = `本回合答對 ${challengeV2.correctInRound} 題`;
+  document.getElementById('challengeQuestion').innerHTML = challengeV2.current.prompt;
+  challengeRenderOptions();
+  challengeUpdateHintUI();
+
+  const fb = document.getElementById('challengeFeedback');
+  fb.classList.add('hidden');
+  fb.innerHTML = '';
+
+  document.getElementById('challengeAction').innerHTML = '<button type="button" onclick="challengeSubmitAnswer()" class="w-full py-4 bg-gradient-to-r from-indigo-600 to-purple-600 hover:opacity-95 text-white font-extrabold rounded-2xl shadow-md text-lg transition-all cursor-pointer">確認答案</button>';
+  triggerMathJax(document.getElementById('challengePlayArea'));
+}
+
+function challengeSelectOption(i){
+  if(challengeV2.answeredCurrent || challengeV2.disabledOptions.includes(i)) return;
+  challengeV2.selected = i;
+  challengeRenderOptions();
+}
+
+function challengeSubmitAnswer(){
+  if(challengeV2.answeredCurrent) return;
+  if(challengeV2.selected === null){
+    alert('請先點選一個答案喔！');
+    return;
+  }
+  const q = challengeV2.current;
+  const userIdx = challengeV2.selected;
+  const userVal = String(q.options[userIdx]).trim();
+  const ansVal = String(q.answer).trim();
+  const correct = (userIdx === q.correctIndex) || (userVal === ansVal);
+
+  challengeData.stats.answered++;
+  const fb = document.getElementById('challengeFeedback');
+  fb.classList.remove('hidden');
+
+  if(correct){
+    challengeV2.answeredCurrent = true;
+    challengeV2.solvedCorrectly = true;
+    challengeData.stats.correct++;
+    if(challengeV2.wrongCount === 0 && challengeV2.hintLevel === 0){
+      challengeData.stats.firstTryCorrect++;
+      challengeV2.firstAttemptCorrect = true;
+    }
+    challengeV2.correctInRound++;
+    document.getElementById('challengeRoundScore').textContent = `本回合答對 ${challengeV2.correctInRound} 題`;
+    challengeFinalizeQuestion();
+    challengeRenderOptions();
+
+    gameState.combo = (gameState.combo || 0) + 1;
+    challengeData.bestCombo = Math.max(challengeData.bestCombo, gameState.combo);
+    gameState.totalCorrect = (gameState.totalCorrect || 0) + 1;
+    if(['gcd5', 'lcm5', 'gcd6', 'lcm6', 'gcd7', 'lcm7'].includes(challengeV2.topic)) gameState.gcdLcmCorrectCount = (gameState.gcdLcmCorrectCount || 0) + 1;
+    gameState.stageMaxCombo[1] = Math.max(gameState.stageMaxCombo[1] || 0, gameState.combo);
+    gameState.score = (gameState.score || 0) + 10 + Math.max(0, gameState.combo - 1) * 5;
+    playCorrectSound();
+    triggerPetalRain(2000);
+    updateGamificationUI();
+    saveGameState();
+
+    fb.className = 'p-5 rounded-2xl border-2 border-emerald-300 bg-emerald-50 text-emerald-950 space-y-2';
+    fb.innerHTML = `<div class="font-black text-xl text-emerald-800 flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-600"></i> 答對了！</div><div class="text-base leading-relaxed">${q.explanation}</div>`;
+    document.getElementById('challengeAction').innerHTML = '<button type="button" onclick="challengeNextQuestion()" class="w-full py-4 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold rounded-2xl shadow-md text-lg transition-all cursor-pointer">下一題</button>';
+  } else {
+    challengeV2.wrongCount++;
+    challengeV2.hadWrong = true;
+    gameState.combo = 0;
+    playWrongSound();
+    updateGamificationUI();
+    saveGameState();
+
+    if(challengeV2.wrongCount === 1){
+      challengeV2.disabledOptions.push(userIdx);
+      challengeV2.selected = null;
+      challengeRenderOptions();
+      fb.className = 'p-5 rounded-2xl border-2 border-amber-300 bg-amber-50 text-amber-950 space-y-1.5';
+      fb.innerHTML = '<div class="font-black text-lg text-amber-800 flex items-center gap-2"><i class="fa-solid fa-lightbulb text-amber-500"></i> 再試一次！</div><div class="text-base">剛剛選的答案不正確，可以點擊上方「需要提示嗎？」再重新選一個答案。</div>';
+      document.getElementById('challengeAction').innerHTML = '<button type="button" onclick="challengeSubmitAnswer()" class="w-full py-4 bg-amber-500 hover:bg-amber-600 text-white font-extrabold rounded-2xl shadow-md text-lg transition-all cursor-pointer">重新確認答案</button>';
+    } else {
+      challengeV2.answeredCurrent = true;
+      challengeV2.disabledOptions.push(userIdx);
+      challengeRenderOptions();
+      fb.className = 'p-5 rounded-2xl border-2 border-rose-300 bg-rose-50 text-rose-950 space-y-2';
+      fb.innerHTML = `<div class="font-black text-lg text-rose-800 flex items-center gap-2"><i class="fa-solid fa-circle-xmark text-rose-600"></i> 這題先看解說，再繼續練習。</div><div class="text-base font-bold">正確答案：${challengeFormatOptionHtml(q.answer)}</div><div class="text-base leading-relaxed">${q.explanation}</div>`;
+      document.getElementById('challengeAction').innerHTML = '<button type="button" onclick="challengeNextQuestion()" class="w-full py-4 bg-slate-800 hover:bg-slate-900 text-white font-extrabold rounded-2xl shadow-md text-lg transition-all cursor-pointer">下一題</button>';
+    }
+  }
+  challengeSaveData();
+  triggerMathJax(fb);
+}
+
+function challengeNextQuestion(){
+  challengeFinalizeQuestion();
+  challengeV2.questionIndex++;
+  if(challengeV2.questionIndex < 3){
+    challengeLoadQuestion();
+    return;
+  }
+  const key = challengeKey(challengeV2.grade, challengeV2.topic, challengeV2.difficulty, challengeV2.mission);
+  if(!challengeData.completed[key]){
+    challengeData.completed[key] = true;
+    challengeData.stats.missions = (challengeData.stats.missions || 0) + 1;
+    challengeAwardXP(15, 'mission');
+    if(challengeV2.mission === 2 && challengeV2.difficulty === 'basic' && challengeTopicDone(challengeV2.grade, challengeV2.topic, 'basic')){
+      challengeData.stats.topics = (challengeData.stats.topics || 0) + 1;
+      challengeAwardXP(30, 'topic');
+    }
+  }
+  challengeSaveData();
+  document.getElementById('challengeQuestion').innerHTML = `<div class="text-center space-y-3 py-2">
+    <div class="text-4xl">${challengeV2.correctInRound === 3 ? '🎉' : '🌱'}</div>
+    <div class="text-2xl font-black text-slate-800">本回合完成！</div>
+    <div class="text-lg font-bold text-indigo-700">3 題中答對 ${challengeV2.correctInRound} 題</div>
+    <p class="text-base text-slate-600 font-medium">${challengeV2.correctInRound === 3 ? '全部答對！可以繼續挑戰下一個任務。' : '完成練習也是進步，想再熟悉可以重練一次。'}</p>
+    <p class="text-xs text-slate-500">經驗值會依首次答對、提示使用與重複題目調整；每日闖關經驗值上限 150 XP。</p>
+  </div>`;
+  document.getElementById('challengeOptions').innerHTML = '';
+  document.getElementById('challengeHints').classList.add('hidden');
+  document.getElementById('challengeHints').innerHTML = '';
+  document.getElementById('challengeHintBtn').classList.add('hidden');
+  document.getElementById('challengeFeedback').classList.add('hidden');
+  document.getElementById('challengeAction').innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+    <button type="button" onclick="document.getElementById('challengeHintBtn').classList.remove('hidden');challengeStartMission(challengeV2.mission)" class="w-full py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold rounded-2xl shadow-sm transition-all cursor-pointer">再練一次</button>
+    <button type="button" onclick="document.getElementById('challengeHintBtn').classList.remove('hidden');challengeExitToMissions()" class="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold rounded-2xl shadow-sm transition-all cursor-pointer">回任務列表／繼續下一任務</button>
+  </div>`;
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  challengeLoadData();
+  challengeRenderHome();
+  challengeRenderDashboard();
+});
+</script>
 </body>
 </html>
