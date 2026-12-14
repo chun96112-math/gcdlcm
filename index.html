@@ -676,9 +676,7 @@
 							if (badgeEl) {
 								if (revealBadge && badgeEl.dataset.revealedHtml) {
 									badgeEl.innerHTML = badgeEl.dataset.revealedHtml;
-									if (window.MathJax && typeof MathJax.typesetPromise === 'function') {
-										MathJax.typesetPromise([badgeEl]);
-									}
+									triggerMathJax(badgeEl);
 								} else if (!revealBadge) {
 									badgeEl.textContent = "？ × ？ = 12";
 								}
@@ -898,7 +896,7 @@
 					function initNumberGrid(maxNum) {
 						const grid = document.getElementById('interactiveNumberGrid');
 						if (!grid) return;
-						grid.className = `grid ${maxNum === 50 ? 'grid-cols-5 sm:grid-cols-10' : 'grid-cols-5 sm:grid-cols-10'} gap-2 max-w-3xl mx-auto bg-white p-4 rounded-2xl border border-indigo-100 shadow-inner`;
+						grid.className = 'grid grid-cols-5 sm:grid-cols-10 gap-2 max-w-3xl mx-auto bg-white p-4 rounded-2xl border border-indigo-100 shadow-inner';
 						
 						let html = '';
 						for (let i = 1; i <= maxNum; i++) {
@@ -2159,6 +2157,9 @@
 						<button type="button" onclick="document.getElementById('learningBackupFile').click()" class="w-full px-4 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold shadow-sm transition-all cursor-pointer">
 							<i class="fa-solid fa-folder-open mr-1"></i> 選擇備份檔並還原
 						</button>
+						<button type="button" id="restoreSafetyBackupBtn" onclick="restoreLearningSafetyBackup()" class="hidden w-full px-4 py-3 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-extrabold border border-amber-300 transition-all cursor-pointer">
+							<i class="fa-solid fa-rotate-left mr-1"></i> 還原匯入前的本機紀錄
+						</button>
 					</div>
 				</div>
 				<div class="rounded-xl bg-amber-50 border border-amber-200 p-4 text-sm text-amber-900 leading-relaxed">
@@ -2327,33 +2328,53 @@
         }
 
         function loadGameState() {
-			try {
-				const savedData = localStorage.getItem('math_adventure_save');
-				if (savedData) {
-					const parsed = JSON.parse(savedData);
-					gameState = {
-						...defaultGameState,
-						...parsed,
-						activeTab: 'tab-prereq',
-						prereqSubPage: 1,
-						conceptSubTab: 'c-sub-prime',
-						stageMaxCombo: { ...defaultGameState.stageMaxCombo, ...(parsed.stageMaxCombo || {}) },
-						unlockedBadges: new Set(parsed.unlockedBadges || [])
-					};
-				} else {
-					gameState = {
-						...defaultGameState,
-						activeTab: 'tab-prereq',
-						prereqSubPage: 1,
-						conceptSubTab: 'c-sub-prime',
-						unlockedBadges: new Set()
-					};
-				}
-			} catch (e) {
-				console.warn('讀取儲存狀態失敗，使用預設值:', e);
-			}
-			updateGamificationUI();
-		}
+            try {
+                const savedData = localStorage.getItem('math_adventure_save');
+                if (savedData) {
+                    const parsed = JSON.parse(savedData);
+                    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('戰績資料格式不正確');
+
+                    // 只接受合理的非負整數，避免損壞的本機資料污染戰績與畫面。
+                    const numericFields = ['score', 'combo', 'level', 'exp', 'totalCorrect', 'gcdLcmCorrectCount', 'currentStage', 'currentWrongCount'];
+                    const safeNumbers = Object.fromEntries(numericFields.map(key => {
+                        const value = parsed[key];
+                        return [key, Number.isSafeInteger(value) && value >= 0 ? value : defaultGameState[key]];
+                    }));
+                    safeNumbers.level = Math.max(1, safeNumbers.level);
+                    if (safeNumbers.currentStage < 1 || safeNumbers.currentStage > 4) safeNumbers.currentStage = 1;
+
+                    const savedBadges = Array.isArray(parsed.unlockedBadges)
+                        ? parsed.unlockedBadges.filter(id => Number.isInteger(id) && id >= 1 && id <= 6)
+                        : [];
+                    const savedCombos = parsed.stageMaxCombo && typeof parsed.stageMaxCombo === 'object' && !Array.isArray(parsed.stageMaxCombo)
+                        ? parsed.stageMaxCombo : {};
+                    const savedQuestion = parsed.currentQuestion && typeof parsed.currentQuestion === 'object' && !Array.isArray(parsed.currentQuestion)
+                        ? parsed.currentQuestion : null;
+                    const savedLastPrompt = typeof parsed.lastPrompt === 'string' ? parsed.lastPrompt : '';
+                    const savedOptionIndex = Number.isInteger(parsed.selectedOptionIndex) && parsed.selectedOptionIndex >= 0
+                        ? parsed.selectedOptionIndex : null;
+
+                    gameState = {
+                        ...defaultGameState, ...parsed, ...safeNumbers,
+                        currentQuestion: savedQuestion, lastPrompt: savedLastPrompt, selectedOptionIndex: savedOptionIndex,
+                        activeTab: 'tab-prereq', prereqSubPage: 1, conceptSubTab: 'c-sub-prime',
+                        stageMaxCombo: {
+                            ...defaultGameState.stageMaxCombo,
+                            ...Object.fromEntries(['1', '2', '3', '4'].map(key => [key,
+                                Number.isSafeInteger(savedCombos[key]) && savedCombos[key] >= 0 ? savedCombos[key] : 0
+                            ]))
+                        },
+                        unlockedBadges: new Set(savedBadges)
+                    };
+                } else {
+                    gameState = { ...defaultGameState, activeTab: 'tab-prereq', prereqSubPage: 1, conceptSubTab: 'c-sub-prime', unlockedBadges: new Set() };
+                }
+            } catch (e) {
+                console.warn('讀取儲存狀態失敗，使用預設值:', e);
+                gameState = { ...defaultGameState, unlockedBadges: new Set() };
+            }
+            updateGamificationUI();
+        }
 
         function resetGameState() {
             if (!confirm('確定要重新開始嗎？這會清空本機的等級、分數、成就勳章，以及所有闖關完成紀錄與練習統計。建議先下載備份檔。')) return;
@@ -2402,14 +2423,40 @@
             "這題有點燒腦，重新思考一定行！ 🔥"
         ];
 
+        let mathJaxLoadPromise = null;
+
         async function triggerMathJax(targetElement = null) {
-            if (window.MathJax && window.MathJax.typesetPromise) {
-                try {
-                    await new Promise(resolve => setTimeout(resolve, 30));
-                    await window.MathJax.typesetPromise(targetElement ? [targetElement] : undefined);
-                } catch (err) {
-                    console.error("MathJax typesetting error:", err);
+            try {
+                let mathJax = window.MathJax;
+
+                // MathJax 設定物件可能先存在，但非同步載入的 typesetPromise 尚未就緒。
+                if (typeof mathJax?.typesetPromise !== 'function') {
+                    const script = document.querySelector('script[src*="mathjax@3"]');
+                    if (!script) return;
+
+                    if (mathJax?.startup?.promise) {
+                        await mathJax.startup.promise;
+                    } else {
+                        if (!mathJaxLoadPromise) {
+                            mathJaxLoadPromise = new Promise(resolve => {
+                                const finish = () => resolve();
+                                script.addEventListener('load', finish, { once: true });
+                                script.addEventListener('error', finish, { once: true });
+                                // 避免在註冊事件前，腳本剛好已完成載入。
+                                if (typeof window.MathJax?.typesetPromise === 'function' || window.MathJax?.startup?.promise) finish();
+                            });
+                        }
+                        await mathJaxLoadPromise;
+                    }
                 }
+
+                mathJax = window.MathJax;
+                if (mathJax?.startup?.promise) await mathJax.startup.promise;
+                if (typeof mathJax?.typesetPromise !== 'function') return;
+
+                await mathJax.typesetPromise(targetElement ? [targetElement] : undefined);
+            } catch (err) {
+                console.error('MathJax typesetting error:', err);
             }
         }
 
@@ -2728,9 +2775,7 @@
 		window.addEventListener('orientationchange', () => {
 			setTimeout(() => {
 				if (typeof resizeCanvas === 'function') resizeCanvas();
-				if (window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
-					window.MathJax.typesetPromise().catch(() => {});
-				}
+				triggerMathJax();
 			}, 150);
 		});
 
@@ -3872,7 +3917,7 @@ let isLabFormulasRevealed = false;
                 </div>`;
 
             document.getElementById('gcd-demo-area').innerHTML = html;
-            if (window.MathJax) MathJax.typesetPromise();
+            triggerMathJax();
         }
 
         function changeLcmNumbers() {
@@ -3922,7 +3967,7 @@ let isLabFormulasRevealed = false;
                 </div>`;
 
             document.getElementById('lcm-demo-area').innerHTML = html;
-            if (window.MathJax) MathJax.typesetPromise();
+            triggerMathJax();
         }
 
         let gcdPracticeQuestions = [];
@@ -3960,7 +4005,7 @@ let isLabFormulasRevealed = false;
             });
 
             container.innerHTML = html;
-            if (window.MathJax) MathJax.typesetPromise();
+            triggerMathJax();
         }
 
         function checkGcdPractice(idx) {
@@ -4019,7 +4064,7 @@ let isLabFormulasRevealed = false;
             });
 
             container.innerHTML = html;
-            if (window.MathJax) MathJax.typesetPromise();
+            triggerMathJax();
         }
 
         function checkLcmPractice(idx) {
@@ -4776,6 +4821,7 @@ let isLabFormulasRevealed = false;
 
 		window.addEventListener('DOMContentLoaded', () => {
 			loadGameState();
+			updateSafetyRestoreButton();
 			updateBadgesUI();
 
 			initCandyChoiceGrid();
@@ -5208,6 +5254,8 @@ let challengeData = createEmptyChallengeData();
 
 const LEARNING_BACKUP_FORMAT = 'math-adventure-learning-backup';
 const LEARNING_BACKUP_VERSION = 1;
+const LEARNING_DATA_KEYS = ['math_adventure_save', 'challenge_data_v2'];
+const LEARNING_SAFETY_KEY = 'math_adventure_restore_safety_backup';
 
 function setLearningBackupStatus(message, isError = false){
   const el = document.getElementById('learningBackupStatus');
@@ -5216,61 +5264,164 @@ function setLearningBackupStatus(message, isError = false){
   el.className = 'text-sm font-bold ' + (isError ? 'text-rose-600' : 'text-emerald-700');
 }
 
+function isBackupRecord(value){
+  return value !== null && typeof value === 'object' && !Array.isArray(value);
+}
+
+function assertNonNegativeInteger(value, label){
+  if(!Number.isSafeInteger(value) || value < 0) throw new Error(`${label}必須是非負整數。`);
+}
+
 function readStoredJson(key){
   const raw = localStorage.getItem(key);
   if(!raw) return null;
   return JSON.parse(raw);
 }
 
+function createLearningBackup(data = null){
+  return {
+    format: LEARNING_BACKUP_FORMAT,
+    version: LEARNING_BACKUP_VERSION,
+    exportedAt: new Date().toISOString(),
+    appName: '因數與倍數數學學習網站',
+    data: data || {
+      math_adventure_save: readStoredJson('math_adventure_save'),
+      challenge_data_v2: readStoredJson('challenge_data_v2')
+    }
+  };
+}
+
+function validateGameSave(game){
+  if(game === null) return;
+  if(!isBackupRecord(game)) throw new Error('一般戰績資料格式不正確。');
+
+  const numericFields = ['score', 'combo', 'level', 'exp', 'totalCorrect', 'gcdLcmCorrectCount', 'currentStage', 'currentWrongCount'];
+  numericFields.forEach(key => {
+    if(game[key] !== undefined) assertNonNegativeInteger(game[key], `一般戰績的「${key}」`);
+  });
+  if(game.currentStage !== undefined && (game.currentStage < 1 || game.currentStage > 4)) throw new Error('一般戰績的關卡編號超出範圍。');
+  if(game.unlockedBadges !== undefined && (!Array.isArray(game.unlockedBadges) || game.unlockedBadges.some(id => !Number.isInteger(id) || id < 1 || id > 6))) {
+    throw new Error('成就勳章資料格式不正確。');
+  }
+  if(game.stageMaxCombo !== undefined){
+    if(!isBackupRecord(game.stageMaxCombo)) throw new Error('各關卡連擊紀錄格式不正確。');
+    Object.values(game.stageMaxCombo).forEach(value => assertNonNegativeInteger(value, '各關卡連擊紀錄'));
+  }
+  if(game.lastPrompt !== undefined && typeof game.lastPrompt !== 'string') throw new Error('目前題目紀錄格式不正確。');
+  if(game.currentQuestion !== undefined && game.currentQuestion !== null && !isBackupRecord(game.currentQuestion)) throw new Error('目前題目資料格式不正確。');
+  if(game.selectedOptionIndex !== undefined && game.selectedOptionIndex !== null && !Number.isInteger(game.selectedOptionIndex)) throw new Error('選項紀錄格式不正確。');
+}
+
+function validateChallengeSave(challenge){
+  if(challenge === null) return;
+  if(!isBackupRecord(challenge)) throw new Error('闖關紀錄資料格式不正確。');
+
+  ['completed', 'mastery', 'xpClaimed'].forEach(key => {
+    if(challenge[key] !== undefined && !isBackupRecord(challenge[key])) throw new Error(`闖關紀錄的「${key}」資料格式不正確。`);
+  });
+  if(challenge.completed){
+    Object.values(challenge.completed).forEach(value => {
+      if(typeof value !== 'boolean') throw new Error('關卡完成紀錄必須是布林值。');
+    });
+  }
+  if(challenge.stats !== undefined){
+    if(!isBackupRecord(challenge.stats)) throw new Error('練習統計資料格式不正確。');
+    Object.entries(challenge.stats).forEach(([key, value]) => assertNonNegativeInteger(value, `練習統計「${key}」`));
+  }
+  if(challenge.bestCombo !== undefined) assertNonNegativeInteger(challenge.bestCombo, '最佳連擊紀錄');
+  if(challenge.mastery){
+    Object.values(challenge.mastery).forEach(record => {
+      if(!isBackupRecord(record)) throw new Error('精熟度紀錄格式不正確。');
+      if(record.recent !== undefined && (!Array.isArray(record.recent) || record.recent.some(value => typeof value !== 'boolean'))) throw new Error('精熟度答題紀錄格式不正確。');
+      if(record.mastered !== undefined && typeof record.mastered !== 'boolean') throw new Error('精熟狀態格式不正確。');
+      if(record.lastScore !== undefined) assertNonNegativeInteger(record.lastScore, '精熟度分數');
+      if(record.updatedAt !== undefined && typeof record.updatedAt !== 'string') throw new Error('精熟度更新日期格式不正確。');
+    });
+  }
+  if(challenge.dailyXp !== undefined){
+    if(!isBackupRecord(challenge.dailyXp)) throw new Error('每日經驗值紀錄格式不正確。');
+    if(challenge.dailyXp.date !== undefined && typeof challenge.dailyXp.date !== 'string') throw new Error('每日經驗值日期格式不正確。');
+    if(challenge.dailyXp.earned !== undefined) assertNonNegativeInteger(challenge.dailyXp.earned, '每日經驗值');
+  }
+  if(challenge.xpClaimed){
+    Object.values(challenge.xpClaimed).forEach(value => {
+      if(typeof value !== 'boolean') throw new Error('經驗值領取紀錄格式不正確。');
+    });
+  }
+}
+
+function validateLearningBackup(backup){
+  if(!isBackupRecord(backup)) throw new Error('檔案內容不是有效的備份物件。');
+  if(backup.format !== LEARNING_BACKUP_FORMAT) throw new Error('這不是本網站產生的學習紀錄備份檔。');
+  if(backup.version !== LEARNING_BACKUP_VERSION) throw new Error('備份檔版本不相容，請使用相同版本的網站還原。');
+  if(!isBackupRecord(backup.data)) throw new Error('備份檔缺少有效的學習資料。');
+
+  LEARNING_DATA_KEYS.forEach(key => {
+    if(!Object.prototype.hasOwnProperty.call(backup.data, key)) throw new Error(`備份檔缺少「${key}」資料，為避免誤刪紀錄，已取消匯入。`);
+  });
+  validateGameSave(backup.data.math_adventure_save);
+  validateChallengeSave(backup.data.challenge_data_v2);
+  if(backup.exportedAt !== undefined && (typeof backup.exportedAt !== 'string' || Number.isNaN(Date.parse(backup.exportedAt)))) {
+    throw new Error('備份時間格式不正確。');
+  }
+  return true;
+}
+
+function applyLearningBackupData(data){
+  const previousRaw = Object.fromEntries(LEARNING_DATA_KEYS.map(key => [key, localStorage.getItem(key)]));
+  try{
+    LEARNING_DATA_KEYS.forEach(key => {
+      const value = data[key];
+      if(value === null) localStorage.removeItem(key);
+      else localStorage.setItem(key, JSON.stringify(value));
+    });
+  }catch(error){
+    // 兩筆資料任一筆寫入失敗時，盡可能完整回復匯入前的原始值。
+    try{
+      LEARNING_DATA_KEYS.forEach(key => localStorage.removeItem(key));
+      LEARNING_DATA_KEYS.forEach(key => {
+        if(previousRaw[key] !== null) localStorage.setItem(key, previousRaw[key]);
+      });
+    }catch(rollbackError){
+      console.error('學習紀錄回復失敗：', rollbackError);
+      throw new Error('儲存空間不足，資料寫入失敗；系統也無法完整回復，請先不要關閉頁面。');
+    }
+    throw new Error('儲存空間不足或瀏覽器拒絕寫入，匯入已取消，原有紀錄已回復。');
+  }
+}
+
 function exportLearningBackup(){
   try{
-    const backup = {
-      format: LEARNING_BACKUP_FORMAT,
-      version: LEARNING_BACKUP_VERSION,
-      exportedAt: new Date().toISOString(),
-      appName: '因數與倍數數學學習網站',
-      data: {
-        math_adventure_save: readStoredJson('math_adventure_save'),
-        challenge_data_v2: readStoredJson('challenge_data_v2')
-      }
-    };
-
+    const backup = createLearningBackup();
     const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     const date = new Date();
-    const dateText = [
-      date.getFullYear(),
-      String(date.getMonth() + 1).padStart(2, '0'),
-      String(date.getDate()).padStart(2, '0')
-    ].join('');
+    const dateText = [date.getFullYear(), String(date.getMonth() + 1).padStart(2, '0'), String(date.getDate()).padStart(2, '0')].join('');
     link.href = url;
     link.download = `數學學習紀錄_${dateText}.json`;
     document.body.appendChild(link);
     link.click();
     link.remove();
-    URL.revokeObjectURL(url);
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
     setLearningBackupStatus('備份檔已產生，請確認瀏覽器已完成下載，並妥善保存檔案。');
   }catch(error){
     console.error('匯出學習紀錄失敗：', error);
-    setLearningBackupStatus('匯出失敗，可能是瀏覽器儲存資料格式異常。', true);
-    alert('無法匯出學習紀錄，請重新整理頁面後再試一次。');
+    setLearningBackupStatus('匯出失敗：' + (error.message || '瀏覽器儲存資料格式異常。'), true);
+    alert('無法匯出學習紀錄：' + (error.message || '請重新整理頁面後再試一次。'));
   }
 }
 
-function validateLearningBackup(backup){
-  if(!backup || typeof backup !== 'object') throw new Error('檔案內容不是有效的物件。');
-  if(backup.format !== LEARNING_BACKUP_FORMAT) throw new Error('這不是本網站產生的學習紀錄備份檔。');
-  if(backup.version !== LEARNING_BACKUP_VERSION) throw new Error('備份檔版本不相容，請使用相同或更新版本的網站還原。');
-  if(!backup.data || typeof backup.data !== 'object') throw new Error('備份檔缺少學習資料。');
-
-  const game = backup.data.math_adventure_save;
-  const challenge = backup.data.challenge_data_v2;
-  if(game !== null && (typeof game !== 'object' || Array.isArray(game))) throw new Error('一般戰績資料格式不正確。');
-  if(challenge !== null && (typeof challenge !== 'object' || Array.isArray(challenge))) throw new Error('闖關紀錄資料格式不正確。');
-  if(game && game.unlockedBadges !== undefined && !Array.isArray(game.unlockedBadges)) throw new Error('成就勳章資料格式不正確。');
-  if(challenge && challenge.completed !== undefined && (typeof challenge.completed !== 'object' || Array.isArray(challenge.completed))) throw new Error('關卡完成紀錄格式不正確。');
-  return true;
+function updateSafetyRestoreButton(){
+  const button = document.getElementById('restoreSafetyBackupBtn');
+  if(!button) return;
+  try{
+    const raw = localStorage.getItem(LEARNING_SAFETY_KEY);
+    button.classList.toggle('hidden', !raw);
+  }catch(error){
+    button.classList.add('hidden');
+    console.warn('無法讀取本機還原備份：', error);
+  }
 }
 
 async function importLearningBackup(event){
@@ -5284,33 +5435,13 @@ async function importLearningBackup(event){
     validateLearningBackup(backup);
 
     const exportedAt = backup.exportedAt ? new Date(backup.exportedAt).toLocaleString('zh-TW') : '未知時間';
-    const ok = confirm(
-      `備份時間：${exportedAt}\n\n匯入後會以備份檔取代這台裝置目前的學習紀錄。\n系統會先在本機保留一份還原前備份。\n\n確定要繼續嗎？`
-    );
+    const ok = confirm(`備份時間：${exportedAt}\n\n匯入後會以備份檔取代這台裝置目前的學習紀錄。\n系統會先在本機保留一份還原前備份。\n\n確定要繼續嗎？`);
     if(!ok) return;
 
-    // 匯入前先在本機保留目前資料，避免選錯備份後無法回復。
-    const safetyCopy = {
-      format: LEARNING_BACKUP_FORMAT,
-      version: LEARNING_BACKUP_VERSION,
-      exportedAt: new Date().toISOString(),
-      data: {
-        math_adventure_save: readStoredJson('math_adventure_save'),
-        challenge_data_v2: readStoredJson('challenge_data_v2')
-      }
-    };
-    localStorage.setItem('math_adventure_restore_safety_backup', JSON.stringify(safetyCopy));
-
-    if(backup.data.math_adventure_save){
-      localStorage.setItem('math_adventure_save', JSON.stringify(backup.data.math_adventure_save));
-    }else{
-      localStorage.removeItem('math_adventure_save');
-    }
-    if(backup.data.challenge_data_v2){
-      localStorage.setItem('challenge_data_v2', JSON.stringify(backup.data.challenge_data_v2));
-    }else{
-      localStorage.removeItem('challenge_data_v2');
-    }
+    // 先保存目前資料；若備份本身無法寫入，便不會動到原有紀錄。
+    const safetyCopy = createLearningBackup();
+    localStorage.setItem(LEARNING_SAFETY_KEY, JSON.stringify(safetyCopy));
+    applyLearningBackupData(backup.data);
 
     setLearningBackupStatus('紀錄匯入成功，正在重新載入網站……');
     alert('學習紀錄已還原！網站即將重新載入。');
@@ -5321,19 +5452,59 @@ async function importLearningBackup(event){
     alert('匯入失敗：' + (error.message || '請確認檔案是否正確。'));
   }finally{
     input.value = '';
+    updateSafetyRestoreButton();
+  }
+}
+
+function restoreLearningSafetyBackup(){
+  let previousSafetyRaw = null;
+  try{
+    const raw = localStorage.getItem(LEARNING_SAFETY_KEY);
+    if(!raw) throw new Error('找不到匯入前的本機備份。');
+    const safetyBackup = JSON.parse(raw);
+    validateLearningBackup(safetyBackup);
+
+    const exportedAt = safetyBackup.exportedAt ? new Date(safetyBackup.exportedAt).toLocaleString('zh-TW') : '未知時間';
+    if(!confirm(`即將還原匯入前的本機紀錄（備份時間：${exportedAt}）。\n目前紀錄會被取代，確定繼續嗎？`)) return;
+
+    // 還原前先把目前資料存成新的安全備份；失敗時連安全備份也一併回復。
+    previousSafetyRaw = raw;
+    const currentBackup = createLearningBackup();
+    localStorage.setItem(LEARNING_SAFETY_KEY, JSON.stringify(currentBackup));
+    try{
+      applyLearningBackupData(safetyBackup.data);
+    }catch(error){
+      if(previousSafetyRaw === null) localStorage.removeItem(LEARNING_SAFETY_KEY);
+      else localStorage.setItem(LEARNING_SAFETY_KEY, previousSafetyRaw);
+      throw error;
+    }
+
+    alert('已還原匯入前的本機紀錄，網站即將重新載入。');
+    window.location.reload();
+  }catch(error){
+    console.error('還原本機安全備份失敗：', error);
+    setLearningBackupStatus('還原失敗：' + (error.message || '無法讀取本機備份。'), true);
+    alert('還原失敗：' + (error.message || '請確認本機備份是否完整。'));
+  }finally{
+    updateSafetyRestoreButton();
   }
 }
 
 function challengeLoadData(){
   try{
     const d = JSON.parse(localStorage.getItem('challenge_data_v2') || '{}');
+    if(!isBackupRecord(d)) throw new Error('闖關紀錄資料格式不正確');
+    validateChallengeSave(d);
     challengeData = {
-      ...challengeData, ...d,
+      ...createEmptyChallengeData(), ...d,
       completed: d.completed || {}, mastery: d.mastery || {},
       dailyXp: d.dailyXp || { date: '', earned: 0 }, xpClaimed: d.xpClaimed || {},
-      stats: { ...challengeData.stats, ...(d.stats || {}) }
+      stats: { ...createEmptyChallengeData().stats, ...(d.stats || {}) }
     };
-  }catch(e){ console.warn(e); }
+  }catch(e){
+    console.warn('讀取闖關紀錄失敗，暫時使用預設資料（原始儲存內容未刪除）：', e);
+    challengeData = createEmptyChallengeData();
+  }
 }
 
 function challengeSaveData(){
