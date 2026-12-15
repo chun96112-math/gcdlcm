@@ -994,24 +994,23 @@
 					</div>
 
 					<script>
-					let currentAnimState = {
-						val: null,
-						hundreds: 0,
-						tens: 0,
-						units: 0,
-						step: 0
-					};
+					function createInitialAnimState() {
+						return { val: null, hundreds: 0, tens: 0, units: 0, step: 0 };
+					}
+					let currentAnimState = createInitialAnimState();
+
+					function updateAnimNumber(val, step = 0) {
+						currentAnimState.val = val;
+						currentAnimState.hundreds = Math.floor(val / 100);
+						currentAnimState.tens = Math.floor((val % 100) / 10);
+						currentAnimState.units = val % 10;
+						currentAnimState.step = step;
+					}
 
 					function resetThreeDigitTheater() {
 						const input = document.getElementById('animNumInput');
 						if (input) input.value = '';
-						currentAnimState = {
-							val: null,
-							hundreds: 0,
-							tens: 0,
-							units: 0,
-							step: 0
-						};
+						currentAnimState = createInitialAnimState();
 						setNextAnimBtnActive("下一步驟 ▶");
 						renderAnimStage();
 					}
@@ -1055,11 +1054,7 @@
 							return;
 						}
 
-						currentAnimState.val = val;
-						currentAnimState.hundreds = Math.floor(val / 100);
-						currentAnimState.tens = Math.floor((val % 100) / 10);
-						currentAnimState.units = val % 10;
-						currentAnimState.step = 0;
+						updateAnimNumber(val, 0);
 
 						setNextAnimBtnActive("下一步：看百位分解 ▶");
 						renderAnimStage();
@@ -1079,11 +1074,7 @@
 
 						// 若尚未開始或剛改完數字，先同步數字狀態再進到第 1 步
 						if (!currentAnimState.val || currentAnimState.val !== val) {
-							currentAnimState.val = val;
-							currentAnimState.hundreds = Math.floor(val / 100);
-							currentAnimState.tens = Math.floor((val % 100) / 10);
-							currentAnimState.units = val % 10;
-							currentAnimState.step = 0;
+							updateAnimNumber(val, 0);
 						}
 
 						if (currentAnimState.step < 4) {
@@ -1103,11 +1094,7 @@
 							alert('請輸入 100 到 999 之間的有效三位數喔！');
 							return;
 						}
-						currentAnimState.val = val;
-						currentAnimState.hundreds = Math.floor(val / 100);
-						currentAnimState.tens = Math.floor((val % 100) / 10);
-						currentAnimState.units = val % 10;
-						currentAnimState.step = 1;
+						updateAnimNumber(val, 1);
 						renderAnimStage();
 					}
 					
@@ -3564,6 +3551,13 @@ let isLabFormulasRevealed = false;
             grid.innerHTML = html;
         }
 
+        function setPrimeSieveSummary(content, renderMath = false) {
+            const summary = document.getElementById('primeSieveSummary');
+            if (!summary) return;
+            summary.innerHTML = content;
+            if (renderMath) triggerMathJax(summary);
+        }
+
         function resetPrimeSieve() {
             sieveEliminated.clear();
             sieveConfirmedPrimes.clear();
@@ -3572,8 +3566,7 @@ let isLabFormulasRevealed = false;
                 if (btn) btn.classList.remove('ring-2', 'ring-offset-1', 'ring-indigo-500', 'bg-indigo-100');
             });
             initPrimeSieveGrid();
-            const summary = document.getElementById('primeSieveSummary');
-            if (summary) summary.innerHTML = '<div>👉 請依序點擊上方按鈕，觀察 1 ~ 100 的質數是如何被篩選出來的！</div>';
+            setPrimeSieveSummary('<div>👉 請依序點擊上方按鈕，觀察 1 ~ 100 的質數是如何被篩選出來的！</div>');
         }
 
         function applyPrimeSieve(stepPrime) {
@@ -3593,30 +3586,23 @@ let isLabFormulasRevealed = false;
                 for (let k = 2; k <= 100; k++) {
                     if (!sieveEliminated.has(k)) sieveConfirmedPrimes.add(k);
                 }
-                const summary = document.getElementById('primeSieveSummary');
-                if (summary) {
-                    summary.innerHTML = `
-                        <div>🎉 篩選完成！1 ~ 100 共有 <strong>25 個質數</strong>：2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97！</div>
-                        <details class="group bg-amber-50 rounded-xl border border-amber-200 text-left transition-all">
-                            <summary class="list-none [&::-webkit-details-marker]:hidden cursor-pointer p-3.5 font-bold text-amber-900 text-sm md:text-base flex items-center justify-between gap-2 select-none hover:bg-amber-100/70 rounded-xl transition-colors">
-                                <span>💡 補充小知識：想想看！為什麼篩到 7 就停了，不用再篩 11 或 13 的倍數？</span>
-                                <span class="text-xs font-extrabold text-amber-700 bg-amber-200/70 px-2.5 py-1 rounded-lg shrink-0 group-open:hidden">點擊看解答 ▼</span>
-                                <span class="text-xs font-extrabold text-amber-700 bg-amber-200/70 px-2.5 py-1 rounded-lg shrink-0 hidden group-open:inline">收起解答 ▲</span>
-                            </summary>
-                            <div class="px-4 pb-3.5 pt-2 text-sm md:text-base font-semibold text-slate-700 border-t border-amber-200/70 leading-relaxed">
-                                因為 100 以內 11 的倍數（22、33、44、55、66、77、88、99）在前面篩 2、3、5、7 的倍數時都已經被篩掉了，而下一個還沒被篩掉的 $11 \\times 11 = 121$ 已經超過 100 囉！
-                            </div>
-                        </details>
-                    `;
-                    triggerMathJax(summary);
-                }
+                setPrimeSieveSummary(`
+                    <div>🎉 篩選完成！1 ~ 100 共有 <strong>25 個質數</strong>：2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97！</div>
+                    <details class="group bg-amber-50 rounded-xl border border-amber-200 text-left transition-all">
+                        <summary class="list-none [&::-webkit-details-marker]:hidden cursor-pointer p-3.5 font-bold text-amber-900 text-sm md:text-base flex items-center justify-between gap-2 select-none hover:bg-amber-100/70 rounded-xl transition-colors">
+                            <span>💡 補充小知識：想想看！為什麼篩到 7 就停了，不用再篩 11 或 13 的倍數？</span>
+                            <span class="text-xs font-extrabold text-amber-700 bg-amber-200/70 px-2.5 py-1 rounded-lg shrink-0 group-open:hidden">點擊看解答 ▼</span>
+                            <span class="text-xs font-extrabold text-amber-700 bg-amber-200/70 px-2.5 py-1 rounded-lg shrink-0 hidden group-open:inline">收起解答 ▲</span>
+                        </summary>
+                        <div class="px-4 pb-3.5 pt-2 text-sm md:text-base font-semibold text-slate-700 border-t border-amber-200/70 leading-relaxed">
+                            因為 100 以內 11 的倍數（22、33、44、55、66、77、88、99）在前面篩 2、3、5、7 的倍數時都已經被篩掉了，而下一個還沒被篩掉的 $11 \\times 11 = 121$ 已經超過 100 囉！
+                        </div>
+                    </details>
+                `, true);
             } else {
-                const summary = document.getElementById('primeSieveSummary');
-                if (summary) {
-                    summary.innerHTML = stepPrime === 1
-                        ? '<div>✅ 已排除特例 <strong>1</strong>（1 不是質數也不是合數），請繼續篩選 2 的倍數！</div>'
-                        : `<div>✅ 已保留質數 <strong>${stepPrime}</strong>，並篩掉 1 ~ 100 中所有 ${stepPrime} 的倍數（合數）！</div>`;
-                }
+                setPrimeSieveSummary(stepPrime === 1
+                    ? '<div>✅ 已排除特例 <strong>1</strong>（1 不是質數也不是合數），請繼續篩選 2 的倍數！</div>'
+                    : `<div>✅ 已保留質數 <strong>${stepPrime}</strong>，並篩掉 1 ~ 100 中所有 ${stepPrime} 的倍數（合數）！</div>`);
             }
             initPrimeSieveGrid();
         }
@@ -5637,14 +5623,17 @@ function challengeRenderHome(){
   challengeRenderGradeCards();
 }
 
+function challengeHidePanels(...panelIds){
+  panelIds.forEach(id => document.getElementById(id).classList.add('hidden'));
+}
+
 function challengeSelectGrade(g){
   challengeV2.grade = g;
   challengeV2.topic = null;
   challengeV2.difficulty = null;
   challengeRenderGradeCards();
   document.getElementById('challengeTopicPanel').classList.remove('hidden');
-  document.getElementById('challengeDifficultyPanel').classList.add('hidden');
-  document.getElementById('challengeMissionPanel').classList.add('hidden');
+  challengeHidePanels('challengeDifficultyPanel', 'challengeMissionPanel');
   challengeRenderTopicCards();
 }
 
@@ -5653,7 +5642,7 @@ function challengeSelectTopic(t){
   challengeV2.difficulty = null;
   challengeRenderTopicCards();
   document.getElementById('challengeDifficultyPanel').classList.remove('hidden');
-  document.getElementById('challengeMissionPanel').classList.add('hidden');
+  challengeHidePanels('challengeMissionPanel');
   challengeRenderDifficultyCards();
 }
 
@@ -5685,19 +5674,17 @@ function challengeBackToGrades(){
   challengeV2.grade = null; challengeV2.topic = null; challengeV2.difficulty = null;
   challengeRenderGradeCards();
   document.getElementById('challengeTopicPanel').classList.add('hidden');
-  document.getElementById('challengeDifficultyPanel').classList.add('hidden');
-  document.getElementById('challengeMissionPanel').classList.add('hidden');
+  challengeHidePanels('challengeDifficultyPanel', 'challengeMissionPanel');
 }
 function challengeBackToTopics(){
   challengeV2.topic = null; challengeV2.difficulty = null;
   challengeRenderTopicCards();
-  document.getElementById('challengeDifficultyPanel').classList.add('hidden');
-  document.getElementById('challengeMissionPanel').classList.add('hidden');
+  challengeHidePanels('challengeDifficultyPanel', 'challengeMissionPanel');
 }
 function challengeBackToDifficulty(){
   challengeV2.difficulty = null;
   challengeRenderDifficultyCards();
-  document.getElementById('challengeMissionPanel').classList.add('hidden');
+  challengeHidePanels('challengeMissionPanel');
 }
 function challengeExitToMissions(){
   document.getElementById('challengePlayArea').classList.add('hidden');
