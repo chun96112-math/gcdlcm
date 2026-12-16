@@ -5224,15 +5224,27 @@ const CHALLENGE_QUESTION_BANK = {
 let challengeV2 = {
   grade: null, topic: null, difficulty: null, mission: 0,
   questionIndex: 0, correctInRound: 0, selected: null, wrongCount: 0,
+
   disabledOptions: [], questions: [], current: null, hintLevel: 0,
   firstAttemptCorrect: false, hadWrong: false, solvedCorrectly: false,
-  finalized: false, answeredCurrent: false, usedPrompts: []
+  finalized: false, answeredCurrent: false, usedPrompts: [],
+
+  // 作答時間紀錄
+  attemptTimes: [],
+  questionStartTime: 0,
+  lastAttemptTime: 0,
+  fastAttemptsThisQuestion: 0,
+
+  // 快速作答提醒
+  rapidFirstAnswerStreak: 0,
+  rapidReminderShown: false
 };
+
 function createEmptyChallengeData(){
   return {
     completed: {},
     stats: { answered: 0, correct: 0, firstTryCorrect: 0, hints: 0, rounds: 0, missions: 0, topics: 0, independentAttempts: 0, independentCorrect: 0 },
-    bestCombo: 0, mastery: {}, dailyXp: { date: '', earned: 0 }, xpClaimed: {}
+    bestCombo: 0,mastery: {},dailyXp: { date: '', earned: 0 },xpClaimed: {},timeLogs: []
   };
 }
 
@@ -5694,28 +5706,79 @@ function challengeExitToMissions(){
 
 function challengeToday(){ const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
 function challengeAwardXP(amount, reason = 'answer'){
-  const today = challengeToday(); if(challengeData.dailyXp.date !== today) challengeData.dailyXp = { date: today, earned: 0 };
-  const dailyCap = 150, available = Math.max(0, dailyCap - (challengeData.dailyXp.earned || 0)), award = Math.min(amount, available);
-  if(award > 0){ addExp(award); challengeData.dailyXp.earned = (challengeData.dailyXp.earned || 0) + award; }
+  const today = challengeToday();
+  if(challengeData.dailyXp.date !== today){
+    challengeData.dailyXp = { date: today, earned: 0 };
+  }
+  const dailyCap = 150;
+  const available = Math.max(0, dailyCap - (challengeData.dailyXp.earned || 0));
+  const award = Math.min(Math.max(0, Number(amount) || 0), available);
+  if(award > 0){
+    addExp(award);
+    challengeData.dailyXp.earned = (challengeData.dailyXp.earned || 0) + award;
+  }
   return award;
 }
-function challengeQuestionFingerprint(q){ return `${challengeV2.grade}|${challengeV2.topic}|${challengeV2.difficulty}|${q.prompt}|${q.answer}`; }
+function challengeQuestionFingerprint(q){
+  return `${challengeV2.grade}|${challengeV2.topic}|${challengeV2.difficulty}|${q.prompt}|${q.answer}`;
+}
 function challengeFinalizeQuestion(){
-  if(challengeV2.finalized || !challengeV2.current) return; challengeV2.finalized = true;
-  const q = challengeV2.current, key = challengeKey(challengeV2.grade, challengeV2.topic, challengeV2.difficulty, 'mastery');
+  if(challengeV2.finalized || !challengeV2.current){
+    return { earnedXP: 0, awardedXP: 0, alreadyClaimed: false };
+  }
+  challengeV2.finalized = true;
+
+  const q = challengeV2.current;
+  const key = challengeKey(challengeV2.grade, challengeV2.topic, challengeV2.difficulty, 'mastery');
   const record = challengeData.mastery[key] || { recent: [], mastered: false };
   const independent = challengeV2.firstAttemptCorrect && challengeV2.hintLevel === 0;
-  record.recent.push(!!independent); if(record.recent.length > 9) record.recent.shift();
+  record.recent.push(!!independent);
+  if(record.recent.length > 9) record.recent.shift();
   challengeData.stats.independentAttempts = (challengeData.stats.independentAttempts || 0) + 1;
   if(independent) challengeData.stats.independentCorrect = (challengeData.stats.independentCorrect || 0) + 1;
   if(record.recent.length >= 9 && record.recent.filter(Boolean).length >= 8) record.mastered = true;
-  record.lastScore = record.recent.filter(Boolean).length; record.updatedAt = challengeToday(); challengeData.mastery[key] = record;
-  const fingerprint = challengeQuestionFingerprint(q);
-  if(challengeV2.solvedCorrectly && !challengeData.xpClaimed[fingerprint]){
-    challengeData.xpClaimed[fingerprint] = true;
-    challengeAwardXP(independent ? 20 : challengeV2.hintLevel > 0 ? 12 : 8, 'question');
-    const claimKeys = Object.keys(challengeData.xpClaimed); if(claimKeys.length > 600) claimKeys.slice(0, claimKeys.length - 600).forEach(k => delete challengeData.xpClaimed[k]);
+  record.lastScore = record.recent.filter(Boolean).length;
+  record.updatedAt = challengeToday();
+  challengeData.mastery[key] = record;
+
+  let earnedXP = 0;
+  let awardedXP = 0;
+  let alreadyClaimed = false;
+
+  if(challengeV2.solvedCorrectly){
+    if(challengeV2.hintLevel >= 3){
+      earnedXP = 0;
+    } else if(challengeV2.hintLevel === 2){
+      earnedXP = 10;
+    } else if(challengeV2.hintLevel === 1){
+      earnedXP = 16;
+    } else if(challengeV2.wrongCount === 0){
+      earnedXP = 20;
+    } else if(challengeV2.wrongCount === 1){
+      earnedXP = 12;
+    } else if(challengeV2.wrongCount === 2){
+      earnedXP = 8;
+    } else {
+      earnedXP = 5;
+    }
+
+    // 同一題目每天只領一次，避免重複刷題；隔天可重新取得經驗值。
+    const claimKey = `${challengeQuestionFingerprint(q)}|${challengeToday()}`;
+    if(challengeData.xpClaimed[claimKey]){
+      alreadyClaimed = true;
+    } else if(earnedXP > 0){
+      awardedXP = challengeAwardXP(earnedXP, 'question');
+      // 當日經驗值已達上限時不鎖定題目，避免未實際取得 XP 卻被視為已領取。
+      if(awardedXP > 0) challengeData.xpClaimed[claimKey] = true;
+    }
+
+    const claimKeys = Object.keys(challengeData.xpClaimed);
+    if(claimKeys.length > 600){
+      claimKeys.slice(0, claimKeys.length - 600).forEach(k => delete challengeData.xpClaimed[k]);
+    }
   }
+
+  return { earnedXP, awardedXP, alreadyClaimed };
 }
 
 function challengeStartMission(m){
@@ -5723,6 +5786,8 @@ function challengeStartMission(m){
   challengeV2.mission = m;
   challengeV2.questionIndex = 0;
   challengeV2.correctInRound = 0;
+  challengeV2.rapidFirstAnswerStreak = 0;
+  challengeV2.rapidReminderShown = false;
   challengeV2.questions = [];
   challengeV2.usedPrompts = [];
   challengeV2.hintLevel = 0;
@@ -6042,7 +6107,7 @@ function challengeUpdateHintUI(){
   const box = document.getElementById('challengeHints');
   if(!btn || !btnText || !box || !challengeV2.current) return;
 
-  const totalHints = challengeV2.current.hints.length;
+  const totalHints = Math.min(challengeV2.current.hints.length, 2);
   if(challengeV2.hintLevel === 0){
     box.classList.add('hidden');
     box.innerHTML = '';
@@ -6067,22 +6132,60 @@ function challengeUpdateHintUI(){
       btn.disabled = false;
       btnText.textContent = `再看下一條提示（${challengeV2.hintLevel + 1}／${totalHints}）`;
     } else {
-      btn.disabled = true;
-      btn.className = 'px-4 py-2 rounded-xl bg-slate-100 text-slate-400 border border-slate-200 font-bold text-sm cursor-not-allowed flex items-center gap-1.5';
-      btnText.textContent = `已顯示全部提示（${totalHints}／${totalHints}）`;
-    }
+	  btn.disabled = false;
+	  btn.className = 'px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-300 font-bold text-sm transition-all cursor-pointer flex items-center gap-1.5';
+	  btnText.textContent = '顯示解答（第3次）';
+	  }
   }
 }
 
 function challengeShowNextHint(){
   if(!challengeV2.current || challengeV2.answeredCurrent) return;
-  const totalHints = challengeV2.current.hints.length;
+
+  const totalHints = Math.min(challengeV2.current.hints.length, 2);
+
+  // 第一次、第二次：顯示提示
   if(challengeV2.hintLevel < totalHints){
     challengeV2.hintLevel++;
     challengeData.stats.hints++;
     challengeSaveData();
     challengeUpdateHintUI();
+    return;
   }
+
+  // 第三次：直接揭曉答案
+  challengeV2.hintLevel = 3;
+  challengeV2.rapidFirstAnswerStreak = 0;
+  challengeData.stats.hints++;
+
+  challengeV2.answeredCurrent = true;
+  challengeV2.solvedCorrectly = false;
+
+  const q = challengeV2.current;
+  const fb = document.getElementById('challengeFeedback');
+
+  fb.classList.remove('hidden');
+  fb.className = 'p-5 rounded-2xl border-2 border-rose-300 bg-rose-50 text-rose-950 space-y-2';
+
+  fb.innerHTML = `
+    <div class="font-black text-lg text-rose-800">
+      這題先一起看解答吧！
+    </div>
+    <div class="font-bold">
+      正確答案：${challengeFormatOptionHtml(q.answer)}
+    </div>
+    <div>${q.explanation}</div>
+  `;
+
+  challengeRenderOptions();
+
+  document.getElementById('challengeHintBtn').classList.add('hidden');
+
+  document.getElementById('challengeAction').innerHTML =
+    '<button type="button" onclick="challengeNextQuestion()" class="w-full py-4 bg-slate-800 text-white font-extrabold rounded-2xl text-lg">下一題</button>';
+
+  challengeSaveData();
+  triggerMathJax(fb);
 }
 
 function challengeRenderOptions(){
@@ -6130,6 +6233,10 @@ function challengeLoadQuestion(){
   challengeV2.wrongCount = 0;
   challengeV2.disabledOptions = [];
   challengeV2.hintLevel = 0;
+  challengeV2.attemptTimes = [];
+  challengeV2.fastAttemptsThisQuestion = 0;
+  challengeV2.questionStartTime = Date.now();
+  challengeV2.lastAttemptTime = challengeV2.questionStartTime;
   challengeV2.firstAttemptCorrect = false;
   challengeV2.hadWrong = false;
   challengeV2.solvedCorrectly = false;
@@ -6167,6 +6274,56 @@ function challengeSubmitAnswer(){
   const userVal = String(q.options[userIdx]).trim();
   const ansVal = String(q.answer).trim();
   const correct = (userIdx === q.correctIndex) || (userVal === ansVal);
+    // 計算作答時間
+  const now = Date.now();
+  const attemptElapsedMs = Math.max(0, now - challengeV2.lastAttemptTime);
+  const questionElapsedMs = Math.max(0, now - challengeV2.questionStartTime);
+  
+  const attemptNumber = challengeV2.wrongCount + 1;
+  
+  // 任務1：2秒；任務2、3：3秒
+  const fastThresholdMs = challengeV2.mission === 0 ? 2000 : 3000;
+  
+  const isFast = attemptElapsedMs < fastThresholdMs;
+  
+  challengeV2.attemptTimes.push(attemptElapsedMs);
+  challengeV2.lastAttemptTime = now;
+  
+  if(isFast){
+    challengeV2.fastAttemptsThisQuestion++;
+  }
+  
+  // 只用每題第一次作答判斷連續快速作答
+  if(attemptNumber === 1){
+    if(challengeV2.hintLevel === 0 && questionElapsedMs < fastThresholdMs){
+      challengeV2.rapidFirstAnswerStreak++;
+    } else {
+      challengeV2.rapidFirstAnswerStreak = 0;
+    }
+  }
+  
+  // 儲存作答時間紀錄
+  if(!Array.isArray(challengeData.timeLogs)){
+    challengeData.timeLogs = [];
+  }
+  
+  challengeData.timeLogs.push({
+    grade: challengeV2.grade,
+    topic: challengeV2.topic,
+    mission: challengeV2.mission,
+    questionIndex: challengeV2.questionIndex,
+    attemptNumber: attemptNumber,
+    elapsedMs: attemptElapsedMs,
+    questionElapsedMs: questionElapsedMs,
+    correct: correct,
+    hintLevel: challengeV2.hintLevel,
+    date: new Date().toISOString()
+  });
+
+  // 最多保留最近500筆紀錄
+  if(challengeData.timeLogs.length > 500){
+    challengeData.timeLogs.shift();
+  }
 
   challengeData.stats.answered++;
   const fb = document.getElementById('challengeFeedback');
@@ -6183,7 +6340,7 @@ function challengeSubmitAnswer(){
     challengeV2.correctInRound++;
     document.getElementById('challengeQuestionCount').textContent = `已答對 ${challengeV2.correctInRound}／3 題`;
     document.getElementById('challengeRoundScore').textContent = `本回合答對 ${challengeV2.correctInRound} 題`;
-    challengeFinalizeQuestion();
+    const xpResult = challengeFinalizeQuestion();
     challengeRenderOptions();
 
     gameState.combo = (gameState.combo || 0) + 1;
@@ -6198,7 +6355,15 @@ function challengeSubmitAnswer(){
     saveGameState();
 
     fb.className = 'p-5 rounded-2xl border-2 border-emerald-300 bg-emerald-50 text-emerald-950 space-y-2';
-    fb.innerHTML = `<div class="font-black text-xl text-emerald-800 flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-600"></i> 答對了！</div><div class="text-base leading-relaxed">${q.explanation}</div>`;
+    let xpFeedback = '';
+    if(xpResult.awardedXP > 0){
+      xpFeedback = `<div class="font-black text-amber-700">✨ 經驗值 +${xpResult.awardedXP} XP</div>`;
+    } else if(xpResult.alreadyClaimed){
+      xpFeedback = '<div class="text-sm font-bold text-slate-600">這題今天已領取過經驗值囉！</div>';
+    } else if(xpResult.earnedXP > 0){
+      xpFeedback = '<div class="text-sm font-bold text-slate-600">今日經驗值已達上限，暫時無法再獲得 XP。</div>';
+    }
+    fb.innerHTML = `<div class="font-black text-xl text-emerald-800 flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-600"></i> 答對了！</div>${xpFeedback}<div class="text-base leading-relaxed">${q.explanation}</div>`;
     document.getElementById('challengeAction').innerHTML = '<button type="button" onclick="challengeNextQuestion()" class="w-full py-4 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold rounded-2xl shadow-md text-lg transition-all cursor-pointer">下一題</button>';
   } else {
     challengeV2.wrongCount++;
@@ -6208,12 +6373,14 @@ function challengeSubmitAnswer(){
     updateGamificationUI();
     saveGameState();
 
-    if(challengeV2.wrongCount === 1){
+    if(challengeV2.wrongCount <= 3){
       challengeV2.disabledOptions.push(userIdx);
       challengeV2.selected = null;
       challengeRenderOptions();
       fb.className = 'p-5 rounded-2xl border-2 border-amber-300 bg-amber-50 text-amber-950 space-y-1.5';
-      fb.innerHTML = '<div class="font-black text-lg text-amber-800 flex items-center gap-2"><i class="fa-solid fa-lightbulb text-amber-500"></i> 再試一次！</div><div class="text-base">剛剛選的答案不正確，可以點擊上方「需要提示嗎？」再重新選一個答案。</div>';
+      fb.innerHTML = challengeV2.wrongCount === 3
+		? '<div class="font-black text-lg text-amber-800">再試最後一次！</div><div class="text-base">你已經排除三個選項了，仔細看看剩下的選項吧！</div>'
+		: '<div class="font-black text-lg text-amber-800">再試一次！</div><div class="text-base">剛剛選的答案不正確，可以點擊上方「需要提示嗎？」再重新選一個答案。</div>';
       document.getElementById('challengeAction').innerHTML = '<button type="button" onclick="challengeSubmitAnswer()" class="w-full py-4 bg-amber-500 hover:bg-amber-600 text-white font-extrabold rounded-2xl shadow-md text-lg transition-all cursor-pointer">重新確認答案</button>';
     } else {
       challengeV2.answeredCurrent = true;
@@ -6224,6 +6391,31 @@ function challengeSubmitAnswer(){
       document.getElementById('challengeAction').innerHTML = '<button type="button" onclick="challengeNextQuestion()" class="w-full py-4 bg-slate-800 hover:bg-slate-900 text-white font-extrabold rounded-2xl shadow-md text-lg transition-all cursor-pointer">下一題</button>';
     }
   }
+  // 判斷是否需要提醒
+  const rapidWrongPattern =
+    challengeV2.wrongCount >= 2 &&
+    challengeV2.fastAttemptsThisQuestion >= 2;
+  
+  const shouldRemind =
+    challengeV2.rapidFirstAnswerStreak >= 3 ||
+    rapidWrongPattern;
+  
+  // 每個任務最多提醒一次，避免造成干擾
+  if(shouldRemind && !challengeV2.rapidReminderShown){
+  
+    challengeV2.rapidReminderShown = true;
+
+    const reminder = document.createElement('div');
+  
+    reminder.className =
+      'mt-3 p-3 rounded-xl border border-amber-300 bg-amber-50 text-amber-900 text-sm font-bold';
+  
+    reminder.textContent =
+      '先別急著選答案喔！仔細看看題目，想一想自己的解題方法，再確認一次吧！';
+  
+    fb.prepend(reminder);
+  }
+  
   challengeSaveData();
   triggerMathJax(fb);
 }
