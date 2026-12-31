@@ -1,14 +1,15 @@
 <!DOCTYPE html>
+<!DOCTYPE html>
+
 <html lang="zh-TW">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌱</text></svg>">
-    <title>PASSION-因倍數大冒險</title>
-    
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="data:image/svg+xml,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22&gt;&lt;text y=%22.9em%22 font-size=%2290%22&gt;🌱&lt;/text&gt;&lt;/svg&gt;" rel="icon"/>
+<title>PASSION-因倍數大冒險</title>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
         tailwind.config = {
             theme: {
                 extend: {
@@ -38,17 +39,14 @@
             }
         }
     </script>
-
-    <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- Google Fonts: Noto Sans TC -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;700;800&display=swap" rel="stylesheet">
-
-    <!-- MathJax 3 Engine Configuration & Script -->
-    <script>
+<!-- FontAwesome Icons -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<!-- Google Fonts: Noto Sans TC -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- MathJax 3 Engine Configuration & Script -->
+<script>
         window.MathJax = {
             tex: {
                 inlineMath: [['$', '$'], ['\\(', '\\)']],
@@ -57,9 +55,8 @@
             svg: { fontCache: 'global' }
         };
     </script>
-    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
-
-    <style>
+<script async="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
         body {
             font-family: 'Noto Sans TC', sans-serif;
             background: linear-gradient(135deg, #e0f2fe 0%, #f3e8ff 50%, #fce7f3 100%);
@@ -279,395 +276,354 @@
     </style>
 </head>
 <body class="text-slate-800 pb-12 text-base">
-
-    <canvas id="celebrationCanvas"></canvas>
-
-    <!-- Top Navigation Header -->
-	<header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-md border-b border-indigo-100">
-		<div class="max-w-6xl mx-auto px-4 py-3 flex flex-col md:flex-row justify-between items-center gap-3">
-			<div class="flex items-center gap-3 cursor-pointer group" onclick="switchTab('tab-prereq', { prereqSubPage: 1 })">
-				<div class="w-12 h-12 bg-gradient-to-tr from-indigo-500 to-purple-500 rounded-2xl flex items-center justify-center text-white text-2xl shadow-lg shadow-indigo-300/50 group-hover:scale-105 transition-transform">
-					<i class="fa-solid fa-seedling"></i>
-				</div>
-				<div>
-					<h1 class="text-2xl md:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600">
+<canvas id="celebrationCanvas"></canvas>
+<!-- Top Navigation Header -->
+<header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-md border-b border-indigo-100">
+<div class="max-w-6xl mx-auto px-4 py-3 flex flex-col md:flex-row justify-between items-center gap-3">
+<div class="flex items-center gap-3 cursor-pointer group" onclick="switchTab('tab-prereq', { prereqSubPage: 1 })">
+<div class="w-12 h-12 bg-gradient-to-tr from-indigo-500 to-purple-500 rounded-2xl flex items-center justify-center text-white text-2xl shadow-lg shadow-indigo-300/50 group-hover:scale-105 transition-transform">
+<i class="fa-solid fa-seedling"></i>
+</div>
+<div>
+<h1 class="text-2xl md:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600">
 						PASSION-因倍數大冒險
 					</h1>
-					<p class="text-lg text-slate-600 font-semibold">國中小數學玩家的探險地圖</p>
-				</div>
-			</div>
-
-			<div class="flex items-center gap-2 md:gap-3 bg-slate-50 p-2.5 px-4 rounded-2xl border border-slate-200/80 shadow-inner w-full md:w-auto justify-between md:justify-end">
-				<div class="flex items-center gap-2.5">
-					<div id="playerBadgeIcon" class="w-10 h-10 rounded-full bg-amber-100 border-2 border-amber-400 text-amber-700 flex items-center justify-center text-lg font-black shadow-sm">
+<p class="text-lg text-slate-600 font-semibold">國中小數學玩家的冒險基地</p>
+</div>
+</div>
+<div class="flex items-center gap-2 md:gap-3 bg-slate-50 p-2.5 px-4 rounded-2xl border border-slate-200/80 shadow-inner w-full md:w-auto justify-between md:justify-end">
+<div class="flex items-center gap-2.5">
+<div class="w-10 h-10 rounded-full bg-amber-100 border-2 border-amber-400 text-amber-700 flex items-center justify-center text-lg font-black shadow-sm" id="playerBadgeIcon">
 						LV1
 					</div>
-					<div class="flex flex-col gap-1">
-						<span id="playerLevelTitle" class="text-base font-bold text-indigo-900 leading-none">LV1 數字冒險家</span>
-						<div class="w-28 bg-slate-200 h-3 rounded-full overflow-hidden border border-slate-300/60 p-0.5">
-							<div id="expBar" class="bg-gradient-to-r from-indigo-500 to-purple-500 h-full rounded-full transition-all duration-300" style="width: 25%"></div>
-						</div>
-					</div>
-				</div>
-
-				<div class="flex items-center gap-1.5 bg-white px-3.5 py-1.5 rounded-xl shadow-sm border border-slate-200">
-					<i class="fa-solid fa-star text-amber-400 text-xl"></i>
-					<span id="playerScore" class="font-black text-indigo-950 text-xl tracking-tight">0</span>
-					<span class="text-base font-bold text-slate-600">星</span>
-				</div>
-
-				<div class="flex items-center gap-1.5 bg-amber-50 px-3.5 py-1.5 rounded-xl shadow-sm border border-amber-300">
-					<i class="fa-solid fa-fire text-orange-500 text-xl animate-bounce"></i>
-					<span id="playerCombo" class="font-black text-orange-600 text-xl tracking-tight">0</span>
-					<span class="text-base font-bold text-orange-600">連擊</span>
-				</div>
-			</div>
-		</div>
-
-		<nav class="max-w-6xl mx-auto px-4 mt-1 flex space-x-2 overflow-x-auto no-scrollbar pb-2">
-			<button onclick="switchTab('tab-prereq', { prereqSubPage: 1 })" id="btn-tab-prereq" aria-selected="true" class="tab-btn px-4 py-2.5 rounded-xl text-lg md:text-xl font-bold flex items-center gap-2 transition-all shrink-0 bg-indigo-600 text-white shadow-md">
-				<i class="fa-solid fa-book-open"></i> 1. 新手任務
+<div class="flex flex-col gap-1">
+<span class="text-base font-bold text-indigo-900 leading-none" id="playerLevelTitle">LV1 數字冒險家</span>
+<div class="w-28 bg-slate-200 h-3 rounded-full overflow-hidden border border-slate-300/60 p-0.5">
+<div class="bg-gradient-to-r from-indigo-500 to-purple-500 h-full rounded-full transition-all duration-300" id="expBar" style="width: 25%"></div>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-1.5 bg-white px-3.5 py-1.5 rounded-xl shadow-sm border border-slate-200">
+<i class="fa-solid fa-star text-amber-400 text-xl"></i>
+<span class="font-black text-indigo-950 text-xl tracking-tight" id="playerScore">0</span>
+<span class="text-base font-bold text-slate-600">星</span>
+</div>
+<div class="flex items-center gap-1.5 bg-amber-50 px-3.5 py-1.5 rounded-xl shadow-sm border border-amber-300">
+<i class="fa-solid fa-fire text-orange-500 text-xl animate-bounce"></i>
+<span class="font-black text-orange-600 text-xl tracking-tight" id="playerCombo">0</span>
+<span class="text-base font-bold text-orange-600">連擊</span>
+</div>
+</div>
+</div>
+<nav class="max-w-6xl mx-auto px-4 mt-1 flex space-x-2 overflow-x-auto no-scrollbar pb-2">
+<button aria-selected="true" class="tab-btn px-4 py-2.5 rounded-xl text-lg md:text-xl font-bold flex items-center gap-2 transition-all shrink-0 bg-indigo-600 text-white shadow-md" id="btn-tab-prereq" onclick="switchTab('tab-prereq', { prereqSubPage: 1 })">
+<i class="fa-solid fa-book-open"></i> 1. 新手任務
 			</button>
-			<button onclick="switchTab('tab-concepts')" id="btn-tab-concepts" aria-selected="false" class="tab-btn px-4 py-2.5 rounded-xl text-lg md:text-xl font-bold flex items-center gap-2 transition-all shrink-0 bg-white text-slate-700 hover:bg-slate-100 border border-slate-200/60">
-				<i class="fa-solid fa-lightbulb text-amber-500"></i> 2. 技能解鎖
+<button aria-selected="false" class="tab-btn px-4 py-2.5 rounded-xl text-lg md:text-xl font-bold flex items-center gap-2 transition-all shrink-0 bg-white text-slate-700 hover:bg-slate-100 border border-slate-200/60" id="btn-tab-concepts" onclick="switchTab('tab-concepts')">
+<i class="fa-solid fa-lightbulb text-amber-500"></i> 2. 技能解鎖
 			</button>
-			<button onclick="switchTab('tab-quiz')" id="btn-tab-quiz" aria-selected="false" class="tab-btn px-4 py-2.5 rounded-xl text-lg md:text-xl font-bold flex items-center gap-2 transition-all shrink-0 bg-white text-slate-700 hover:bg-slate-100 border border-slate-200/60">
-				<i class="fa-solid fa-gamepad"></i> 3. 闖關挑戰
+<button aria-selected="false" class="tab-btn px-4 py-2.5 rounded-xl text-lg md:text-xl font-bold flex items-center gap-2 transition-all shrink-0 bg-white text-slate-700 hover:bg-slate-100 border border-slate-200/60" id="btn-tab-quiz" onclick="switchTab('tab-quiz')">
+<i class="fa-solid fa-gamepad"></i> 3. 闖關挑戰
 			</button>
-			<button onclick="switchTab('tab-dashboard')" id="btn-tab-dashboard" aria-selected="false" class="tab-btn px-4 py-2.5 rounded-xl text-lg md:text-xl font-bold flex items-center gap-2 transition-all shrink-0 bg-white text-slate-700 hover:bg-slate-100 border border-slate-200/60">
-				<i class="fa-solid fa-trophy text-yellow-500"></i> 4. 我的戰績
+<button aria-selected="false" class="tab-btn px-4 py-2.5 rounded-xl text-lg md:text-xl font-bold flex items-center gap-2 transition-all shrink-0 bg-white text-slate-700 hover:bg-slate-100 border border-slate-200/60" id="btn-tab-dashboard" onclick="switchTab('tab-dashboard')">
+<i class="fa-solid fa-trophy text-yellow-500"></i> 4. 我的戰績
 			</button>
-		</nav>
-	</header>
-
-	<main class="w-full max-w-6xl mx-auto px-3 sm:px-4 mt-4 sm:mt-6 overflow-x-hidden">
-
-		<!-- ================= MODULE 1: 新手任務 ================= -->
-		<section id="tab-prereq" class="tab-content space-y-6">
-			<div class="bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-600 rounded-3xl p-6 md:p-8 text-white shadow-xl relative overflow-hidden">
-				<div class="relative z-10 space-y-2">
-					<span class="inline-block px-4 py-1.5 bg-white/20 rounded-full text-lg font-bold backdrop-blur-md">基礎溫習</span>
-					<h2 class="text-3xl md:text-4xl font-extrabold tracking-wide">新手任務：因倍數基礎與倍數判別</h2>
-					<p class="text-blue-50 text-lg md:text-xl font-medium leading-relaxed">
+</nav>
+</header>
+<main class="w-full max-w-6xl mx-auto px-3 sm:px-4 mt-4 sm:mt-6 overflow-x-hidden">
+<!-- ================= MODULE 1: 新手任務 ================= -->
+<section class="tab-content space-y-6" id="tab-prereq">
+<div class="bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-600 rounded-3xl p-6 md:p-8 text-white shadow-xl relative overflow-hidden">
+<div class="relative z-10 space-y-2">
+<span class="inline-block px-4 py-1.5 bg-white/20 rounded-full text-lg font-bold backdrop-blur-md">基礎溫習</span>
+<h2 class="text-3xl md:text-4xl font-extrabold tracking-wide">新手任務：因倍數基礎與倍數判別</h2>
+<p class="text-blue-50 text-lg md:text-xl font-medium leading-relaxed">
 						透過除法整除、乘法因數對，以及 2、5、10 的倍數判別，輕鬆建立紮實的數感！
 					</p>
-				</div>
-				<i class="fa-solid fa-calculator absolute -right-6 -bottom-6 text-9xl text-white/10 transform -rotate-12"></i>
-			</div>
-
-			<!-- 新手任務 3 個頁籤導覽列 -->
-			<div class="bg-white rounded-2xl p-2 md:p-3 shadow-sm border border-slate-200">
-				<div class="grid grid-cols-1 md:grid-cols-3 gap-2">
-					<button onclick="switchPrereqSubPage(1)" id="btn-prereq-page-1" aria-selected="true" class="prereq-sub-btn py-3 px-2 rounded-xl text-center font-bold text-base md:text-lg transition-all bg-indigo-600 text-white shadow-md cursor-pointer">
-						<span class="block text-xs font-normal opacity-90">任務 1（5上基礎）</span>
-						<span><i class="fa-solid fa-divide mr-1.5"></i>除法：剛好分完</span>
-					</button>
-					<button onclick="switchPrereqSubPage(2)" id="btn-prereq-page-2" aria-selected="false" class="prereq-sub-btn py-3 px-2 rounded-xl text-center font-bold text-base md:text-lg transition-all bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
-						<span class="block text-xs font-normal text-slate-500">任務 2（5上基礎）</span>
-						<span><i class="fa-solid fa-rainbow mr-1.5"></i>乘法：兩數相乘</span>
-					</button>
-					<button onclick="switchPrereqSubPage(3)" id="btn-prereq-page-3" aria-selected="false" class="prereq-sub-btn py-3 px-2 rounded-xl text-center font-bold text-base md:text-lg transition-all bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
-						<span class="block text-xs font-normal text-slate-500">任務 3（6上核心）</span>
-						<span><i class="fa-solid fa-magnifying-glass mr-1.5"></i>進階：判別 2、5、10 的倍數</span>
-					</button>
-				</div>
-			</div>
-
-			<!-- SUBPAGE 1：除法：剛好分完 -->
-			<div id="prereq-subpage-1" class="prereq-sub-content space-y-8">
-				<div class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border-2 border-slate-100 space-y-6">
-					<div class="flex items-center gap-3">
-						<div class="w-14 h-14 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center font-bold text-2xl shrink-0">
-							<i class="fa-solid fa-cookie-bite"></i>
-						</div>
-						<div>
-							<div class="text-sm font-bold text-blue-600 mb-1">任務 1</div>
-							<h3 class="text-3xl font-extrabold text-slate-800">除法算算看！找出 12 個糖果可以平分的袋數</h3>
-						</div>
-					</div>
-
-					<div class="bg-indigo-50/50 p-5 rounded-2xl border border-indigo-100 space-y-3">
-						<p class="text-xl md:text-2xl text-indigo-950 font-black leading-relaxed">
+</div>
+<i class="fa-solid fa-calculator absolute -right-6 -bottom-6 text-9xl text-white/10 transform -rotate-12"></i>
+</div>
+<!-- 新手任務 3 個頁籤導覽列 -->
+<div class="bg-white rounded-2xl p-2 md:p-3 shadow-sm border border-slate-200">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+<button aria-selected="true" class="prereq-sub-btn py-3 px-2 rounded-xl text-center font-bold text-base md:text-lg transition-all bg-indigo-600 text-white shadow-md cursor-pointer" id="btn-prereq-page-1" onclick="switchPrereqSubPage(1)">
+<span class="block text-xs font-normal opacity-90">任務 1（5上基礎）</span>
+<span><i class="fa-solid fa-divide mr-1.5"></i>除法：剛好分完</span>
+</button>
+<button aria-selected="false" class="prereq-sub-btn py-3 px-2 rounded-xl text-center font-bold text-base md:text-lg transition-all bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer" id="btn-prereq-page-2" onclick="switchPrereqSubPage(2)">
+<span class="block text-xs font-normal text-slate-500">任務 2（5上基礎）</span>
+<span><i class="fa-solid fa-rainbow mr-1.5"></i>乘法：兩數相乘</span>
+</button>
+<button aria-selected="false" class="prereq-sub-btn py-3 px-2 rounded-xl text-center font-bold text-base md:text-lg transition-all bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer" id="btn-prereq-page-3" onclick="switchPrereqSubPage(3)">
+<span class="block text-xs font-normal text-slate-500">任務 3（6上核心）</span>
+<span><i class="fa-solid fa-magnifying-glass mr-1.5"></i>進階：判別 2、5、10 的倍數</span>
+</button>
+</div>
+</div>
+<!-- SUBPAGE 1：除法：剛好分完 -->
+<div class="prereq-sub-content space-y-8" id="prereq-subpage-1">
+<div class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border-2 border-slate-100 space-y-6">
+<div class="flex items-center gap-3">
+<div class="w-14 h-14 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center font-bold text-2xl shrink-0">
+<i class="fa-solid fa-cookie-bite"></i>
+</div>
+<div>
+<div class="text-sm font-bold text-blue-600 mb-1">任務 1</div>
+<h3 class="text-3xl font-extrabold text-slate-800">除法算算看！找出 12 個糖果可以平分的袋數</h3>
+</div>
+</div>
+<div class="bg-indigo-50/50 p-5 rounded-2xl border border-indigo-100 space-y-3">
+<p class="text-xl md:text-2xl text-indigo-950 font-black leading-relaxed">
 							🍬 思考挑戰：把 <span class="text-purple-600 font-black text-2xl">12</span> 個糖果平均分裝，每袋的數量要一樣多，可以怎麼分，剛好分完？
 						</p>
-						<p class="text-base text-slate-600 font-semibold">
+<p class="text-base text-slate-600 font-semibold">
 							👉 請點選下方你想試試看的每袋個數（可以複選多個）：
 						</p>
-					</div>
-
-					<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3" id="candyChoiceGrid"></div>
-
-					<div class="flex items-center gap-3 pt-1">
-						<button onclick="submitCandyCheck()" class="flex-1 py-3.5 bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-extrabold text-lg rounded-2xl shadow-md hover:shadow-lg hover:opacity-95 active:scale-98 transition-all cursor-pointer flex items-center justify-center gap-2">
-							<i class="fa-solid fa-paper-plane"></i>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3" id="candyChoiceGrid"></div>
+<div class="flex items-center gap-3 pt-1">
+<button class="flex-1 py-3.5 bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-extrabold text-lg rounded-2xl shadow-md hover:shadow-lg hover:opacity-95 active:scale-98 transition-all cursor-pointer flex items-center justify-center gap-2" onclick="submitCandyCheck()">
+<i class="fa-solid fa-paper-plane"></i>
 							送出答案驗證
 						</button>
-						<button onclick="resetCandyChoices()" class="px-5 py-3.5 bg-slate-100 hover:bg-slate-200 text-slate-600 font-extrabold text-lg rounded-2xl transition-all active:scale-98 cursor-pointer flex items-center gap-2">
-							<i class="fa-solid fa-rotate-left"></i>
+<button class="px-5 py-3.5 bg-slate-100 hover:bg-slate-200 text-slate-600 font-extrabold text-lg rounded-2xl transition-all active:scale-98 cursor-pointer flex items-center gap-2" onclick="resetCandyChoices()">
+<i class="fa-solid fa-rotate-left"></i>
 							重新選擇
 						</button>
-					</div>
-
-					<div id="candyResultSection" class="hidden bg-slate-50 p-5 rounded-2xl border border-slate-200/80 space-y-6 transition-all">
-						<div class="text-lg font-bold text-indigo-900 flex items-center gap-2">
-							<i class="fa-solid fa-cubes text-indigo-600"></i>
+</div>
+<div class="hidden bg-slate-50 p-5 rounded-2xl border border-slate-200/80 space-y-6 transition-all" id="candyResultSection">
+<div class="text-lg font-bold text-indigo-900 flex items-center gap-2">
+<i class="fa-solid fa-cubes text-indigo-600"></i>
 							👀 數學除法算式與分袋圖解：
 						</div>
-
-						<div id="selectedEquationsArea" class="space-y-4"></div>
-						<div id="candyFeedbackBox" class="p-4 rounded-xl border transition-all text-lg font-medium space-y-2"></div>
-
-						<div id="candyConclusionText" class="hidden pt-2 border-t border-slate-200/60">
-							<div class="text-base md:text-lg text-slate-700 font-medium leading-relaxed">
+<div class="space-y-4" id="selectedEquationsArea"></div>
+<div class="p-4 rounded-xl border transition-all text-lg font-medium space-y-2" id="candyFeedbackBox"></div>
+<div class="hidden pt-2 border-t border-slate-200/60" id="candyConclusionText">
+<div class="text-base md:text-lg text-slate-700 font-medium leading-relaxed">
 								👉 當 12 除以另一個數，<strong class="text-blue-600">餘數是 0</strong>（沒有剩下任何糖果），
 								我們就說這個數能<strong class="text-purple-600">整除</strong> 12，它們全都是 12 的<strong>因數</strong>！
 							</div>
-						</div>
-					</div>
-				</div>
-
-				<!-- 🧩 動手玩一玩：積木分分看！ -->
-				<div class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border-2 border-amber-200 space-y-6">
-					<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-4">
-						<div class="flex items-center gap-3">
-							<div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-3xl shrink-0">
-								<i class="fa-solid fa-cubes"></i>
-							</div>
-							<div>
-								<span class="text-sm font-bold text-amber-600 bg-amber-50 px-3 py-1 rounded-full border border-amber-200">🧩 動手玩一玩</span>
-								<h3 class="text-3xl font-extrabold text-slate-800 mt-1">積木分分看！</h3>
-								<p class="text-lg font-bold text-slate-500">動手分一分，看看能不能剛好分完！</p>
-							</div>
-						</div>
-
-						<div class="flex flex-wrap items-center gap-2">
-							<span class="text-sm font-bold text-slate-400">快速挑戰：</span>
-							<button onclick="setBlockLabValues(12, 3)" class="px-4 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-sm font-extrabold rounded-xl transition-all cursor-pointer">
+</div>
+</div>
+</div>
+<!-- 🧩 動手玩一玩：積木分分看！ -->
+<div class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border-2 border-amber-200 space-y-6">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+<div class="flex items-center gap-3">
+<div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-3xl shrink-0">
+<i class="fa-solid fa-cubes"></i>
+</div>
+<div>
+<span class="text-sm font-bold text-amber-600 bg-amber-50 px-3 py-1 rounded-full border border-amber-200">🧩 動手玩一玩</span>
+<h3 class="text-3xl font-extrabold text-slate-800 mt-1">積木分分看！</h3>
+<p class="text-lg font-bold text-slate-500">動手分一分，看看能不能剛好分完！</p>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-2">
+<span class="text-sm font-bold text-slate-400">快速挑戰：</span>
+<button class="px-4 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-sm font-extrabold rounded-xl transition-all cursor-pointer" onclick="setBlockLabValues(12, 3)">
 								12塊 $\rightarrow$ 每 3 塊分一組
 							</button>
-							<button onclick="setBlockLabValues(14, 4)" class="px-4 py-2 bg-rose-50 hover:bg-rose-100 text-rose-700 text-sm font-extrabold rounded-xl transition-all cursor-pointer">
+<button class="px-4 py-2 bg-rose-50 hover:bg-rose-100 text-rose-700 text-sm font-extrabold rounded-xl transition-all cursor-pointer" onclick="setBlockLabValues(14, 4)">
 								14塊 $\rightarrow$ 每 4 塊分一組
 							</button>
-							<button onclick="setBlockLabValues(15, 5)" class="px-4 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-sm font-extrabold rounded-xl transition-all cursor-pointer">
+<button class="px-4 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-sm font-extrabold rounded-xl transition-all cursor-pointer" onclick="setBlockLabValues(15, 5)">
 								15塊 $\rightarrow$ 每 5 塊分一組
 							</button>
-						</div>
-					</div>
-
-					<div class="bg-slate-50 p-6 rounded-2xl border border-slate-200/80 grid grid-cols-1 md:grid-cols-3 gap-6 items-end">
-						<div>
-							<label class="block text-lg font-bold text-slate-700 mb-2">
+</div>
+</div>
+<div class="bg-slate-50 p-6 rounded-2xl border border-slate-200/80 grid grid-cols-1 md:grid-cols-3 gap-6 items-end">
+<div>
+<label class="block text-lg font-bold text-slate-700 mb-2">
 								🧱 一共有幾塊積木？ <span class="text-sm font-normal text-slate-400">(1~36)</span>
-							</label>
-							<input type="number" id="labTotalBlocks" value="12" min="1" max="36" class="w-full p-4 rounded-xl border-2 border-slate-300 font-bold text-xl text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white">
-						</div>
-
-						<div>
-							<label class="block text-lg font-bold text-slate-700 mb-2">
+</label>
+<input class="w-full p-4 rounded-xl border-2 border-slate-300 font-bold text-xl text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white" id="labTotalBlocks" max="36" min="1" type="number" value="12"/>
+</div>
+<div>
+<label class="block text-lg font-bold text-slate-700 mb-2">
 								📦 每組有幾塊？ <span class="text-sm font-normal text-slate-400">(小於或等於總數)</span>
-							</label>
-							<input type="number" id="labGroupSize" value="3" min="1" max="36" class="w-full p-4 rounded-xl border-2 border-slate-300 font-bold text-xl text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white">
-						</div>
-
-						<div>
-							<button onclick="runBlockLabDivision()" class="w-full py-4 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white font-extrabold rounded-xl shadow-md active:scale-95 transition-all text-lg cursor-pointer flex items-center justify-center gap-2">
-								<i class="fa-solid fa-play"></i> 開始分積木！
+</label>
+<input class="w-full p-4 rounded-xl border-2 border-slate-300 font-bold text-xl text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white" id="labGroupSize" max="36" min="1" type="number" value="3"/>
+</div>
+<div>
+<button class="w-full py-4 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white font-extrabold rounded-xl shadow-md active:scale-95 transition-all text-lg cursor-pointer flex items-center justify-center gap-2" onclick="runBlockLabDivision()">
+<i class="fa-solid fa-play"></i> 開始分積木！
 							</button>
+</div>
+</div>
+<div class="space-y-4">
+<div class="text-lg font-bold text-slate-700 flex items-center gap-2">
+<i class="fa-solid fa-eye text-indigo-600 text-xl"></i> 看看你的分組結果
 						</div>
-					</div>
-
-					<div class="space-y-4">
-						<div class="text-lg font-bold text-slate-700 flex items-center gap-2">
-							<i class="fa-solid fa-eye text-indigo-600 text-xl"></i> 看看你的分組結果
-						</div>
-
-						<div id="blockLabVisualArea" class="p-6 bg-slate-50 rounded-2xl border-2 border-dashed border-indigo-200 min-h-[140px] flex items-center justify-center">
-						</div>
-
-						<div id="blockLabResultBox" class="p-6 rounded-2xl border transition-all space-y-3">
-						</div>
-					</div>
-				</div>
-
-				<div class="text-right">
-					<button onclick="switchPrereqSubPage(2)" class="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-2xl shadow-md transition-all inline-flex items-center gap-2 cursor-pointer text-lg">
-						<span>下一步：乘法：兩數相乘</span> <i class="fa-solid fa-arrow-right"></i>
-					</button>
-				</div>
-			</div>
-
-			<!-- SUBPAGE 2：乘法：兩數相乘 -->
-			<div id="prereq-subpage-2" class="prereq-sub-content hidden space-y-8">
-				<div class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border-2 border-purple-200 space-y-6">
-					<div class="flex items-center gap-3 border-b border-purple-100 pb-4">
-						<div class="w-14 h-14 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center font-black text-2xl shrink-0">
-							<i class="fa-solid fa-lightbulb"></i>
-						</div>
-						<div>
-							<div class="text-sm font-bold text-purple-600 mb-0.5">任務 2</div>
-							<h3 class="text-2xl md:text-3xl font-black text-slate-800">找找看，12 的因數有哪些？</h3>
-						</div>
-					</div>
-
-					<div class="bg-indigo-50/70 p-5 rounded-2xl border border-indigo-100 flex items-start gap-3">
-						<div class="w-10 h-10 rounded-full bg-indigo-600 text-white flex items-center justify-center font-black text-lg shrink-0 shadow-sm">
-							<i class="fa-solid fa-comment-dots"></i>
-						</div>
-						<div class="text-lg md:text-xl text-indigo-950 font-bold leading-relaxed">
+<div class="p-6 bg-slate-50 rounded-2xl border-2 border-dashed border-indigo-200 min-h-[140px] flex items-center justify-center" id="blockLabVisualArea">
+</div>
+<div class="p-6 rounded-2xl border transition-all space-y-3" id="blockLabResultBox">
+</div>
+</div>
+</div>
+<div class="text-right">
+<button class="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-2xl shadow-md transition-all inline-flex items-center gap-2 cursor-pointer text-lg" onclick="switchPrereqSubPage(2)">
+<span>下一步：乘法：兩數相乘</span> <i class="fa-solid fa-arrow-right"></i>
+</button>
+</div>
+</div>
+<!-- SUBPAGE 2：乘法：兩數相乘 -->
+<div class="prereq-sub-content hidden space-y-8" id="prereq-subpage-2">
+<div class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border-2 border-purple-200 space-y-6">
+<div class="flex items-center gap-3 border-b border-purple-100 pb-4">
+<div class="w-14 h-14 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center font-black text-2xl shrink-0">
+<i class="fa-solid fa-lightbulb"></i>
+</div>
+<div>
+<div class="text-sm font-bold text-purple-600 mb-0.5">任務 2</div>
+<h3 class="text-2xl md:text-3xl font-black text-slate-800">找找看，12 的因數有哪些？</h3>
+</div>
+</div>
+<div class="bg-indigo-50/70 p-5 rounded-2xl border border-indigo-100 flex items-start gap-3">
+<div class="w-10 h-10 rounded-full bg-indigo-600 text-white flex items-center justify-center font-black text-lg shrink-0 shadow-sm">
+<i class="fa-solid fa-comment-dots"></i>
+</div>
+<div class="text-lg md:text-xl text-indigo-950 font-bold leading-relaxed">
 							要找 <span class="text-purple-600 font-black">12</span> 的因數，可以用乘法來找！找出哪兩個整數乘起來會是 <span class="text-purple-600 font-black">12</span>。
 						</div>
-					</div>
-
-					<div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-4">
-						<div class="text-lg font-extrabold text-slate-700 border-b border-slate-200 pb-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-							<span>乘法尋找過程：點擊下方按鈕逐步探索</span>
-							<div class="flex flex-wrap items-center gap-2">
-								<span id="multStepIndicator" class="text-sm font-bold text-indigo-700 bg-white px-3 py-1 rounded-full border border-indigo-200">目前進度：請點擊下一步</span>
-								<button onclick="resetMultSteps()" class="px-3 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 text-lg font-bold rounded-lg transition-all cursor-pointer">重設</button>
-								<button onclick="nextMultStep()" id="btnNextMultStep" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-lg font-bold rounded-lg transition-all cursor-pointer flex items-center gap-1">
+</div>
+<div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 space-y-4">
+<div class="text-lg font-extrabold text-slate-700 border-b border-slate-200 pb-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<span>乘法尋找過程：點擊下方按鈕逐步探索</span>
+<div class="flex flex-wrap items-center gap-2">
+<span class="text-sm font-bold text-indigo-700 bg-white px-3 py-1 rounded-full border border-indigo-200" id="multStepIndicator">目前進度：請點擊下一步</span>
+<button class="px-3 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 text-lg font-bold rounded-lg transition-all cursor-pointer" onclick="resetMultSteps()">重設</button>
+<button class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-lg font-bold rounded-lg transition-all cursor-pointer flex items-center gap-1" id="btnNextMultStep" onclick="nextMultStep()">
 									下一步驟 ▶
 								</button>
-							</div>
-						</div>
-
-						<div class="space-y-3 font-mono" id="multStepsContainer">
-							<div id="mult-step-1" class="hidden flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3.5 bg-white rounded-xl border border-slate-200 shadow-sm animate-fade-in-step">
-								<div class="text-2xl font-black text-indigo-600">$1 \times 12 = 12$</div>
-								<div class="flex items-center gap-2 text-base md:text-lg font-bold text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-200 font-sans">
-									<i class="fa-solid fa-circle-check text-emerald-500"></i>
-									<span>得到兩個因數：<strong class="text-red-600 text-xl font-black">1</strong>、<strong class="text-red-600 text-xl font-black">12</strong></span>
-								</div>
-							</div>
-
-							<div id="mult-step-2" class="hidden flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3.5 bg-white rounded-xl border border-slate-200 shadow-sm animate-fade-in-step">
-								<div class="text-2xl font-black text-indigo-600">$2 \times 6 = 12$</div>
-								<div class="flex items-center gap-2 text-base md:text-lg font-bold text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-200 font-sans">
-									<i class="fa-solid fa-circle-check text-emerald-500"></i>
-									<span>得到兩個因數：<strong class="text-red-600 text-xl font-black">2</strong>、<strong class="text-red-600 text-xl font-black">6</strong></span>
-								</div>
-							</div>
-
-							<div id="mult-step-3" class="hidden flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3.5 bg-white rounded-xl border border-slate-200 shadow-sm animate-fade-in-step">
-								<div class="text-2xl font-black text-indigo-600">$3 \times 4 = 12$</div>
-								<div class="flex items-center gap-2 text-base md:text-lg font-bold text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-200 font-sans">
-									<i class="fa-solid fa-circle-check text-emerald-500"></i>
-									<span>得到兩個因數：<strong class="text-red-600 text-xl font-black">3</strong>、<strong class="text-red-600 text-xl font-black">4</strong></span>
-								</div>
-							</div>
-
-							<div id="mult-step-4" class="hidden p-4 bg-amber-50 rounded-xl border-2 border-dashed border-amber-300 text-amber-950 font-bold text-lg md:text-xl space-y-1.5 font-sans animate-fade-in-step">
-								<div class="flex items-center gap-2 text-amber-800 font-extrabold text-xl">
-									<i class="fa-solid fa-lightbulb text-amber-500"></i>
-									<span>你發現了嗎？</span>
-								</div>
-								<p class="leading-relaxed">
+</div>
+</div>
+<div class="space-y-3 font-mono" id="multStepsContainer">
+<div class="hidden flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3.5 bg-white rounded-xl border border-slate-200 shadow-sm animate-fade-in-step" id="mult-step-1">
+<div class="text-2xl font-black text-indigo-600">$1 \times 12 = 12$</div>
+<div class="flex items-center gap-2 text-base md:text-lg font-bold text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-200 font-sans">
+<i class="fa-solid fa-circle-check text-emerald-500"></i>
+<span>得到兩個因數：<strong class="text-red-600 text-xl font-black">1</strong>、<strong class="text-red-600 text-xl font-black">12</strong></span>
+</div>
+</div>
+<div class="hidden flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3.5 bg-white rounded-xl border border-slate-200 shadow-sm animate-fade-in-step" id="mult-step-2">
+<div class="text-2xl font-black text-indigo-600">$2 \times 6 = 12$</div>
+<div class="flex items-center gap-2 text-base md:text-lg font-bold text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-200 font-sans">
+<i class="fa-solid fa-circle-check text-emerald-500"></i>
+<span>得到兩個因數：<strong class="text-red-600 text-xl font-black">2</strong>、<strong class="text-red-600 text-xl font-black">6</strong></span>
+</div>
+</div>
+<div class="hidden flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3.5 bg-white rounded-xl border border-slate-200 shadow-sm animate-fade-in-step" id="mult-step-3">
+<div class="text-2xl font-black text-indigo-600">$3 \times 4 = 12$</div>
+<div class="flex items-center gap-2 text-base md:text-lg font-bold text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-200 font-sans">
+<i class="fa-solid fa-circle-check text-emerald-500"></i>
+<span>得到兩個因數：<strong class="text-red-600 text-xl font-black">3</strong>、<strong class="text-red-600 text-xl font-black">4</strong></span>
+</div>
+</div>
+<div class="hidden p-4 bg-amber-50 rounded-xl border-2 border-dashed border-amber-300 text-amber-950 font-bold text-lg md:text-xl space-y-1.5 font-sans animate-fade-in-step" id="mult-step-4">
+<div class="flex items-center gap-2 text-amber-800 font-extrabold text-xl">
+<i class="fa-solid fa-lightbulb text-amber-500"></i>
+<span>你發現了嗎？</span>
+</div>
+<p class="leading-relaxed">
 									接下來換 4，算式變成 $4 \times 3 = 12$，這些算式和上面重複了！所以不用再找下去了。
 								</p>
-							</div>
-
-							<div id="mult-step-5" class="hidden p-5 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-2xl border border-purple-200 space-y-3 text-center font-sans animate-fade-in-step">
-								<div class="text-lg md:text-xl font-extrabold text-slate-800">
+</div>
+<div class="hidden p-5 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-2xl border border-purple-200 space-y-3 text-center font-sans animate-fade-in-step" id="mult-step-5">
+<div class="text-lg md:text-xl font-extrabold text-slate-800">
 									這樣我們就把 12 的因數由小到大排好了！
 								</div>
-								<div class="text-2xl md:text-3xl font-black text-indigo-900 tracking-wider">
+<div class="text-2xl md:text-3xl font-black text-indigo-900 tracking-wider">
 									所以 12 的因數有：<span class="text-red-600">1</span>, <span class="text-red-600">2</span>, <span class="text-red-600">3</span>, <span class="text-red-600">4</span>, <span class="text-red-600">6</span>, <span class="text-red-600">12</span>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
-
-				<div class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border-2 border-indigo-200 space-y-6">
-					<!-- 單一標題與文字敘述 -->
-					<div class="flex flex-wrap items-center justify-between gap-4 border-b border-indigo-100 pb-4">
-						<div class="flex items-center gap-3">
-							<div class="w-14 h-14 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center font-black text-2xl shrink-0">
-								<i class="fa-solid fa-rainbow"></i>
-							</div>
-							<div>
-								<h3 class="text-2xl md:text-3xl font-extrabold text-slate-800">因數對小卡與彩虹拱橋（以 12 為例）</h3>
-								<p class="text-lg text-slate-500 font-bold">先想想哪兩個數相乘是 12，再點卡片翻開算式，看看彩虹拱橋怎麼連線！</p>
-							</div>
-						</div>
-
-						<!-- 輔助控制按鈕 -->
-						<div class="flex items-center gap-2">
-							<button type="button" onclick="showAllFactorPairs()" class="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-sm font-extrabold border border-indigo-200 transition-colors cursor-pointer">
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border-2 border-indigo-200 space-y-6">
+<!-- 單一標題與文字敘述 -->
+<div class="flex flex-wrap items-center justify-between gap-4 border-b border-indigo-100 pb-4">
+<div class="flex items-center gap-3">
+<div class="w-14 h-14 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center font-black text-2xl shrink-0">
+<i class="fa-solid fa-rainbow"></i>
+</div>
+<div>
+<h3 class="text-2xl md:text-3xl font-extrabold text-slate-800">因數對小卡與彩虹拱橋（以 12 為例）</h3>
+<p class="text-lg text-slate-500 font-bold">先想想哪兩個數相乘是 12，再點卡片翻開算式，看看彩虹拱橋怎麼連線！</p>
+</div>
+</div>
+<!-- 輔助控制按鈕 -->
+<div class="flex items-center gap-2">
+<button class="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-sm font-extrabold border border-indigo-200 transition-colors cursor-pointer" onclick="showAllFactorPairs()" type="button">
 								全部亮起
 							</button>
-							<button type="button" onclick="resetFactorPairs()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-extrabold transition-colors cursor-pointer">
+<button class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-extrabold transition-colors cursor-pointer" onclick="resetFactorPairs()" type="button">
 								重新來一次
 							</button>
-						</div>
-					</div>
-
-					<!-- 互動小卡區 -->
-					<div id="factorCardsGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-						<div data-pair="1-12" data-base-title="1 與 12" data-formula="1 × 12 = 12" data-card-bg="bg-indigo-50" onclick="toggleFactorCard(this, '1 × 12 = 12', '1-12')" class="p-5 rounded-2xl bg-indigo-50 border-2 border-indigo-300 text-center cursor-pointer transition-all hover:scale-[1.02] shadow-sm">
-							<div class="text-2xl font-black text-indigo-900">1 與 12</div>
-							<div class="text-sm font-bold text-indigo-600 mt-1">先猜猜看，再點我翻開</div>
-						</div>
-						<div data-pair="2-6" data-base-title="2 與 6" data-formula="2 × 6 = 12" data-card-bg="bg-purple-50" onclick="toggleFactorCard(this, '2 × 6 = 12', '2-6')" class="p-5 rounded-2xl bg-purple-50 border-2 border-purple-300 text-center cursor-pointer transition-all hover:scale-[1.02] shadow-sm">
-							<div class="text-2xl font-black text-purple-900">2 與 6</div>
-							<div class="text-sm font-bold text-purple-600 mt-1">先猜猜看，再點我翻開</div>
-						</div>
-						<div data-pair="3-4" data-base-title="3 與 4" data-formula="3 × 4 = 12" data-card-bg="bg-pink-50" onclick="toggleFactorCard(this, '3 × 4 = 12', '3-4')" class="p-5 rounded-2xl bg-pink-50 border-2 border-pink-300 text-center cursor-pointer transition-all hover:scale-[1.02] shadow-sm">
-							<div class="text-2xl font-black text-pink-900">3 與 4</div>
-							<div class="text-sm font-bold text-pink-600 mt-1">先猜猜看，再點我翻開</div>
-						</div>
-					</div>
-
-					<!-- 彩虹拱橋與乘積對照區 -->
-					<div class="bg-gradient-to-b from-indigo-50/50 to-amber-50/30 p-6 rounded-2xl border border-indigo-100 space-y-4">
-						<div class="w-full overflow-x-auto flex justify-center py-2">
-							<svg viewBox="0 0 340 160" class="w-full max-w-md overflow-visible">
-								<path id="rainbow-arc-1-12" d="M 30 110 A 140 85 0 0 1 310 110" fill="none" stroke="#EF4444" stroke-width="4" stroke-linecap="round" class="rainbow-arc" style="color: #EF4444;" />
-								<path id="rainbow-arc-2-6" d="M 86 110 A 86 55 0 0 1 254 110" fill="none" stroke="#10B981" stroke-width="4" stroke-linecap="round" class="rainbow-arc" style="color: #10B981;" />
-								<path id="rainbow-arc-3-4" d="M 142 110 A 28 25 0 0 1 198 110" fill="none" stroke="#3B82F6" stroke-width="4" stroke-linecap="round" class="rainbow-arc" style="color: #3B82F6;" />
-
-								<g>
-									<g id="rainbow-node-1" class="rainbow-node">
-										<circle cx="30" cy="110" r="16" fill="#EF4444" />
-										<text x="30" y="115" text-anchor="middle" fill="white" font-size="13" font-weight="bold">1</text>
-									</g>
-									<g id="rainbow-node-2" class="rainbow-node">
-										<circle cx="86" cy="110" r="16" fill="#10B981" />
-										<text x="86" y="115" text-anchor="middle" fill="white" font-size="13" font-weight="bold">2</text>
-									</g>
-									<g id="rainbow-node-3" class="rainbow-node">
-										<circle cx="142" cy="110" r="16" fill="#3B82F6" />
-										<text x="142" y="115" text-anchor="middle" fill="white" font-size="13" font-weight="bold">3</text>
-									</g>
-									<g id="rainbow-node-4" class="rainbow-node">
-										<circle cx="198" cy="110" r="16" fill="#3B82F6" />
-										<text x="198" y="115" text-anchor="middle" fill="white" font-size="13" font-weight="bold">4</text>
-									</g>
-									<g id="rainbow-node-6" class="rainbow-node">
-										<circle cx="254" cy="110" r="16" fill="#10B981" />
-										<text x="254" y="115" text-anchor="middle" fill="white" font-size="13" font-weight="bold">6</text>
-									</g>
-									<g id="rainbow-node-12" class="rainbow-node">
-										<circle cx="310" cy="110" r="16" fill="#EF4444" />
-										<text x="310" y="115" text-anchor="middle" fill="white" font-size="12" font-weight="bold">12</text>
-									</g>
-								</g>
-							</svg>
-						</div>
-
-						<!-- 先隱藏乘積算式，點開卡片才顯示 -->
-						<div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center text-lg font-bold">
-							<div id="rainbow-badge-1-12" data-revealed-html="$1 \times 12 = 12$" class="rainbow-formula-badge bg-red-100/70 text-red-700 py-2.5 rounded-xl">？ × ？ = 12</div>
-							<div id="rainbow-badge-2-6" data-revealed-html="$2 \times 6 = 12$" class="rainbow-formula-badge bg-emerald-100/70 text-emerald-700 py-2.5 rounded-xl">？ × ？ = 12</div>
-							<div id="rainbow-badge-3-4" data-revealed-html="$3 \times 4 = 12$" class="rainbow-formula-badge bg-blue-100/70 text-blue-700 py-2.5 rounded-xl">？ × ？ = 12</div>
-						</div>
-
-						<!-- 補救引導提問 -->
-						<p id="factorGuideTip" class="text-sm md:text-base font-bold text-slate-600 text-center pt-1">
+</div>
+</div>
+<!-- 互動小卡區 -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4" id="factorCardsGrid">
+<div class="p-5 rounded-2xl bg-indigo-50 border-2 border-indigo-300 text-center cursor-pointer transition-all hover:scale-[1.02] shadow-sm" data-base-title="1 與 12" data-card-bg="bg-indigo-50" data-formula="1 × 12 = 12" data-pair="1-12" onclick="toggleFactorCard(this, '1 × 12 = 12', '1-12')">
+<div class="text-2xl font-black text-indigo-900">1 與 12</div>
+<div class="text-sm font-bold text-indigo-600 mt-1">先猜猜看，再點我翻開</div>
+</div>
+<div class="p-5 rounded-2xl bg-purple-50 border-2 border-purple-300 text-center cursor-pointer transition-all hover:scale-[1.02] shadow-sm" data-base-title="2 與 6" data-card-bg="bg-purple-50" data-formula="2 × 6 = 12" data-pair="2-6" onclick="toggleFactorCard(this, '2 × 6 = 12', '2-6')">
+<div class="text-2xl font-black text-purple-900">2 與 6</div>
+<div class="text-sm font-bold text-purple-600 mt-1">先猜猜看，再點我翻開</div>
+</div>
+<div class="p-5 rounded-2xl bg-pink-50 border-2 border-pink-300 text-center cursor-pointer transition-all hover:scale-[1.02] shadow-sm" data-base-title="3 與 4" data-card-bg="bg-pink-50" data-formula="3 × 4 = 12" data-pair="3-4" onclick="toggleFactorCard(this, '3 × 4 = 12', '3-4')">
+<div class="text-2xl font-black text-pink-900">3 與 4</div>
+<div class="text-sm font-bold text-pink-600 mt-1">先猜猜看，再點我翻開</div>
+</div>
+</div>
+<!-- 彩虹拱橋與乘積對照區 -->
+<div class="bg-gradient-to-b from-indigo-50/50 to-amber-50/30 p-6 rounded-2xl border border-indigo-100 space-y-4">
+<div class="w-full overflow-x-auto flex justify-center py-2">
+<svg class="w-full max-w-md overflow-visible" viewbox="0 0 340 160">
+<path class="rainbow-arc" d="M 30 110 A 140 85 0 0 1 310 110" fill="none" id="rainbow-arc-1-12" stroke="#EF4444" stroke-linecap="round" stroke-width="4" style="color: #EF4444;"></path>
+<path class="rainbow-arc" d="M 86 110 A 86 55 0 0 1 254 110" fill="none" id="rainbow-arc-2-6" stroke="#10B981" stroke-linecap="round" stroke-width="4" style="color: #10B981;"></path>
+<path class="rainbow-arc" d="M 142 110 A 28 25 0 0 1 198 110" fill="none" id="rainbow-arc-3-4" stroke="#3B82F6" stroke-linecap="round" stroke-width="4" style="color: #3B82F6;"></path>
+<g>
+<g class="rainbow-node" id="rainbow-node-1">
+<circle cx="30" cy="110" fill="#EF4444" r="16"></circle>
+<text fill="white" font-size="13" font-weight="bold" text-anchor="middle" x="30" y="115">1</text>
+</g>
+<g class="rainbow-node" id="rainbow-node-2">
+<circle cx="86" cy="110" fill="#10B981" r="16"></circle>
+<text fill="white" font-size="13" font-weight="bold" text-anchor="middle" x="86" y="115">2</text>
+</g>
+<g class="rainbow-node" id="rainbow-node-3">
+<circle cx="142" cy="110" fill="#3B82F6" r="16"></circle>
+<text fill="white" font-size="13" font-weight="bold" text-anchor="middle" x="142" y="115">3</text>
+</g>
+<g class="rainbow-node" id="rainbow-node-4">
+<circle cx="198" cy="110" fill="#3B82F6" r="16"></circle>
+<text fill="white" font-size="13" font-weight="bold" text-anchor="middle" x="198" y="115">4</text>
+</g>
+<g class="rainbow-node" id="rainbow-node-6">
+<circle cx="254" cy="110" fill="#10B981" r="16"></circle>
+<text fill="white" font-size="13" font-weight="bold" text-anchor="middle" x="254" y="115">6</text>
+</g>
+<g class="rainbow-node" id="rainbow-node-12">
+<circle cx="310" cy="110" fill="#EF4444" r="16"></circle>
+<text fill="white" font-size="12" font-weight="bold" text-anchor="middle" x="310" y="115">12</text>
+</g>
+</g>
+</svg>
+</div>
+<!-- 先隱藏乘積算式，點開卡片才顯示 -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center text-lg font-bold">
+<div class="rainbow-formula-badge bg-red-100/70 text-red-700 py-2.5 rounded-xl" data-revealed-html="$1 \times 12 = 12$" id="rainbow-badge-1-12">？ × ？ = 12</div>
+<div class="rainbow-formula-badge bg-emerald-100/70 text-emerald-700 py-2.5 rounded-xl" data-revealed-html="$2 \times 6 = 12$" id="rainbow-badge-2-6">？ × ？ = 12</div>
+<div class="rainbow-formula-badge bg-blue-100/70 text-blue-700 py-2.5 rounded-xl" data-revealed-html="$3 \times 4 = 12$" id="rainbow-badge-3-4">？ × ？ = 12</div>
+</div>
+<!-- 補救引導提問 -->
+<p class="text-sm md:text-base font-bold text-slate-600 text-center pt-1" id="factorGuideTip">
 							💡 小提醒：像彩虹一樣一頭一尾配對，找到 3 和 4 中間就沒有其他整數因數對囉！
 						</p>
-					</div>
-
-					<script>
+</div>
+<script>
 						function syncRainbowHighlight(pairKey, isActive, revealBadge) {
 							if (!pairKey) return;
 
@@ -749,121 +705,108 @@
 							});
 						}
 						</script>
-				</div>
-
-				<div class="bg-gradient-to-br from-indigo-50 to-purple-50 p-6 md:p-8 rounded-3xl border-2 border-indigo-100 shadow-md">
-					<div class="flex items-center gap-3 mb-4">
-						<span class="w-14 h-14 p-3 bg-indigo-600 text-white rounded-2xl flex items-center justify-center font-black text-2xl shrink-0">
-							<i class="fa-solid fa-flask"></i>
-						</span>
-						<div>
-							<h3 class="text-2xl md:text-3xl font-extrabold text-slate-800">彩虹因數探索實驗室</h3>
-							<p class="text-lg font-bold text-slate-500">輸入其他數字親手驗證！</p>
-						</div>
-					</div>
-
-					<div class="flex gap-3 mb-6">
-						<input type="number" id="rainbow-input" value="12" min="1" class="px-4 py-3 rounded-xl border border-indigo-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white font-bold text-xl w-32 text-center shadow-inner">
-						<button onclick="generateRainbow()" class="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-xl font-bold rounded-xl shadow-md transition-all cursor-pointer">
+</div>
+<div class="bg-gradient-to-br from-indigo-50 to-purple-50 p-6 md:p-8 rounded-3xl border-2 border-indigo-100 shadow-md">
+<div class="flex items-center gap-3 mb-4">
+<span class="w-14 h-14 p-3 bg-indigo-600 text-white rounded-2xl flex items-center justify-center font-black text-2xl shrink-0">
+<i class="fa-solid fa-flask"></i>
+</span>
+<div>
+<h3 class="text-2xl md:text-3xl font-extrabold text-slate-800">彩虹因數探索實驗室</h3>
+<p class="text-lg font-bold text-slate-500">輸入其他數字親手驗證！</p>
+</div>
+</div>
+<div class="flex gap-3 mb-6">
+<input class="px-4 py-3 rounded-xl border border-indigo-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white font-bold text-xl w-32 text-center shadow-inner" id="rainbow-input" min="1" type="number" value="12"/>
+<button class="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-xl font-bold rounded-xl shadow-md transition-all cursor-pointer" onclick="generateRainbow()">
 							生成圖案
 						</button>
-					</div>
-
-					<div id="rainbow-display-area" class="bg-white p-6 rounded-2xl border border-indigo-100 shadow-sm relative"></div>
-				</div>
-
-				<div class="flex justify-between pt-2">
-					<button onclick="switchPrereqSubPage(1)" class="px-6 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-2xl transition-all inline-flex items-center gap-2 cursor-pointer text-lg">
-						<i class="fa-solid fa-arrow-left"></i> <span>上一頁 : 除法 : 剛好分完</span>
-					</button>
-					<button onclick="switchPrereqSubPage(3)" class="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-2xl shadow-md transition-all inline-flex items-center gap-2 cursor-pointer text-lg">
-						<span>下一步：進階：判別 2、5、10 的倍數</span> <i class="fa-solid fa-arrow-right"></i>
-					</button>
-				</div>
-			</div>
-
-			<!-- SUBPAGE 3：進階：判別 2、5、10 的倍數 -->
-			<div id="prereq-subpage-3" class="prereq-sub-content hidden space-y-8">
-				<div class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border-2 border-amber-200 space-y-6">
-					<div class="flex items-center gap-3 border-b border-amber-100 pb-4">
-						<div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center font-black text-2xl shrink-0">
-							<i class="fa-solid fa-magnifying-glass"></i>
-						</div>
-						<div>
-							<div class="text-sm font-bold text-amber-600 mb-0.5">任務 3</div>
-							<h3 class="text-2xl md:text-3xl font-black text-slate-800">如何快速判別 2、5、10 的倍數？</h3>
-						</div>
-					</div>
-
-					<!-- 2、5、10 的倍數規則卡片 -->
-					<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-						<div class="bg-blue-50/80 p-5 rounded-2xl border-2 border-blue-200 space-y-2">
-							<div class="text-2xl font-black text-blue-900 flex items-center gap-2">
-								<span class="px-2 py-0.5 bg-blue-600 text-white rounded text-xl font-bold">2</span> 2 的倍數
+</div>
+<div class="bg-white p-6 rounded-2xl border border-indigo-100 shadow-sm relative" id="rainbow-display-area"></div>
+</div>
+<div class="flex justify-between pt-2">
+<button class="px-6 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-2xl transition-all inline-flex items-center gap-2 cursor-pointer text-lg" onclick="switchPrereqSubPage(1)">
+<i class="fa-solid fa-arrow-left"></i> <span>上一頁 : 除法 : 剛好分完</span>
+</button>
+<button class="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-2xl shadow-md transition-all inline-flex items-center gap-2 cursor-pointer text-lg" onclick="switchPrereqSubPage(3)">
+<span>下一步：進階：判別 2、5、10 的倍數</span> <i class="fa-solid fa-arrow-right"></i>
+</button>
+</div>
+</div>
+<!-- SUBPAGE 3：進階：判別 2、5、10 的倍數 -->
+<div class="prereq-sub-content hidden space-y-8" id="prereq-subpage-3">
+<div class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border-2 border-amber-200 space-y-6">
+<div class="flex items-center gap-3 border-b border-amber-100 pb-4">
+<div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center font-black text-2xl shrink-0">
+<i class="fa-solid fa-magnifying-glass"></i>
+</div>
+<div>
+<div class="text-sm font-bold text-amber-600 mb-0.5">任務 3</div>
+<h3 class="text-2xl md:text-3xl font-black text-slate-800">如何快速判別 2、5、10 的倍數？</h3>
+</div>
+</div>
+<!-- 2、5、10 的倍數規則卡片 -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+<div class="bg-blue-50/80 p-5 rounded-2xl border-2 border-blue-200 space-y-2">
+<div class="text-2xl font-black text-blue-900 flex items-center gap-2">
+<span class="px-2 py-0.5 bg-blue-600 text-white rounded text-xl font-bold">2</span> 2 的倍數
 							</div>
-							<p class="text-slate-700 text-lg leading-relaxed">
-								個位數字是 <br><strong>0、2、4、6、8</strong>。
+<p class="text-slate-700 text-lg leading-relaxed">
+								個位數字是 <br/><strong>0、2、4、6、8</strong>。
 							</p>
-						</div>
-
-						<div class="bg-teal-50/80 p-5 rounded-2xl border-2 border-teal-200 space-y-2">
-							<div class="text-2xl font-black text-teal-900 flex items-center gap-2">
-								<span class="px-2 py-0.5 bg-teal-600 text-white rounded text-xl font-bold">5</span> 5 的倍數
+</div>
+<div class="bg-teal-50/80 p-5 rounded-2xl border-2 border-teal-200 space-y-2">
+<div class="text-2xl font-black text-teal-900 flex items-center gap-2">
+<span class="px-2 py-0.5 bg-teal-600 text-white rounded text-xl font-bold">5</span> 5 的倍數
 							</div>
-							<p class="text-slate-700 text-lg leading-relaxed">
-								個位數字是 <br><strong>0 或 5</strong>。
+<p class="text-slate-700 text-lg leading-relaxed">
+								個位數字是 <br/><strong>0 或 5</strong>。
 							</p>
-						</div>
-
-						<div class="bg-slate-100 p-5 rounded-2xl border-2 border-slate-300 space-y-2">
-							<div class="text-2xl font-black text-slate-900 flex items-center gap-2">
-								<span class="px-2 py-0.5 bg-slate-900 text-white rounded text-xl font-bold">10</span> 10 的倍數
+</div>
+<div class="bg-slate-100 p-5 rounded-2xl border-2 border-slate-300 space-y-2">
+<div class="text-2xl font-black text-slate-900 flex items-center gap-2">
+<span class="px-2 py-0.5 bg-slate-900 text-white rounded text-xl font-bold">10</span> 10 的倍數
 							</div>
-							<p class="text-slate-700 text-lg leading-relaxed">
-								個位數字是 <br><strong>0</strong>。
+<p class="text-slate-700 text-lg leading-relaxed">
+								個位數字是 <br/><strong>0</strong>。
 							</p>
-						</div>
-					</div>
-
-					<!-- 互動倍數光點秀 -->
-					<div class="bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 p-6 rounded-3xl border-2 border-indigo-200 shadow-sm space-y-4">
-						<div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-indigo-100 pb-3">
-							<div class="flex items-center gap-2 text-indigo-950 font-black text-xl">
-								<i class="fa-solid fa-wand-magic-sparkles text-indigo-600 text-2xl"></i>
-								<span>互動倍數光點秀：勾選多個條件，觀察公倍數的關係！</span>
-							</div>
-							<div class="flex items-center gap-2">
-								<div class="flex bg-slate-200 p-1 rounded-xl">
-									<button onclick="setGridRange(50)" id="btn-range-50" class="px-3 py-1 bg-indigo-600 text-white font-bold rounded-lg text-sm shadow-sm cursor-pointer transition-all">1 ~ 50</button>
-									<button onclick="setGridRange(100)" id="btn-range-100" class="px-3 py-1 text-slate-700 font-bold rounded-lg text-sm shadow-sm cursor-pointer transition-all hover:bg-slate-300">1 ~ 100</button>
-								</div>
-								<button onclick="clearMultipleGrid()" class="px-3 py-1.5 bg-slate-200 text-slate-700 font-bold rounded-xl text-sm cursor-pointer hover:bg-slate-300 transition-all">
+</div>
+</div>
+<!-- 互動倍數光點秀 -->
+<div class="bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 p-6 rounded-3xl border-2 border-indigo-200 shadow-sm space-y-4">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-indigo-100 pb-3">
+<div class="flex items-center gap-2 text-indigo-950 font-black text-xl">
+<i class="fa-solid fa-wand-magic-sparkles text-indigo-600 text-2xl"></i>
+<span>互動倍數光點秀：勾選多個條件，觀察公倍數的關係！</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="flex bg-slate-200 p-1 rounded-xl">
+<button class="px-3 py-1 bg-indigo-600 text-white font-bold rounded-lg text-sm shadow-sm cursor-pointer transition-all" id="btn-range-50" onclick="setGridRange(50)">1 ~ 50</button>
+<button class="px-3 py-1 text-slate-700 font-bold rounded-lg text-sm shadow-sm cursor-pointer transition-all hover:bg-slate-300" id="btn-range-100" onclick="setGridRange(100)">1 ~ 100</button>
+</div>
+<button class="px-3 py-1.5 bg-slate-200 text-slate-700 font-bold rounded-xl text-sm cursor-pointer hover:bg-slate-300 transition-all" onclick="clearMultipleGrid()">
 									清除勾選
 								</button>
-							</div>
-						</div>
-
-						<div class="flex flex-wrap items-center gap-3">
-							<span class="text-base font-bold text-slate-600">勾選倍數（可複選）：</span>
-							<label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border-2 border-blue-600 rounded-xl font-bold text-blue-800 shadow-sm select-none">
-								<input type="checkbox" value="2" onchange="updateMultipleGrid()" class="multi-chk w-4 h-4 text-blue-600 rounded focus:ring-blue-500"> 2 的倍數 (亮藍標籤)
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-3">
+<span class="text-base font-bold text-slate-600">勾選倍數（可複選）：</span>
+<label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border-2 border-blue-600 rounded-xl font-bold text-blue-800 shadow-sm select-none">
+<input class="multi-chk w-4 h-4 text-blue-600 rounded focus:ring-blue-500" onchange="updateMultipleGrid()" type="checkbox" value="2"/> 2 的倍數 (亮藍標籤)
 							</label>
-							<label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border-2 border-teal-600 rounded-xl font-bold text-teal-800 shadow-sm select-none">
-								<input type="checkbox" value="5" onchange="updateMultipleGrid()" class="multi-chk w-4 h-4 text-teal-600 rounded focus:ring-teal-500"> 5 的倍數 (青綠標籤)
+<label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border-2 border-teal-600 rounded-xl font-bold text-teal-800 shadow-sm select-none">
+<input class="multi-chk w-4 h-4 text-teal-600 rounded focus:ring-teal-500" onchange="updateMultipleGrid()" type="checkbox" value="5"/> 5 的倍數 (青綠標籤)
 							</label>
-							<label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border-2 border-slate-900 rounded-xl font-bold text-slate-900 shadow-sm select-none">
-								<input type="checkbox" value="10" onchange="updateMultipleGrid()" class="multi-chk w-4 h-4 text-slate-900 rounded focus:ring-slate-900"> 10 的倍數 (黑灰標籤)
+<label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border-2 border-slate-900 rounded-xl font-bold text-slate-900 shadow-sm select-none">
+<input class="multi-chk w-4 h-4 text-slate-900 rounded focus:ring-slate-900" onchange="updateMultipleGrid()" type="checkbox" value="10"/> 10 的倍數 (黑灰標籤)
 							</label>
-						</div>
-
-						<p class="text-sm text-slate-600 font-semibold">
+</div>
+<p class="text-sm text-slate-600 font-semibold">
 							👉 提示：可透過右上角切換 <strong class="text-indigo-700">1 ~ 50</strong> 或 <strong class="text-indigo-700">1 ~ 100</strong> 範圍哦！
 						</p>
-
-						<div id="interactiveNumberGrid" class="grid grid-cols-10 gap-2 max-w-xl mx-auto bg-white p-4 rounded-2xl border border-indigo-100 shadow-inner"></div>
-					</div>
-
-					<script>
+<div class="grid grid-cols-10 gap-2 max-w-xl mx-auto bg-white p-4 rounded-2xl border border-indigo-100 shadow-inner" id="interactiveNumberGrid"></div>
+</div>
+<script>
 					let currentGridMax = 50;
 
 					function setGridRange(max) {
@@ -947,21 +890,19 @@
 						}
 					}
 					</script>
-
 <div class="bg-slate-50 p-6 rounded-2xl border-2 border-indigo-200 space-y-5 shadow-sm">
-  <div class="flex items-center justify-between flex-wrap gap-2">
-    <div class="flex items-center gap-2.5"><i class="fa-solid fa-gift text-indigo-600 text-2xl animate-bounce"></i><h4 class="text-xl md:text-2xl font-black text-slate-800">🎁 任務 3 盲盒｜2、5、10 的倍數</h4></div>
-    <button onclick="randomizeRuleBlindBox('mission3')" class="px-3.5 py-1.5 bg-indigo-100 hover:bg-indigo-200 text-indigo-700 font-bold rounded-xl text-sm cursor-pointer">🎲 隨機抽一個盲盒數字</button>
-  </div>
-  <p class="text-base text-slate-600 font-medium leading-relaxed">先勾選你猜它是哪些數的倍數，再打開盲盒驗證！</p>
-  <div class="flex flex-col md:flex-row gap-3 items-center">
-    <div class="flex items-center gap-2 w-full md:w-auto"><label class="font-bold text-slate-700 shrink-0">盲盒數字：</label><input type="number" id="mission3Input" placeholder="請輸入正整數" min="1" max="999999" class="px-4 py-3 rounded-xl border-2 border-indigo-300 font-black text-2xl bg-white w-40 text-center shadow-inner text-indigo-950"></div>
-    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-white p-3 rounded-xl border border-indigo-200 w-full flex-1"><span class="col-span-full text-sm font-bold text-slate-500">猜測它是：</span><label class="cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-white border border-blue-300 rounded-lg font-bold text-blue-800 text-sm"><input type="checkbox" value="2" class="mission3-chk w-4 h-4"> 2 的倍數</label><label class="cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-white border border-teal-300 rounded-lg font-bold text-teal-800 text-sm"><input type="checkbox" value="5" class="mission3-chk w-4 h-4"> 5 的倍數</label><label class="cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg font-bold text-slate-800 text-sm"><input type="checkbox" value="10" class="mission3-chk w-4 h-4"> 10 的倍數</label></div>
-  </div>
-  <button onclick="openRuleBlindBox('mission3')" class="w-full py-4 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:opacity-95 text-white text-lg font-black rounded-2xl shadow-md cursor-pointer flex items-center justify-center gap-2"><i class="fa-solid fa-box-open"></i> 打開盲盒驗證！</button>
-  <div id="mission3ResultBox" class="p-5 rounded-3xl bg-white border-2 border-indigo-200 space-y-4 shadow-sm hidden"></div>
+<div class="flex items-center justify-between flex-wrap gap-2">
+<div class="flex items-center gap-2.5"><i class="fa-solid fa-gift text-indigo-600 text-2xl animate-bounce"></i><h4 class="text-xl md:text-2xl font-black text-slate-800">🎁 任務 3 盲盒｜2、5、10 的倍數</h4></div>
+<button class="px-3.5 py-1.5 bg-indigo-100 hover:bg-indigo-200 text-indigo-700 font-bold rounded-xl text-sm cursor-pointer" onclick="randomizeRuleBlindBox('mission3')">🎲 隨機抽一個盲盒數字</button>
 </div>
-
+<p class="text-base text-slate-600 font-medium leading-relaxed">先勾選你猜它是哪些數的倍數，再打開盲盒驗證！</p>
+<div class="flex flex-col md:flex-row gap-3 items-center">
+<div class="flex items-center gap-2 w-full md:w-auto"><label class="font-bold text-slate-700 shrink-0">盲盒數字：</label><input class="px-4 py-3 rounded-xl border-2 border-indigo-300 font-black text-2xl bg-white w-40 text-center shadow-inner text-indigo-950" id="mission3Input" max="999999" min="1" placeholder="請輸入正整數" type="number"/></div>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-white p-3 rounded-xl border border-indigo-200 w-full flex-1"><span class="col-span-full text-sm font-bold text-slate-500">猜測它是：</span><label class="cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-white border border-blue-300 rounded-lg font-bold text-blue-800 text-sm"><input class="mission3-chk w-4 h-4" type="checkbox" value="2"/> 2 的倍數</label><label class="cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-white border border-teal-300 rounded-lg font-bold text-teal-800 text-sm"><input class="mission3-chk w-4 h-4" type="checkbox" value="5"/> 5 的倍數</label><label class="cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg font-bold text-slate-800 text-sm"><input class="mission3-chk w-4 h-4" type="checkbox" value="10"/> 10 的倍數</label></div>
+</div>
+<button class="w-full py-4 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:opacity-95 text-white text-lg font-black rounded-2xl shadow-md cursor-pointer flex items-center justify-center gap-2" onclick="openRuleBlindBox('mission3')"><i class="fa-solid fa-box-open"></i> 打開盲盒驗證！</button>
+<div class="p-5 rounded-3xl bg-white border-2 border-indigo-200 space-y-4 shadow-sm hidden" id="mission3ResultBox"></div>
+</div>
 <script>
 const BLIND_BOX_RULES = {
   mission3: [2,5,10],
@@ -1006,262 +947,198 @@ function openRuleBlindBox(scope){
   result.classList.remove('hidden');
 }
 </script>
-				</div>
-
-				<div class="flex justify-between pt-2">
-					<button onclick="switchPrereqSubPage(2)" class="px-6 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-2xl transition-all inline-flex items-center gap-2 cursor-pointer text-lg">
-						<i class="fa-solid fa-arrow-left"></i> <span>上一頁 : 乘法：兩數相乘</span>
-					</button>
-					<button onclick="switchTab('tab-concepts')" class="px-8 py-3.5 bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-bold text-lg rounded-2xl shadow-md hover:scale-105 active:scale-95 transition-all inline-flex items-center gap-3 cursor-pointer">
-						<span>學會了！前往技能解鎖（質數與公因倍數）</span> <i class="fa-solid fa-arrow-right"></i>
-					</button>
-				</div>
-			</div>
-		</section>
-
-        <!-- ================= MODULE 2: 技能解鎖 ================= -->
-        <section id="tab-concepts" class="tab-content hidden space-y-6">
-            <div class="bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-600 rounded-3xl p-6 md:p-8 text-white shadow-xl relative overflow-hidden">
-                <div class="relative z-10 space-y-2">
-                    <span class="inline-block px-4 py-1.5 text-lg bg-white/20 rounded-full font-semibold backdrop-blur-md">觀念解密館</span>
-                    <h2 class="text-3xl md:text-4xl font-extrabold">技能解鎖：質數、公因倍數與標準分解式</h2>
-                    <p class="text-teal-50 text-lg md:text-xl mt-2 leading-relaxed">
+</div>
+<div class="flex justify-between pt-2">
+<button class="px-6 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-2xl transition-all inline-flex items-center gap-2 cursor-pointer text-lg" onclick="switchPrereqSubPage(2)">
+<i class="fa-solid fa-arrow-left"></i> <span>上一頁 : 乘法：兩數相乘</span>
+</button>
+<button class="px-8 py-3.5 bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-bold text-lg rounded-2xl shadow-md hover:scale-105 active:scale-95 transition-all inline-flex items-center gap-3 cursor-pointer" onclick="switchTab('tab-concepts')">
+<span>學會了！前往技能解鎖（質數與公因倍數）</span> <i class="fa-solid fa-arrow-right"></i>
+</button>
+</div>
+</div>
+</section>
+<!-- ================= MODULE 2: 技能解鎖 ================= -->
+<section class="tab-content hidden space-y-6" id="tab-concepts">
+<div class="bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-600 rounded-3xl p-6 md:p-8 text-white shadow-xl relative overflow-hidden">
+<div class="relative z-10 space-y-2">
+<span class="inline-block px-4 py-1.5 text-lg bg-white/20 rounded-full font-semibold backdrop-blur-md">觀念解密館</span>
+<h2 class="text-3xl md:text-4xl font-extrabold">技能解鎖：六年級核心技能與國一進階技能</h2>
+<p class="text-teal-50 text-lg md:text-xl mt-2 leading-relaxed">
                         從 6 年級的數學基礎，一路進階到 7 年級的標準分解式，循序漸進解鎖四大核心技能！
                     </p>
-                </div>
-                <i class="fa-solid fa-lightbulb absolute -right-6 -bottom-6 text-9xl text-white/10 transform rotate-12"></i>
-            </div>
-
-
-
-            <!-- 四大技能導覽切換列 -->
-            <div class="bg-white rounded-2xl p-2 md:p-3 shadow-sm border border-slate-200">
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
-                    <button onclick="switchConceptSubTab('c-sub-prime')" id="btn-c-sub-prime" class="c-sub-btn py-3 px-2 rounded-xl text-center font-bold text-base md:text-lg transition-all bg-indigo-600 text-white shadow-md cursor-pointer">
-                        <span class="block text-xs font-normal opacity-90">技能 1（6上基礎）</span>
-                        <span>質數、合數與質因數分解</span>
-                    </button>
-                    <button onclick="switchConceptSubTab('c-sub-gcd')" id="btn-c-sub-gcd" class="c-sub-btn py-3 px-2 rounded-xl text-center font-bold text-base md:text-lg transition-all bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
-                        <span class="block text-xs font-normal text-slate-500">技能 2（6上核心）</span>
-                        <span>公因數與最大公因數</span>
-                    </button>
-                    <button onclick="switchConceptSubTab('c-sub-lcm')" id="btn-c-sub-lcm" class="c-sub-btn py-3 px-2 rounded-xl text-center font-bold text-base md:text-lg transition-all bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
-                        <span class="block text-xs font-normal text-slate-500">技能 3（6上核心）</span>
-                        <span>公倍數與最小公倍數</span>
-                    </button>
-                    <button onclick="switchConceptSubTab('c-sub-standard')" id="btn-c-sub-standard" class="c-sub-btn py-3 px-2 rounded-xl text-center font-bold text-base md:text-lg transition-all bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">
-                        <span class="block text-xs font-normal text-slate-500">技能 4（7上基礎）</span>
-                        <span>標準分解式與公因倍數</span>
-                    </button>
-                </div>
-            </div>
-
-            <!-- 進階延伸入口：倍數判別法 -->
-            <button type="button" onclick="switchConceptSubTab('c-sub-divisibility')" id="btn-c-sub-divisibility" class="w-full text-left bg-slate-50 hover:bg-violet-50 border border-slate-200 hover:border-violet-200 rounded-xl px-4 py-3 md:px-5 md:py-3 shadow-sm hover:shadow transition-all flex items-center justify-between gap-3 cursor-pointer">
-                <span class="min-w-0">
-                    <span class="block text-xs font-semibold text-slate-500">進階延伸</span>
-                    <span class="block text-base md:text-lg font-bold text-slate-800">倍數判別法</span>
-                    <span class="block text-xs md:text-sm text-slate-500 mt-0.5">4・9・3・11 的判別技巧</span>
-                </span>
-                <i class="fa-solid fa-chevron-right text-slate-500 shrink-0"></i>
-            </button>
-
-            <!-- ================= 國一銜接專區：倍數判別法 ================= -->
-            <div id="c-sub-divisibility" class="concept-sub-content hidden space-y-6" style="display: none;">
-                <div class="bg-white p-6 md:p-7 rounded-3xl border-2 border-purple-200 shadow-sm space-y-5">
-                    <div class="border-b border-purple-100 pb-4">
-                        <h3 class="text-2xl md:text-3xl font-black text-purple-950 flex items-center gap-2">🎓 國一倍數判別法（4、9、3、11）</h3>
-                        <p class="text-base text-slate-600 mt-2">先複習 2、5、10，再依序學習 4、9、3、11；最後整合七種倍數判別法。</p>
-                    </div>
-                    <div class="bg-slate-50 p-5 rounded-2xl border-2 border-slate-200 space-y-3">
-                        <h4 class="text-lg font-black text-slate-900">📘 先複習：2、5、10 的倍數判別</h4>
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                            <div class="bg-white p-3 rounded-xl border border-blue-200"><b class="text-blue-800">2 的倍數</b><p class="text-sm text-slate-700 mt-1">個位數是 0、2、4、6、8。</p></div>
-                            <div class="bg-white p-3 rounded-xl border border-orange-200"><b class="text-orange-800">5 的倍數</b><p class="text-sm text-slate-700 mt-1">個位數是 0 或 5。</p></div>
-                            <div class="bg-white p-3 rounded-xl border border-teal-200"><b class="text-teal-800">10 的倍數</b><p class="text-sm text-slate-700 mt-1">個位數是 0。</p></div>
-                        </div>
-                    </div>
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                        <div class="bg-violet-50 p-5 rounded-2xl border-2 border-violet-200 space-y-2"><div class="text-xl font-black text-violet-900">4 的倍數</div><p class="text-slate-700 leading-relaxed">只要看<strong>末兩位數字</strong>組成的數。如果末兩位是 4 的倍數，原數就是 4 的倍數。</p><p class="text-sm font-bold text-violet-800">例：1,316 → 看 16；16 ÷ 4 = 4。</p></div>
-                        <div class="bg-pink-50 p-5 rounded-2xl border-2 border-pink-200 space-y-2"><div class="text-xl font-black text-pink-900">9 的倍數</div><p class="text-slate-700 leading-relaxed">把各位數字相加，若<strong>數位總和是 9 的倍數</strong>，原數就是 9 的倍數。</p><p class="text-sm font-bold text-pink-800">例：1,458 → 1+4+5+8=18，18 是 9 的倍數。</p></div>
-                        <div class="bg-emerald-50 p-5 rounded-2xl border-2 border-emerald-200 space-y-2"><div class="text-xl font-black text-emerald-900">3 的倍數</div><p class="text-slate-700 leading-relaxed">把各位數字相加，若<strong>數位總和是 3 的倍數</strong>，原數就是 3 的倍數。</p><p class="text-sm font-bold text-emerald-800">例：1,236 → 1+2+3+6=12，12 是 3 的倍數。</p></div>
-                        <div class="bg-amber-50 p-5 rounded-2xl border-2 border-amber-200 space-y-2"><div class="text-xl font-black text-amber-900">11 的倍數</div><p class="text-slate-700 leading-relaxed">從個位開始，奇數位數字和與偶數位數字和相減，差是<strong>0 或 11 的倍數</strong>，原數就是 11 的倍數。</p><p class="text-sm font-bold text-amber-800">例：1,331 → (1+3)－(3+1)=0。</p></div>
-                    </div>
-                    <div class="bg-gradient-to-r from-pink-50 to-purple-50 p-5 rounded-2xl border-2 border-pink-200 space-y-3">
-                        <h4 class="text-lg font-black text-purple-950">🔎 為什麼 9 的判別法和 3 很像？</h4>
-                        <p class="text-slate-700 leading-relaxed">兩者都先把各位數字相加；差別在於最後要檢查的倍數不同。<strong>數位總和是 3 的倍數，只能判斷原數是 3 的倍數；數位總和還必須是 9 的倍數，才能判斷原數是 9 的倍數。</strong></p>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div class="bg-white p-4 rounded-xl border border-emerald-200"><b class="text-emerald-800">126：1+2+6=9</b><p class="text-sm text-slate-700 mt-1">9 同時是 3 和 9 的倍數，所以 126 是 3 和 9 的倍數。</p></div>
-                            <div class="bg-white p-4 rounded-xl border border-amber-200"><b class="text-amber-800">123：1+2+3=6</b><p class="text-sm text-slate-700 mt-1">6 是 3 的倍數、不是 9 的倍數，所以 123 是 3 的倍數，但不是 9 的倍數。</p></div>
-                        </div>
-                        <div class="flex flex-col sm:flex-row gap-2 items-center bg-white p-3 rounded-xl border border-pink-200">
-                            <label for="skill4DigitSumInput" class="font-bold text-slate-700 shrink-0">試試看數位總和：</label>
-                            <input id="skill4DigitSumInput" type="number" min="1" max="999999" value="126" class="w-full sm:w-40 p-2.5 border-2 border-pink-200 rounded-lg font-bold text-center">
-                            <button onclick="checkSkill4DigitSum()" class="px-4 py-2.5 bg-pink-600 hover:bg-pink-700 text-white font-bold rounded-lg">拆解數字</button>
-                        </div>
-                        <div id="skill4DigitSumResult" class="bg-white p-3 rounded-xl border border-pink-100 text-slate-700 font-semibold" aria-live="polite">126 → 1 + 2 + 6 = 9；是 3 的倍數，也是 9 的倍數。</div>
-                    </div>
-                    <div class="bg-indigo-50 p-5 rounded-2xl border-2 border-indigo-200 space-y-3">
-                        <h4 class="text-lg font-black text-indigo-950">🧪 互動判別小工具：一次檢查 4、9、3、11</h4>
-                        <div class="flex flex-col sm:flex-row gap-2"><input id="skill4RuleInput" type="number" min="1" max="999999" placeholder="輸入正整數" class="w-full sm:w-48 p-3 border-2 border-indigo-200 rounded-xl font-bold text-xl text-center"><button onclick="checkSkill4Rules()" class="px-5 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-black rounded-xl">開始判別</button></div>
-                        <div id="skill4RuleResult" class="grid grid-cols-1 sm:grid-cols-3 gap-3"><div class="bg-white rounded-xl p-3 text-sm text-slate-500">輸入數字後，這裡會顯示 4、9、3、11 的判別結果。</div></div>
-                    </div>
-                    <div class="bg-slate-50 p-6 rounded-2xl border-2 border-indigo-200 space-y-5 shadow-sm">
-  <div class="flex items-center justify-between flex-wrap gap-2">
-    <div class="flex items-center gap-2.5"><i class="fa-solid fa-gift text-indigo-600 text-2xl animate-bounce"></i><h4 class="text-xl md:text-2xl font-black text-slate-800">🎁 國一綜合盲盒｜2、3、4、5、9、10、11 的倍數</h4></div>
-    <button onclick="randomizeRuleBlindBox('skill4')" class="px-3.5 py-1.5 bg-indigo-100 hover:bg-indigo-200 text-indigo-700 font-bold rounded-xl text-sm cursor-pointer">🎲 隨機抽一個盲盒數字</button>
-  </div>
-  <p class="text-base text-slate-600 font-medium leading-relaxed">先勾選你猜它是哪些數的倍數，再打開盲盒驗證！</p>
-  <div class="flex flex-col md:flex-row gap-3 items-center">
-    <div class="flex items-center gap-2 w-full md:w-auto"><label class="font-bold text-slate-700 shrink-0">盲盒數字：</label><input type="number" id="skill4Input" placeholder="請輸入正整數" min="1" max="999999" class="px-4 py-3 rounded-xl border-2 border-indigo-300 font-black text-2xl bg-white w-40 text-center shadow-inner text-indigo-950"></div>
-    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 bg-white p-3 rounded-xl border border-indigo-200 w-full flex-1"><span class="col-span-full text-sm font-bold text-slate-500">猜測它是：</span><label class="cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-white border border-blue-300 rounded-lg font-bold text-blue-800 text-sm"><input type="checkbox" value="2" class="skill4-chk w-4 h-4"> 2 的倍數</label><label class="cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-white border border-orange-300 rounded-lg font-bold text-orange-800 text-sm"><input type="checkbox" value="3" class="skill4-chk w-4 h-4"> 3 的倍數</label><label class="cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-white border border-violet-300 rounded-lg font-bold text-violet-800 text-sm"><input type="checkbox" value="4" class="skill4-chk w-4 h-4"> 4 的倍數</label><label class="cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-white border border-teal-300 rounded-lg font-bold text-teal-800 text-sm"><input type="checkbox" value="5" class="skill4-chk w-4 h-4"> 5 的倍數</label><label class="cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-white border border-pink-300 rounded-lg font-bold text-pink-800 text-sm"><input type="checkbox" value="9" class="skill4-chk w-4 h-4"> 9 的倍數</label><label class="cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-white border border-indigo-300 rounded-lg font-bold text-indigo-800 text-sm"><input type="checkbox" value="10" class="skill4-chk w-4 h-4"> 10 的倍數</label><label class="cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-white border border-amber-300 rounded-lg font-bold text-amber-800 text-sm"><input type="checkbox" value="11" class="skill4-chk w-4 h-4"> 11 的倍數</label></div>
-  </div>
-  <button onclick="openRuleBlindBox('skill4')" class="w-full py-4 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:opacity-95 text-white text-lg font-black rounded-2xl shadow-md cursor-pointer flex items-center justify-center gap-2"><i class="fa-solid fa-box-open"></i> 打開盲盒驗證！</button>
-  <div id="skill4ResultBox" class="p-5 rounded-3xl bg-white border-2 border-indigo-200 space-y-4 shadow-sm hidden"></div>
 </div>
-                </div>
-                    <div class="pt-2 text-center">
-                        <button onclick="switchConceptSubTab('c-sub-prime')" class="px-7 py-3 bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-bold text-lg rounded-2xl shadow-md hover:scale-105 active:scale-95 transition-all inline-flex items-center justify-center gap-3 cursor-pointer">
-                            <span>下一步：技能 1 質數、合數與質因數分解</span><i class="fa-solid fa-arrow-right"></i>
-                        </button>
-                    </div>
-            </div>
+<i class="fa-solid fa-lightbulb absolute -right-6 -bottom-6 text-9xl text-white/10 transform rotate-12"></i>
+</div>
 
-            <!-- ================= SKILL 2: 質數、合數與質因數分解 ================= -->
-            <div id="c-sub-prime" class="concept-sub-content hidden space-y-6">
-                <!-- 1. 質數與合數觀念卡片 -->
-                <div class="bg-white p-6 md:p-7 rounded-2xl shadow-sm border border-slate-100 space-y-5">
-                    <div class="border-b border-slate-100 pb-4">
-                        <h3 class="text-2xl font-bold text-indigo-900 flex items-center gap-2">
-                            <i class="fa-solid fa-gem text-indigo-600"></i> 什麼是「質數」與「合數」？
+<!-- 國小三大技能導覽切換列 -->
+<div class="bg-white rounded-2xl p-2 md:p-3 shadow-sm border border-slate-200">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+<button class="c-sub-btn py-3 px-2 rounded-xl text-center font-bold text-base md:text-lg transition-all bg-indigo-600 text-white shadow-md cursor-pointer" id="btn-c-sub-prime" onclick="switchConceptSubTab('c-sub-prime')">
+<span class="block text-xs font-normal opacity-90">技能 1（6上基礎）</span>
+<span>質數、合數與質因數分解</span>
+</button>
+<button class="c-sub-btn py-3 px-2 rounded-xl text-center font-bold text-base md:text-lg transition-all bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer" id="btn-c-sub-gcd" onclick="switchConceptSubTab('c-sub-gcd')">
+<span class="block text-xs font-normal text-slate-500">技能 2（6上核心）</span>
+<span>公因數與最大公因數</span>
+</button>
+<button class="c-sub-btn py-3 px-2 rounded-xl text-center font-bold text-base md:text-lg transition-all bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer" id="btn-c-sub-lcm" onclick="switchConceptSubTab('c-sub-lcm')">
+<span class="block text-xs font-normal text-slate-500">技能 3（6上核心）</span>
+<span>公倍數與最小公倍數</span>
+</button>
+
+</div>
+</div>
+
+<div class="mt-5 rounded-2xl border-2 border-violet-200 bg-white from-violet-50 to-indigo-50 overflow-hidden">
+<button aria-expanded="false" class="w-full flex items-center justify-between gap-3 px-5 py-4 md:px-6 md:py-5 text-left" id="junior-skills-toggle" onclick="toggleJuniorSkills()" type="button">
+<span>
+<span class="block text-xs font-bold text-violet-700">國中一年級</span>
+<span class="block text-lg md:text-xl font-black text-violet-950">國一進階技能</span>
+<span class="block text-sm text-slate-600 mt-1">因數與倍數・標準分解式・最大公因數與最小公倍數</span>
+</span>
+<i class="fa-solid fa-chevron-down text-violet-700" id="junior-skills-chevron"></i>
+</button>
+	<div class="hidden border-t border-violet-200 p-4 md:p-5 space-y-3" id="junior-skills-list">
+		<div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+			<button class="c-sub-btn py-3 px-3 rounded-xl text-left font-bold bg-slate-100 text-slate-700" id="btn-g7-sub-1" onclick="switchConceptSubTab('g7-sub-1')">
+				<span class="block text-xs font-normal text-slate-500">國一技能 1</span>因數與倍數
+			</button>
+			<button class="c-sub-btn py-3 px-3 rounded-xl text-left font-bold bg-slate-100 text-slate-700" id="btn-g7-sub-2" onclick="switchConceptSubTab('g7-sub-2')">
+				<span class="block text-xs font-normal text-slate-500">國一技能 2</span>標準分解式
+			</button>
+			<button class="c-sub-btn py-3 px-3 rounded-xl text-left font-bold bg-slate-100 text-slate-700" id="btn-g7-sub-3" onclick="switchConceptSubTab('g7-sub-3')">
+				<span class="block text-xs font-normal text-slate-500">國一技能 3</span>最大公因數與最小公倍數
+			</button>
+		</div>
+	</div>
+</div>
+<!-- 進階延伸入口：倍數判別法 -->
+
+<!-- ================= SKILL 1: 質數、合數與質因數分解 ================= -->
+<div class="concept-sub-content hidden space-y-6" id="c-sub-prime">
+<!-- 1. 質數與合數觀念卡片 -->
+<div class="bg-white p-6 md:p-7 rounded-2xl shadow-sm border border-slate-100 space-y-5">
+<div class="border-b border-slate-100 pb-4">
+<h3 class="text-2xl font-bold text-indigo-900 flex items-center gap-2">
+<i class="fa-solid fa-gem text-indigo-600"></i> 什麼是「質數」與「合數」？
                         </h3>
-                        <p class="text-base md:text-lg text-slate-600 mt-2 leading-relaxed">
+<p class="text-base md:text-lg text-slate-600 mt-2 leading-relaxed">
                             觀察一個大於 $1$ 的整數有幾個因數，就能把它分成兩大家族：
                         </p>
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                        <div class="bg-slate-50 p-5 rounded-2xl border-2 border-slate-300 space-y-2">
-                            <div class="text-lg font-black text-slate-800 flex items-center gap-2">
-                                <span class="px-2.5 py-0.5 bg-slate-700 text-white rounded-lg text-sm">特例</span> 數字 1
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="bg-slate-50 p-5 rounded-2xl border-2 border-slate-300 space-y-2">
+<div class="text-lg font-black text-slate-800 flex items-center gap-2">
+<span class="px-2.5 py-0.5 bg-slate-700 text-white rounded-lg text-sm">特例</span> 數字 1
                             </div>
-                            <p class="text-slate-700 text-base leading-relaxed">
+<p class="text-slate-700 text-base leading-relaxed">
                                 $1$ 只有 <strong>1 個因數</strong>（就是它自己），所以 $1$ <strong>既不是質數，也不是合數</strong>！
                             </p>
-                        </div>
-
-                        <div class="bg-indigo-50/80 p-5 rounded-2xl border-2 border-indigo-200 space-y-2">
-                            <div class="text-lg font-black text-indigo-900 flex items-center gap-2">
-                                <span class="px-2.5 py-0.5 bg-indigo-600 text-white rounded-lg text-sm">質數</span> 只有 2 個因數
+</div>
+<div class="bg-indigo-50/80 p-5 rounded-2xl border-2 border-indigo-200 space-y-2">
+<div class="text-lg font-black text-indigo-900 flex items-center gap-2">
+<span class="px-2.5 py-0.5 bg-indigo-600 text-white rounded-lg text-sm">質數</span> 只有 2 個因數
                             </div>
-                            <p class="text-slate-700 text-base leading-relaxed">
-                                因數<strong>只有 $1$ 和它自己</strong>的數（無法再拆解）。<br>
+<p class="text-slate-700 text-base leading-relaxed">
+                                因數<strong>只有 $1$ 和它自己</strong>的數（無法再拆解）。<br/>
                                 例如：$2, 3, 5, 7, 11, 13\dots$（$2$ 是唯一的偶數質數）。
                             </p>
-                        </div>
-
-                        <div class="bg-purple-50/80 p-5 rounded-2xl border-2 border-purple-200 space-y-2">
-                            <div class="text-lg font-black text-purple-900 flex items-center gap-2">
-                                <span class="px-2.5 py-0.5 bg-purple-600 text-white rounded-lg text-sm">合數</span> 3 個以上因數
+</div>
+<div class="bg-purple-50/80 p-5 rounded-2xl border-2 border-purple-200 space-y-2">
+<div class="text-lg font-black text-purple-900 flex items-center gap-2">
+<span class="px-2.5 py-0.5 bg-purple-600 text-white rounded-lg text-sm">合數</span> 3 個以上因數
                             </div>
-                            <p class="text-slate-700 text-base leading-relaxed">
-                                除了 $1$ 和自己以外，<strong>還有其他因數</strong>的數。<br>
+<p class="text-slate-700 text-base leading-relaxed">
+                                除了 $1$ 和自己以外，<strong>還有其他因數</strong>的數。<br/>
                                 例如：$4, 6, 8, 9, 10, 12\dots$
                             </p>
-                        </div>
-                    </div>
-
-                    <!-- 互動式百數篩選器（埃拉托斯特尼篩法 - 國中銜接補充） -->
-                    <div class="bg-gradient-to-br from-indigo-50 via-blue-50 to-purple-50 p-6 rounded-3xl border-2 border-indigo-200 space-y-4">
-                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-indigo-100 pb-3">
-                            <div>
-                                <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-purple-100 text-purple-800 text-xs font-extrabold border border-purple-200 mb-1.5">
-                                    <i class="fa-solid fa-graduation-cap"></i> 國中銜接・進階補充（埃拉托斯特尼篩法）
+</div>
+</div>
+<!-- 互動式百數篩選器（埃拉托斯特尼篩法 - 國中銜接補充） -->
+<div class="bg-gradient-to-br from-indigo-50 via-blue-50 to-purple-50 p-6 rounded-3xl border-2 border-indigo-200 space-y-4">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-indigo-100 pb-3">
+<div>
+<div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-purple-100 text-purple-800 text-xs font-extrabold border border-purple-200 mb-1.5">
+<i class="fa-solid fa-graduation-cap"></i> 國中銜接・進階補充（埃拉托斯特尼篩法）
                                 </div>
-                                <h4 class="text-xl font-black text-indigo-950 flex items-center gap-2">
-                                    <i class="fa-solid fa-filter text-indigo-600"></i> 互動百數篩法：找出 1 ~ 100 的所有質數
+<h4 class="text-xl font-black text-indigo-950 flex items-center gap-2">
+<i class="fa-solid fa-filter text-indigo-600"></i> 互動百數篩法：找出 1 ~ 100 的所有質數
                                 </h4>
-                                <p class="text-sm text-slate-600 font-semibold mt-1">
+<p class="text-sm text-slate-600 font-semibold mt-1">
                                     依序點擊下方篩選按鈕，把不是質數的合數篩掉，留下來的就是 100 以內的質數！
                                 </p>
-                            </div>
-                            <button onclick="resetPrimeSieve()" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold rounded-xl text-sm transition-all cursor-pointer shrink-0">
-                                <i class="fa-solid fa-rotate-left"></i> 全部重設
+</div>
+<button class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold rounded-xl text-sm transition-all cursor-pointer shrink-0" onclick="resetPrimeSieve()">
+<i class="fa-solid fa-rotate-left"></i> 全部重設
                             </button>
-                        </div>
-
-                        <div class="flex flex-wrap gap-2">
-                            <button onclick="applyPrimeSieve(1)" id="btn-sieve-1" class="px-3.5 py-2 bg-white hover:bg-slate-100 border-2 border-slate-400 text-slate-800 font-bold rounded-xl text-sm cursor-pointer transition-all">
+</div>
+<div class="flex flex-wrap gap-2">
+<button class="px-3.5 py-2 bg-white hover:bg-slate-100 border-2 border-slate-400 text-slate-800 font-bold rounded-xl text-sm cursor-pointer transition-all" id="btn-sieve-1" onclick="applyPrimeSieve(1)">
                                 ① 排除特例 1
                             </button>
-                            <button onclick="applyPrimeSieve(2)" id="btn-sieve-2" class="px-3.5 py-2 bg-white hover:bg-blue-50 border-2 border-blue-400 text-blue-800 font-bold rounded-xl text-sm cursor-pointer transition-all">
+<button class="px-3.5 py-2 bg-white hover:bg-blue-50 border-2 border-blue-400 text-blue-800 font-bold rounded-xl text-sm cursor-pointer transition-all" id="btn-sieve-2" onclick="applyPrimeSieve(2)">
                                 ② 篩掉 2 的倍數（保留 2）
                             </button>
-                            <button onclick="applyPrimeSieve(3)" id="btn-sieve-3" class="px-3.5 py-2 bg-white hover:bg-orange-50 border-2 border-orange-400 text-orange-800 font-bold rounded-xl text-sm cursor-pointer transition-all">
+<button class="px-3.5 py-2 bg-white hover:bg-orange-50 border-2 border-orange-400 text-orange-800 font-bold rounded-xl text-sm cursor-pointer transition-all" id="btn-sieve-3" onclick="applyPrimeSieve(3)">
                                 ③ 篩掉 3 的倍數（保留 3）
                             </button>
-                            <button onclick="applyPrimeSieve(5)" id="btn-sieve-5" class="px-3.5 py-2 bg-white hover:bg-teal-50 border-2 border-teal-400 text-teal-800 font-bold rounded-xl text-sm cursor-pointer transition-all">
+<button class="px-3.5 py-2 bg-white hover:bg-teal-50 border-2 border-teal-400 text-teal-800 font-bold rounded-xl text-sm cursor-pointer transition-all" id="btn-sieve-5" onclick="applyPrimeSieve(5)">
                                 ④ 篩掉 5 的倍數（保留 5）
                             </button>
-                            <button onclick="applyPrimeSieve(7)" id="btn-sieve-7" class="px-3.5 py-2 bg-white hover:bg-purple-50 border-2 border-purple-400 text-purple-800 font-bold rounded-xl text-sm cursor-pointer transition-all">
+<button class="px-3.5 py-2 bg-white hover:bg-purple-50 border-2 border-purple-400 text-purple-800 font-bold rounded-xl text-sm cursor-pointer transition-all" id="btn-sieve-7" onclick="applyPrimeSieve(7)">
                                 ⑤ 篩掉 7 的倍數（保留 7）
                             </button>
-                        </div>
-
-                        <div id="primeSieveGrid" class="grid grid-cols-5 sm:grid-cols-10 gap-2 max-w-3xl mx-auto bg-white p-4 rounded-2xl border border-indigo-100 shadow-inner"></div>
-                        <div id="primeSieveSummary" class="text-base font-bold text-indigo-900 bg-white/80 p-4 rounded-xl border border-indigo-200 text-center space-y-2">
-                            <div>👉 請依序點擊上方按鈕，觀察 1 ~ 100 的質數是如何被篩選出來的！</div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 六年級延伸探索：3 的倍數判別＋盲盒（合併為同一個收合區塊） -->
+</div>
+<div class="grid grid-cols-5 sm:grid-cols-10 gap-2 max-w-3xl mx-auto bg-white p-4 rounded-2xl border border-indigo-100 shadow-inner" id="primeSieveGrid"></div>
+<div class="text-base font-bold text-indigo-900 bg-white/80 p-4 rounded-xl border border-indigo-200 text-center space-y-2" id="primeSieveSummary">
+<div>👉 請依序點擊上方按鈕，觀察 1 ~ 100 的質數是如何被篩選出來的！</div>
+</div>
+</div>
+</div>
+<!-- 六年級延伸探索：3 的倍數判別＋盲盒（合併為同一個收合區塊） -->
 <details class="bg-white rounded-2xl border border-amber-200 shadow-sm overflow-hidden">
-    <summary class="list-none cursor-pointer px-4 py-4 md:px-5 flex items-center justify-between gap-3 hover:bg-amber-50 transition-colors">
-        <span class="flex items-center gap-2 min-w-0">
-            <i class="fa-solid fa-lightbulb text-amber-500"></i>
-            <span class="min-w-0">
-                <span class="block text-xs font-semibold text-amber-700">延伸探索・選學內容</span>
-                <span class="block text-base md:text-lg font-bold text-amber-950">3 的倍數判別與六年級延伸盲盒</span>
-            </span>
-        </span>
-        <i class="fa-solid fa-chevron-down text-amber-700 shrink-0"></i>
-    </summary>
-    <div class="px-4 pb-5 md:px-5 space-y-5">
-
-					<!-- 🌟 課本完全對齊升級版：3 的倍數數位拆解互動劇場 -->
-					<div class="bg-gradient-to-r from-amber-50 to-orange-50 p-6 rounded-3xl border-2 border-amber-300 space-y-4 shadow-sm overflow-x-hidden">
-						<div class="flex items-center justify-between flex-wrap gap-2">
-							<div class="flex items-center gap-3 text-amber-900 font-black text-xl">
-								<i class="fa-solid fa-person-chalkboard text-amber-500 text-2xl"></i>
-								<span>判斷 3 的倍數：數位拆解互動教學</span>
-							</div>
-							<button onclick="randomizeAnimNum()" class="px-3.5 py-1.5 bg-amber-200 hover:bg-amber-300 text-amber-900 font-bold rounded-xl text-sm transition-all cursor-pointer shrink-0">
+<summary class="list-none cursor-pointer px-4 py-4 md:px-5 flex items-center justify-between gap-3 hover:bg-amber-50 transition-colors">
+<span class="flex items-center gap-2 min-w-0">
+<i class="fa-solid fa-lightbulb text-amber-500"></i>
+<span class="min-w-0">
+<span class="block text-xs font-semibold text-amber-700">延伸探索・選學內容</span>
+<span class="block text-base md:text-lg font-bold text-amber-950">3 的倍數判別與六年級延伸盲盒</span>
+</span>
+</span>
+<i class="fa-solid fa-chevron-down text-amber-700 shrink-0"></i>
+</summary>
+<div class="px-4 pb-5 md:px-5 space-y-5">
+<!-- 🌟 課本完全對齊升級版：3 的倍數數位拆解互動劇場 -->
+<div class="bg-gradient-to-r from-amber-50 to-orange-50 p-6 rounded-3xl border-2 border-amber-300 space-y-4 shadow-sm overflow-x-hidden">
+<div class="flex items-center justify-between flex-wrap gap-2">
+<div class="flex items-center gap-3 text-amber-900 font-black text-xl">
+<i class="fa-solid fa-person-chalkboard text-amber-500 text-2xl"></i>
+<span>判斷 3 的倍數：數位拆解互動教學</span>
+</div>
+<button class="px-3.5 py-1.5 bg-amber-200 hover:bg-amber-300 text-amber-900 font-bold rounded-xl text-sm transition-all cursor-pointer shrink-0" onclick="randomizeAnimNum()">
 								🎲 隨機抽一個三位數
 							</button>
-						</div>
-						<p class="text-slate-700 text-base leading-relaxed">
+</div>
+<p class="text-slate-700 text-base leading-relaxed">
 							輸入一個三位數，點擊下方「下一步驟 ▶」按鈕，觀察 4 個步驟：百位剩幾個、十位剩幾個、個位保留不分堆，最後一步再全部加起來！
 						</p>
-
-						<div class="flex flex-wrap gap-3 items-center bg-white p-4 rounded-2xl border border-amber-200 shadow-inner">
-							<label class="font-bold text-slate-700">輸入三位數：</label>
-							<input type="number" id="animNumInput" placeholder="請輸入100-999" min="100" max="999" oninput="handleAnimNumInputChange()" class="w-36 p-3 rounded-xl border-2 border-amber-300 font-bold text-xl text-center bg-amber-50/50">
-							<button onclick="startThreeDigitStepByStep()" class="px-5 py-3 bg-amber-500 hover:bg-amber-600 text-white font-extrabold rounded-xl shadow transition-all cursor-pointer flex items-center gap-2">
-								<i class="fa-solid fa-rotate-left"></i> 重新開始
+<div class="flex flex-wrap gap-3 items-center bg-white p-4 rounded-2xl border border-amber-200 shadow-inner">
+<label class="font-bold text-slate-700">輸入三位數：</label>
+<input class="w-36 p-3 rounded-xl border-2 border-amber-300 font-bold text-xl text-center bg-amber-50/50" id="animNumInput" max="999" min="100" oninput="handleAnimNumInputChange()" placeholder="請輸入100-999" type="number"/>
+<button class="px-5 py-3 bg-amber-500 hover:bg-amber-600 text-white font-extrabold rounded-xl shadow transition-all cursor-pointer flex items-center gap-2" onclick="startThreeDigitStepByStep()">
+<i class="fa-solid fa-rotate-left"></i> 重新開始
 							</button>
-							<button onclick="nextThreeDigitStep()" id="btnNextAnimStep" class="px-6 py-3 bg-gradient-to-r from-indigo-600 to-purple-600 hover:opacity-90 text-white font-extrabold rounded-xl shadow transition-all cursor-pointer flex items-center gap-2">
+<button class="px-6 py-3 bg-gradient-to-r from-indigo-600 to-purple-600 hover:opacity-90 text-white font-extrabold rounded-xl shadow transition-all cursor-pointer flex items-center gap-2" id="btnNextAnimStep" onclick="nextThreeDigitStep()">
 								下一步驟 ▶
 							</button>
-						</div>
-
-						<!-- 橫向並排表演舞臺 -->
-						<div id="animationStage" class="bg-white p-5 rounded-2xl border-2 border-dashed border-amber-300 min-h-[260px] flex flex-col items-center justify-center text-center space-y-4 overflow-x-hidden">
-							<div class="text-slate-400 font-bold text-lg">👉 請在上方輸入三位數並點擊按鈕來開啟第一步解密！</div>
-						</div>
-					</div>
-
-					<script>
+</div>
+<!-- 橫向並排表演舞臺 -->
+<div class="bg-white p-5 rounded-2xl border-2 border-dashed border-amber-300 min-h-[260px] flex flex-col items-center justify-center text-center space-y-4 overflow-x-hidden" id="animationStage">
+<div class="text-slate-400 font-bold text-lg">👉 請在上方輸入三位數並點擊按鈕來開啟第一步解密！</div>
+</div>
+</div>
+<script>
 					function createInitialAnimState() {
 						return { val: null, hundreds: 0, tens: 0, units: 0, step: 0 };
 					}
@@ -1562,672 +1439,687 @@ function openRuleBlindBox(scope){
 						triggerMathJax(stage);
 					}
 					</script>
-
 </div>
-
 <!-- 六年級延伸盲盒：與 3 的倍數互動教學共用同一個收合區塊 -->
-  <div class="p-4 md:p-5">
+<div class="p-4 md:p-5">
 <div class="bg-slate-50 p-6 rounded-2xl border-2 border-indigo-200 space-y-5 shadow-sm">
-  <div class="flex items-center justify-between flex-wrap gap-2">
-    <div class="flex items-center gap-2.5"><i class="fa-solid fa-gift text-indigo-600 text-2xl animate-bounce"></i><h4 class="text-xl md:text-2xl font-black text-slate-800">🎁 六年級延伸盲盒｜2、3、5、10 的倍數</h4></div>
-    <button onclick="randomizeRuleBlindBox('skill1')" class="px-3.5 py-1.5 bg-indigo-100 hover:bg-indigo-200 text-indigo-700 font-bold rounded-xl text-sm cursor-pointer">🎲 隨機抽一個盲盒數字</button>
-  </div>
-  <p class="text-base text-slate-600 font-medium leading-relaxed">先勾選你猜它是哪些數的倍數，再打開盲盒驗證！</p>
-  <div class="flex flex-col md:flex-row gap-3 items-center">
-    <div class="flex items-center gap-2 w-full md:w-auto"><label class="font-bold text-slate-700 shrink-0">盲盒數字：</label><input type="number" id="skill1Input" placeholder="請輸入正整數" min="1" max="999999" class="px-4 py-3 rounded-xl border-2 border-indigo-300 font-black text-2xl bg-white w-40 text-center shadow-inner text-indigo-950"></div>
-    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-white p-3 rounded-xl border border-indigo-200 w-full flex-1"><span class="col-span-full text-sm font-bold text-slate-500">猜測它是：</span><label class="cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-white border border-blue-300 rounded-lg font-bold text-blue-800 text-sm"><input type="checkbox" value="2" class="skill1-chk w-4 h-4"> 2 的倍數</label><label class="cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-white border border-orange-300 rounded-lg font-bold text-orange-800 text-sm"><input type="checkbox" value="3" class="skill1-chk w-4 h-4"> 3 的倍數</label><label class="cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-white border border-teal-300 rounded-lg font-bold text-teal-800 text-sm"><input type="checkbox" value="5" class="skill1-chk w-4 h-4"> 5 的倍數</label><label class="cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg font-bold text-slate-800 text-sm"><input type="checkbox" value="10" class="skill1-chk w-4 h-4"> 10 的倍數</label></div>
-  </div>
-  <button onclick="openRuleBlindBox('skill1')" class="w-full py-4 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:opacity-95 text-white text-lg font-black rounded-2xl shadow-md cursor-pointer flex items-center justify-center gap-2"><i class="fa-solid fa-box-open"></i> 打開盲盒驗證！</button>
-  <div id="skill1ResultBox" class="p-5 rounded-3xl bg-white border-2 border-indigo-200 space-y-4 shadow-sm hidden"></div>
+<div class="flex items-center justify-between flex-wrap gap-2">
+<div class="flex items-center gap-2.5"><i class="fa-solid fa-gift text-indigo-600 text-2xl animate-bounce"></i><h4 class="text-xl md:text-2xl font-black text-slate-800">🎁 六年級延伸盲盒｜2、3、5、10 的倍數</h4></div>
+<button class="px-3.5 py-1.5 bg-indigo-100 hover:bg-indigo-200 text-indigo-700 font-bold rounded-xl text-sm cursor-pointer" onclick="randomizeRuleBlindBox('skill1')">🎲 隨機抽一個盲盒數字</button>
 </div>
-  </div>
+<p class="text-base text-slate-600 font-medium leading-relaxed">先勾選你猜它是哪些數的倍數，再打開盲盒驗證！</p>
+<div class="flex flex-col md:flex-row gap-3 items-center">
+<div class="flex items-center gap-2 w-full md:w-auto"><label class="font-bold text-slate-700 shrink-0">盲盒數字：</label><input class="px-4 py-3 rounded-xl border-2 border-indigo-300 font-black text-2xl bg-white w-40 text-center shadow-inner text-indigo-950" id="skill1Input" max="999999" min="1" placeholder="請輸入正整數" type="number"/></div>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-white p-3 rounded-xl border border-indigo-200 w-full flex-1"><span class="col-span-full text-sm font-bold text-slate-500">猜測它是：</span><label class="cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-white border border-blue-300 rounded-lg font-bold text-blue-800 text-sm"><input class="skill1-chk w-4 h-4" type="checkbox" value="2"/> 2 的倍數</label><label class="cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-white border border-orange-300 rounded-lg font-bold text-orange-800 text-sm"><input class="skill1-chk w-4 h-4" type="checkbox" value="3"/> 3 的倍數</label><label class="cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-white border border-teal-300 rounded-lg font-bold text-teal-800 text-sm"><input class="skill1-chk w-4 h-4" type="checkbox" value="5"/> 5 的倍數</label><label class="cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg font-bold text-slate-800 text-sm"><input class="skill1-chk w-4 h-4" type="checkbox" value="10"/> 10 的倍數</label></div>
 </div>
-</details>
+<button class="w-full py-4 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:opacity-95 text-white text-lg font-black rounded-2xl shadow-md cursor-pointer flex items-center justify-center gap-2" onclick="openRuleBlindBox('skill1')"><i class="fa-solid fa-box-open"></i> 打開盲盒驗證！</button>
+<div class="p-5 rounded-3xl bg-white border-2 border-indigo-200 space-y-4 shadow-sm hidden" id="skill1ResultBox"></div>
+</div>
+</div>
+</details></div>
 
-                <div id="c-sub-prime-followup" class="concept-sub-content hidden space-y-6">
-                <!-- 2. 質因數分解探索器 -->
-                <div class="bg-white p-6 md:p-7 rounded-2xl shadow-sm border border-slate-100 space-y-5">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
-                        <div>
-                            <h3 class="text-2xl font-bold text-purple-900 flex items-center gap-2">
-                                <i class="fa-solid fa-sitemap text-purple-600"></i> 什麼是「質因數」與「質因數分解」？
+<div class="concept-sub-content hidden space-y-6" id="c-sub-prime-followup">
+<!-- 2. 質因數分解探索器 -->
+<div class="bg-white p-6 md:p-7 rounded-2xl shadow-sm border border-slate-100 space-y-5">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+<div>
+<h3 class="text-2xl font-bold text-purple-900 flex items-center gap-2">
+<i class="fa-solid fa-sitemap text-purple-600"></i> 什麼是「質因數」與「質因數分解」？
                             </h3>
-                            <p class="text-base md:text-lg text-slate-600 mt-1">
+<p class="text-base md:text-lg text-slate-600 mt-1">
                                 把一個合數寫成<b>全部都是質數相乘</b>的算式，就叫做「質因數分解」（這也是短除法左邊只能放質數的原因喔！）。
                             </p>
-                        </div>
-                        <button onclick="changePrimeFactorDemo()" class="inline-flex items-center justify-center gap-2 px-4 py-2 bg-purple-100 hover:bg-purple-200 text-purple-700 font-bold rounded-xl text-base transition-all active:scale-95 shadow-sm cursor-pointer shrink-0">
-                            <i class="fa-solid fa-rotate"></i> 換一個數字分解
+</div>
+<button class="inline-flex items-center justify-center gap-2 px-4 py-2 bg-purple-100 hover:bg-purple-200 text-purple-700 font-bold rounded-xl text-base transition-all active:scale-95 shadow-sm cursor-pointer shrink-0" onclick="changePrimeFactorDemo()">
+<i class="fa-solid fa-rotate"></i> 換一個數字分解
                         </button>
-                    </div>
-
-                    <div id="prime-factor-demo-area" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
-                </div>
-
-
-                <!-- 6年級解題工具箱：3 的倍數判別與盲盒驗收 -->
-                
-
-                <!-- 3. SKILL 1 即時小試身手 -->
-                <div class="bg-white p-6 md:p-8 rounded-3xl border-2 border-indigo-200 shadow-sm space-y-6">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
-                        <h3 class="text-2xl font-black text-indigo-900 flex items-center gap-2">
-                            <i class="fa-solid fa-pencil text-indigo-600"></i> 即時小試身手：質數判別與質因數分解
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="prime-factor-demo-area"></div>
+</div>
+<!-- 6年級解題工具箱：3 的倍數判別與盲盒驗收 -->
+<!-- 3. SKILL 1 即時小試身手 -->
+<div class="bg-white p-6 md:p-8 rounded-3xl border-2 border-indigo-200 shadow-sm space-y-6">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+<h3 class="text-2xl font-black text-indigo-900 flex items-center gap-2">
+<i class="fa-solid fa-pencil text-indigo-600"></i> 即時小試身手：質數判別與質因數分解
                         </h3>
-                        <button onclick="initPrimePractice()" class="inline-flex items-center justify-center gap-2 px-4 py-2 bg-indigo-100 hover:bg-indigo-200 text-indigo-600 font-bold rounded-xl text-base transition-all active:scale-95 shadow-sm cursor-pointer">
-                            <i class="fa-solid fa-rotate"></i> 換一組題目試試
+<button class="inline-flex items-center justify-center gap-2 px-4 py-2 bg-indigo-100 hover:bg-indigo-200 text-indigo-600 font-bold rounded-xl text-base transition-all active:scale-95 shadow-sm cursor-pointer" onclick="initPrimePractice()">
+<i class="fa-solid fa-rotate"></i> 換一組題目試試
                         </button>
-                    </div>
-
-                    <div id="prime-practice-container" class="space-y-6"></div>
-                </div>
-
-                <div class="pt-2 text-center">
-                    <button onclick="switchConceptSubTab('c-sub-gcd')" class="w-full sm:w-auto px-8 py-3.5 bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold text-lg md:text-xl rounded-2xl shadow-md hover:shadow-lg hover:scale-105 active:scale-95 transition-all inline-flex items-center justify-center gap-3 cursor-pointer">
-                        <span>下一步：技能 2 最大公因數</span>
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </button>
-                </div>
-            </div>
-
-            <!-- ================= SKILL 2: 公因數 → 最大公因數 (原 SKILL 1) ================= -->
-            <div id="c-sub-gcd" class="concept-sub-content hidden space-y-6">
-                <div class="bg-white p-6 md:p-7 rounded-2xl shadow-sm border border-slate-100 space-y-4">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
-                        <h3 class="text-2xl font-bold text-indigo-900 flex items-center gap-2">
-                            <i class="fa-solid fa-diagram-project"></i> 什麼是「公因數」與「最大公因數」？
+</div>
+<div class="space-y-6" id="prime-practice-container"></div>
+</div>
+<div class="pt-2 text-center">
+<button class="w-full sm:w-auto px-8 py-3.5 bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold text-lg md:text-xl rounded-2xl shadow-md hover:shadow-lg hover:scale-105 active:scale-95 transition-all inline-flex items-center justify-center gap-3 cursor-pointer" onclick="switchConceptSubTab('c-sub-gcd')">
+<span>下一步：技能 2 最大公因數</span>
+<i class="fa-solid fa-arrow-right"></i>
+</button>
+</div>
+</div>
+<!-- ================= SKILL 2: 公因數 → 最大公因數 ================= -->
+<div class="concept-sub-content hidden space-y-6" id="c-sub-gcd">
+<div class="bg-white p-6 md:p-7 rounded-2xl shadow-sm border border-slate-100 space-y-4">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+<h3 class="text-2xl font-bold text-indigo-900 flex items-center gap-2">
+<i class="fa-solid fa-diagram-project"></i> 什麼是「公因數」與「最大公因數」？
                         </h3>
-                        <button onclick="changeGcdNumbers()" class="inline-flex items-center justify-center gap-2 px-4 py-2 bg-indigo-100 hover:bg-indigo-200 text-indigo-600 font-bold rounded-xl text-base transition-all active:scale-95 shadow-sm cursor-pointer">
-                            <i class="fa-solid fa-rotate"></i> 換一組數字試試
+<button class="inline-flex items-center justify-center gap-2 px-4 py-2 bg-indigo-100 hover:bg-indigo-200 text-indigo-600 font-bold rounded-xl text-base transition-all active:scale-95 shadow-sm cursor-pointer" onclick="changeGcdNumbers()">
+<i class="fa-solid fa-rotate"></i> 換一組數字試試
                         </button>
-                    </div>
-                    
-                    <p class="text-base md:text-lg text-slate-600 leading-relaxed">
+</div>
+<p class="text-base md:text-lg text-slate-600 leading-relaxed">
                         公因數，就是兩個數共同擁有的因數。其中最大的那一個，就叫做<b>「最大公因數」</b>。
                     </p>
-
-                    <div id="gcd-demo-area" class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2"></div>
-                </div>
-
-                <!-- SKILL 2 即時小試身手區塊 -->
-                <div class="bg-white p-6 md:p-8 rounded-3xl border-2 border-indigo-200 shadow-sm space-y-6">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
-                        <h3 class="text-2xl font-black text-indigo-900 flex items-center gap-2">
-                            <i class="fa-solid fa-pencil text-indigo-600"></i> 即時小試身手：最大公因數挑戰
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2" id="gcd-demo-area"></div>
+</div>
+<!-- SKILL 2 即時小試身手區塊 -->
+<div class="bg-white p-6 md:p-8 rounded-3xl border-2 border-indigo-200 shadow-sm space-y-6">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+<h3 class="text-2xl font-black text-indigo-900 flex items-center gap-2">
+<i class="fa-solid fa-pencil text-indigo-600"></i> 即時小試身手：最大公因數挑戰
                         </h3>
-                        <button onclick="initGcdPractice()" class="inline-flex items-center justify-center gap-2 px-4 py-2 bg-indigo-100 hover:bg-indigo-200 text-indigo-600 font-bold rounded-xl text-base transition-all active:scale-95 shadow-sm cursor-pointer">
-                            <i class="fa-solid fa-rotate"></i> 換一組數字試試
+<button class="inline-flex items-center justify-center gap-2 px-4 py-2 bg-indigo-100 hover:bg-indigo-200 text-indigo-600 font-bold rounded-xl text-base transition-all active:scale-95 shadow-sm cursor-pointer" onclick="initGcdPractice()">
+<i class="fa-solid fa-rotate"></i> 換一組數字試試
                         </button>
-                    </div>
-
-                    <div id="gcd-practice-container" class="space-y-6"></div>
-                </div>
-
-                <div class="pt-2 text-center">
-                    <button onclick="switchConceptSubTab('c-sub-lcm')" class="w-full sm:w-auto px-8 py-3.5 bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold text-lg md:text-xl rounded-2xl shadow-md hover:shadow-lg hover:scale-105 active:scale-95 transition-all inline-flex items-center justify-center gap-3 cursor-pointer">
-                        <span>下一步：技能 3 最小公倍數</span>
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </button>
-                </div>
-            </div>
-            
-            <!-- ================= SKILL 3: 公倍數 → 最小公倍數 (原 SKILL 2) ================= -->
-            <div id="c-sub-lcm" class="concept-sub-content hidden space-y-6">
-                <div class="bg-white p-6 md:p-7 rounded-2xl shadow-sm border border-slate-100 space-y-4">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
-                        <h3 class="text-2xl font-bold text-teal-900 flex items-center gap-2">
-                            <i class="fa-solid fa-layer-group"></i> 什麼是「公倍數」與「最小公倍數」？
+</div>
+<div class="space-y-6" id="gcd-practice-container"></div>
+</div>
+<div class="pt-2 text-center">
+<button class="w-full sm:w-auto px-8 py-3.5 bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold text-lg md:text-xl rounded-2xl shadow-md hover:shadow-lg hover:scale-105 active:scale-95 transition-all inline-flex items-center justify-center gap-3 cursor-pointer" onclick="switchConceptSubTab('c-sub-lcm')">
+<span>下一步：技能 3 最小公倍數</span>
+<i class="fa-solid fa-arrow-right"></i>
+</button>
+</div>
+</div>
+<!-- ================= SKILL 3: 公倍數 → 最小公倍數 ================= -->
+<div class="concept-sub-content hidden space-y-6" id="c-sub-lcm">
+<div class="bg-white p-6 md:p-7 rounded-2xl shadow-sm border border-slate-100 space-y-4">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+<h3 class="text-2xl font-bold text-teal-900 flex items-center gap-2">
+<i class="fa-solid fa-layer-group"></i> 什麼是「公倍數」與「最小公倍數」？
                         </h3>
-                        <button onclick="changeLcmNumbers()" class="inline-flex items-center justify-center gap-2 px-4 py-2 bg-teal-100 hover:bg-teal-200 text-teal-600 font-bold rounded-xl text-base transition-all active:scale-95 shadow-sm cursor-pointer">
-                            <i class="fa-solid fa-rotate"></i> 換一組數字試試
+<button class="inline-flex items-center justify-center gap-2 px-4 py-2 bg-teal-100 hover:bg-teal-200 text-teal-600 font-bold rounded-xl text-base transition-all active:scale-95 shadow-sm cursor-pointer" onclick="changeLcmNumbers()">
+<i class="fa-solid fa-rotate"></i> 換一組數字試試
                         </button>
-                    </div>
-                    
-                    <p class="text-base md:text-lg text-slate-600 leading-relaxed">
+</div>
+<p class="text-base md:text-lg text-slate-600 leading-relaxed">
                         公倍數，就是兩個數共同擁有的倍數。其中最小的那一個，就叫做<b>「最小公倍數」</b>。
                     </p>
-
-                    <div id="lcm-demo-area" class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2"></div>
-                </div>
-
-                <!-- SKILL 3 即時小試身手區塊 -->
-                <div class="bg-white p-6 md:p-8 rounded-3xl border-2 border-teal-200 shadow-sm space-y-6">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
-                        <h3 class="text-2xl font-black text-teal-900 flex items-center gap-2">
-                            <i class="fa-solid fa-pencil text-teal-600"></i> 即時小試身手：最小公倍數挑戰
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2" id="lcm-demo-area"></div>
+</div>
+<!-- SKILL 3 即時小試身手區塊 -->
+<div class="bg-white p-6 md:p-8 rounded-3xl border-2 border-teal-200 shadow-sm space-y-6">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+<h3 class="text-2xl font-black text-teal-900 flex items-center gap-2">
+<i class="fa-solid fa-pencil text-teal-600"></i> 即時小試身手：最小公倍數挑戰
                         </h3>
-                        <button onclick="initLcmPractice()" class="inline-flex items-center justify-center gap-2 px-4 py-2 bg-teal-100 hover:bg-teal-200 text-teal-600 font-bold rounded-xl text-base transition-all active:scale-95 shadow-sm cursor-pointer">
-                            <i class="fa-solid fa-rotate"></i> 換一組數字試試
+<button class="inline-flex items-center justify-center gap-2 px-4 py-2 bg-teal-100 hover:bg-teal-200 text-teal-600 font-bold rounded-xl text-base transition-all active:scale-95 shadow-sm cursor-pointer" onclick="initLcmPractice()">
+<i class="fa-solid fa-rotate"></i> 換一組數字試試
                         </button>
-                    </div>
+</div>
+<div class="space-y-6" id="lcm-practice-container"></div>
+</div>
 
-                    <div id="lcm-practice-container" class="space-y-6"></div>
-                </div>
+<div class="pt-2 text-center">
+<button class="w-full sm:w-auto px-8 py-3.5 bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-bold text-lg rounded-2xl shadow-md inline-flex items-center justify-center gap-3" onclick="switchTab('tab-quiz')">
+<span>完成技能！前往闖關挑戰</span><i class="fa-solid fa-trophy"></i>
+</button>
+</div>
+</div>
+<!-- ================= SKILL 4:國一技能1-因數與倍數 ================= -->
 
-                <div class="pt-2 text-center">
-                    <button onclick="switchConceptSubTab('c-sub-standard')" class="w-full sm:w-auto px-8 py-3.5 bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold text-lg md:text-xl rounded-2xl shadow-md hover:shadow-lg hover:scale-105 active:scale-95 transition-all inline-flex items-center justify-center gap-3 cursor-pointer">
-                        <span>下一步：技能 4 標準分解式（國一基礎）</span>
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </button>
-                </div>
-            </div>
+<div class="concept-sub-content hidden space-y-6" id="g7-sub-1" style="display: none;">
+<div class="bg-white p-6 md:p-7 rounded-3xl border-2 border-violet-200 shadow-sm space-y-4">
+<h3 class="text-2xl font-black text-violet-950">🎓 國一技能 1：因數與倍數</h3>
+<p class="text-base md:text-lg text-slate-700">先用簡短內容連結國小已學過的因數與倍數，再學習國一需要的新概念與倍數判別技巧。國小原有的完整教學仍保留在六年級技能，不在這裡重複。</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-3"
+<div class="rounded-2xl bg-slate-50 border p-4"><b>國小內容快速複習</b><p class="text-sm text-slate-600 mt-1">因數、倍數、公因數與公倍數的基本意義。需要完整操作時，可返回六年級技能 2、技能 3。</p>
+<button class="mt-3 px-4 py-2 rounded-xl bg-indigo-100 text-indigo-800 font-bold" onclick="switchConceptSubTab('c-sub-gcd')">複習公因數與最大公因數</button>
+<button class="mt-2 px-4 py-2 rounded-xl bg-teal-100 text-teal-800 font-bold" onclick="switchConceptSubTab('c-sub-lcm')">複習公倍數與最小公倍數</button>
+</div>
+<div class="rounded-2xl bg-violet-50 border border-violet-200 p-4">
+<b>國一補充：正、負因數與倍數</b>
+<p class="text-sm text-slate-700 mt-1">整數的因數與倍數可以包含正數和負數；若題目沒有特別說明，通常以正因數、正倍數為主。</p>
+</div>
+</div>
+<details class="rounded-2xl border border-amber-200 bg-amber-50 p-4"><summary class="font-bold cursor-pointer">補充：1 和 0 的特殊情況</summary><ul class="list-disc pl-6 mt-3 space-y-1 text-slate-700"><li>1 是任何整數的因數。</li><li>任何整數都是 1 的倍數。</li><li>0 不是任何整數的因數。</li><li>0 是任何非零整數的倍數。</li></ul></details>
 
-            <!-- ================= SKILL 4: 7年級 標準分解式與公因倍數 ================= -->
-            <div id="c-sub-standard" class="concept-sub-content hidden space-y-6">
-                <!-- 1. 什麼是標準分解式 -->
-                <div class="bg-white p-6 md:p-7 rounded-2xl shadow-sm border border-slate-100 space-y-5">
-                    <div class="border-b border-slate-100 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                        <div>
-                            <h3 class="text-2xl font-bold text-indigo-950 flex items-center gap-2 mt-1">
-                                <i class="fa-solid fa-sitemap text-purple-600"></i> 什麼是「標準分解式」？
+<div class="bg-white p-6 md:p-7 rounded-3xl border-2 border-violet-200 shadow-sm space-y-6" id="c-sub-divisibility">
+<div class="bg-white p-6 md:p-7 rounded-3xl border-2 border-purple-200 shadow-sm space-y-5">
+<div class="border-b border-purple-100 pb-4">
+<h3 class="text-2xl md:text-3xl font-black text-purple-950 flex items-center gap-2">🎓 國一倍數判別法（4、9、3、11）</h3>
+<p class="text-base text-slate-600 mt-2">先複習 2、5、10，再依序學習 4、9、3、11；最後整合七種倍數判別法。</p>
+</div>
+<div class="bg-slate-50 p-5 rounded-2xl border-2 border-slate-200 space-y-3">
+<h4 class="text-lg font-black text-slate-900">📘 先複習：2、5、10 的倍數判別</h4>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+<div class="bg-white p-3 rounded-xl border border-blue-200"><b class="text-blue-800">2 的倍數</b><p class="text-sm text-slate-700 mt-1">個位數是 0、2、4、6、8。</p></div>
+<div class="bg-white p-3 rounded-xl border border-orange-200"><b class="text-orange-800">5 的倍數</b><p class="text-sm text-slate-700 mt-1">個位數是 0 或 5。</p></div>
+<div class="bg-white p-3 rounded-xl border border-teal-200"><b class="text-teal-800">10 的倍數</b><p class="text-sm text-slate-700 mt-1">個位數是 0。</p></div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="bg-violet-50 p-5 rounded-2xl border-2 border-violet-200 space-y-2"><div class="text-xl font-black text-violet-900">4 的倍數</div><p class="text-slate-700 leading-relaxed">只要看<strong>末兩位數字</strong>組成的數。如果末兩位是 4 的倍數，原數就是 4 的倍數。</p><p class="text-sm font-bold text-violet-800">例：1,316 → 看 16；16 ÷ 4 = 4。</p></div>
+<div class="bg-pink-50 p-5 rounded-2xl border-2 border-pink-200 space-y-2"><div class="text-xl font-black text-pink-900">9 的倍數</div><p class="text-slate-700 leading-relaxed">把各位數字相加，若<strong>數位總和是 9 的倍數</strong>，原數就是 9 的倍數。</p><p class="text-sm font-bold text-pink-800">例：1,458 → 1+4+5+8=18，18 是 9 的倍數。</p></div>
+<div class="bg-emerald-50 p-5 rounded-2xl border-2 border-emerald-200 space-y-2"><div class="text-xl font-black text-emerald-900">3 的倍數</div><p class="text-slate-700 leading-relaxed">把各位數字相加，若<strong>數位總和是 3 的倍數</strong>，原數就是 3 的倍數。</p><p class="text-sm font-bold text-emerald-800">例：1,236 → 1+2+3+6=12，12 是 3 的倍數。</p></div>
+<div class="bg-amber-50 p-5 rounded-2xl border-2 border-amber-200 space-y-2"><div class="text-xl font-black text-amber-900">11 的倍數</div><p class="text-slate-700 leading-relaxed">從個位開始，奇數位數字和與偶數位數字和相減，差是<strong>0 或 11 的倍數</strong>，原數就是 11 的倍數。</p><p class="text-sm font-bold text-amber-800">例：1,331 → (1+3)－(3+1)=0。</p></div>
+</div>
+<div class="bg-gradient-to-r from-pink-50 to-purple-50 p-5 rounded-2xl border-2 border-pink-200 space-y-3">
+<h4 class="text-lg font-black text-purple-950">🔎 為什麼 9 的判別法和 3 很像？</h4>
+<p class="text-slate-700 leading-relaxed">兩者都先把各位數字相加；差別在於最後要檢查的倍數不同。<strong>數位總和是 3 的倍數，只能判斷原數是 3 的倍數；數位總和還必須是 9 的倍數，才能判斷原數是 9 的倍數。</strong></p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<div class="bg-white p-4 rounded-xl border border-emerald-200"><b class="text-emerald-800">126：1+2+6=9</b><p class="text-sm text-slate-700 mt-1">9 同時是 3 和 9 的倍數，所以 126 是 3 和 9 的倍數。</p></div>
+<div class="bg-white p-4 rounded-xl border border-amber-200"><b class="text-amber-800">123：1+2+3=6</b><p class="text-sm text-slate-700 mt-1">6 是 3 的倍數、不是 9 的倍數，所以 123 是 3 的倍數，但不是 9 的倍數。</p></div>
+</div>
+<div class="flex flex-col sm:flex-row gap-2 items-center bg-white p-3 rounded-xl border border-pink-200">
+<label class="font-bold text-slate-700 shrink-0" for="skill4DigitSumInput">試試看數位總和：</label>
+<input class="w-full sm:w-40 p-2.5 border-2 border-pink-200 rounded-lg font-bold text-center" id="skill4DigitSumInput" max="999999" min="1" type="number" value="126"/>
+<button class="px-4 py-2.5 bg-pink-600 hover:bg-pink-700 text-white font-bold rounded-lg" onclick="checkSkill4DigitSum()">拆解數字</button>
+</div>
+<div aria-live="polite" class="bg-white p-3 rounded-xl border border-pink-100 text-slate-700 font-semibold" id="skill4DigitSumResult">126 → 1 + 2 + 6 = 9；是 3 的倍數，也是 9 的倍數。</div>
+</div>
+<div class="bg-indigo-50 p-5 rounded-2xl border-2 border-indigo-200 space-y-3">
+<h4 class="text-lg font-black text-indigo-950">🧪 互動判別小工具：一次檢查 4、9、3、11</h4>
+<div class="flex flex-col sm:flex-row gap-2"><input class="w-full sm:w-48 p-3 border-2 border-indigo-200 rounded-xl font-bold text-xl text-center" id="skill4RuleInput" max="999999" min="1" placeholder="輸入正整數" type="number"/><button class="px-5 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-black rounded-xl" onclick="checkSkill4Rules()">開始判別</button></div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="skill4RuleResult"><div class="bg-white rounded-xl p-3 text-sm text-slate-500">輸入數字後，這裡會顯示 4、9、3、11 的判別結果。</div></div>
+</div>
+<div class="bg-slate-50 p-6 rounded-2xl border-2 border-indigo-200 space-y-5 shadow-sm">
+<div class="flex items-center justify-between flex-wrap gap-2">
+<div class="flex items-center gap-2.5"><i class="fa-solid fa-gift text-indigo-600 text-2xl animate-bounce"></i><h4 class="text-xl md:text-2xl font-black text-slate-800">🎁 國一綜合盲盒｜2、3、4、5、9、10、11 的倍數</h4></div>
+<button class="px-3.5 py-1.5 bg-indigo-100 hover:bg-indigo-200 text-indigo-700 font-bold rounded-xl text-sm cursor-pointer" onclick="randomizeRuleBlindBox('skill4')">🎲 隨機抽一個盲盒數字</button>
+</div>
+<p class="text-base text-slate-600 font-medium leading-relaxed">先勾選你猜它是哪些數的倍數，再打開盲盒驗證！</p>
+<div class="flex flex-col md:flex-row gap-3 items-center">
+<div class="flex items-center gap-2 w-full md:w-auto"><label class="font-bold text-slate-700 shrink-0">盲盒數字：</label><input class="px-4 py-3 rounded-xl border-2 border-indigo-300 font-black text-2xl bg-white w-40 text-center shadow-inner text-indigo-950" id="skill4Input" max="999999" min="1" placeholder="請輸入正整數" type="number"/></div>
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-2 bg-white p-3 rounded-xl border border-indigo-200 w-full flex-1">
+<span class="col-span-full text-sm font-bold text-slate-500">猜測它是：</span>
+<label class="cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-white border border-blue-300 rounded-lg font-bold text-blue-800 text-sm">
+<input class="skill4-chk w-4 h-4" type="checkbox" value="2"/> 2 的倍數
+</label>
+
+<label class="cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-white border border-orange-300 rounded-lg font-bold text-orange-800 text-sm">
+<input class="skill4-chk w-4 h-4" type="checkbox" value="3"/> 3 的倍數
+</label>
+
+<label class="cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-white border border-violet-300 rounded-lg font-bold text-violet-800 text-sm">
+<input class="skill4-chk w-4 h-4" type="checkbox" value="4"/> 4 的倍數
+</label>
+
+<label class="cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-white border border-teal-300 rounded-lg font-bold text-teal-800 text-sm">
+<input class="skill4-chk w-4 h-4" type="checkbox" value="5"/> 5 的倍數
+</label>
+
+<label class="cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-white border border-pink-300 rounded-lg font-bold text-pink-800 text-sm">
+<input class="skill4-chk w-4 h-4" type="checkbox" value="9"/> 9 的倍數
+</label>
+
+<label class="cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-white border border-indigo-300 rounded-lg font-bold text-indigo-800 text-sm"><input class="skill4-chk w-4 h-4" type="checkbox" value="10"/> 10 的倍數</label><label class="cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-white border border-amber-300 rounded-lg font-bold text-amber-800 text-sm"><input class="skill4-chk w-4 h-4" type="checkbox" value="11"/> 11 的倍數</label></div>
+</div>
+<button class="w-full py-4 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:opacity-95 text-white text-lg font-black rounded-2xl shadow-md cursor-pointer flex items-center justify-center gap-2" onclick="openRuleBlindBox('skill4')">
+<i class="fa-solid fa-box-open"></i> 打開盲盒驗證！
+</button>
+<div class="p-5 rounded-3xl bg-white border-2 border-indigo-200 space-y-4 shadow-sm hidden" id="skill4ResultBox"></div>
+</div>
+</div>
+</div>
+<div class="pt-2 text-center">
+<button class="px-7 py-3 bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-bold text-lg rounded-2xl shadow-md hover:scale-105 active:scale-95 transition-all inline-flex items-center justify-center gap-3 cursor-pointer" onclick="switchConceptSubTab('g7-sub-2')">
+<span>下一步：技能 2 標準分解式</span><i class="fa-solid fa-arrow-right"></i>
+</button>
+</div>
+</div>
+
+<div class="concept-sub-content hidden space-y-6" id="g7-sub-2" style="display: none;">
+<div class="bg-white p-6 md:p-7 rounded-3xl border-2 border-indigo-200 shadow-sm space-y-3">
+<h3 class="text-2xl font-black text-indigo-950">🎓 國一技能 2：標準分解式</h3>
+<p class="text-base md:text-lg text-slate-700">從國小學過的質因數連乘出發，學習國一的標準分解式：將相異質因數由小到大排列，並以指數表示相同質因數的連乘次數。</p>
+</div>
+<div class="bg-white p-6 md:p-7 rounded-2xl shadow-sm border border-slate-100 space-y-5">
+<div class="border-b border-slate-100 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+<div>
+<h3 class="text-2xl font-bold text-indigo-950 flex items-center gap-2 mt-1">
+<i class="fa-solid fa-sitemap text-purple-600"></i> 什麼是「標準分解式」？
                             </h3>
-                        </div>
-                    </div>
-
-                    <p class="text-base md:text-lg text-slate-600 leading-relaxed">
+</div>
+</div>
+<p class="text-base md:text-lg text-slate-600 leading-relaxed">
                         把質因數分解的結果，依照質因數<strong>由小到大排列</strong>，並把相同的質因數寫成<strong>次方（乘方）</strong>的形式，就叫做<b>「標準分解式」</b>！
                     </p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-2">
+<div class="text-sm font-black text-slate-500">國小寫法（質因數連乘）</div>
+<div class="text-xl font-bold text-slate-800">$72 = 2 \times 2 \times 2 \times 3 \times 3$</div>
+<p class="text-sm text-slate-600">數字很大時，連乘寫起來又長又容易漏看有幾個 $2$ 或 $3$。</p>
+</div>
+<div class="bg-purple-50/80 p-5 rounded-2xl border-2 border-purple-300 space-y-2">
+<div class="text-sm font-black text-purple-700">國一寫法（標準分解式）</div>
+<div class="text-2xl font-black text-purple-950">$72 = 2^3 \times 3^2$</div>
+<p class="text-sm text-purple-900 font-semibold">底數由小到大（$2 &lt; 3$），右上角的次方直接代表「連乘了幾個」！</p>
+</div>
+</div>
+</div>
+<div class="bg-white p-6 md:p-8 rounded-3xl border-2 border-purple-200 shadow-sm space-y-6">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+<h3 class="text-2xl font-black text-purple-900 flex items-center gap-2">
+<i class="fa-solid fa-pencil text-purple-600"></i> 即時小試身手：標準分解式挑戰（國一題型）
+                        </h3>
+<button class="inline-flex items-center justify-center gap-2 px-4 py-2 bg-purple-100 hover:bg-purple-200 text-purple-700 font-bold rounded-xl text-base transition-all active:scale-95 shadow-sm cursor-pointer" onclick="initStandardPractice()">
+<i class="fa-solid fa-rotate"></i> 換一組題目試試
+                        </button>
+</div>
+<div class="space-y-6" id="standard-practice-container"></div>
+</div>
+<div class="pt-2 text-center">
+<button class="w-full sm:w-auto px-8 py-3.5 bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold text-lg rounded-2xl shadow-md inline-flex items-center justify-center gap-3" onclick="switchConceptSubTab('g7-sub-3')">
+<span>下一步：技能 3 最大公因數與最小公倍數</span>
+<i class="fa-solid fa-arrow-right"></i>
+</button>
+</div>
+</div>
 
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-2">
-                            <div class="text-sm font-black text-slate-500">國小寫法（質因數連乘）</div>
-                            <div class="text-xl font-bold text-slate-800">$72 = 2 \times 2 \times 2 \times 3 \times 3$</div>
-                            <p class="text-sm text-slate-600">數字很大時，連乘寫起來又長又容易漏看有幾個 $2$ 或 $3$。</p>
-                        </div>
-                        <div class="bg-purple-50/80 p-5 rounded-2xl border-2 border-purple-300 space-y-2">
-                            <div class="text-sm font-black text-purple-700">國一寫法（標準分解式）</div>
-                            <div class="text-2xl font-black text-purple-950">$72 = 2^3 \times 3^2$</div>
-                            <p class="text-sm text-purple-900 font-semibold">底數由小到大（$2 < 3$），右上角的次方直接代表「連乘了幾個」！</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 2. 標準分解式求最大公因數與最小公倍數（互動比對器） -->
-                <div class="bg-white p-6 md:p-7 rounded-2xl shadow-sm border border-slate-100 space-y-5">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
-                        <div>
-                            <h3 class="text-2xl font-bold text-indigo-900 flex items-center gap-2">
-                                <i class="fa-solid fa-calculator text-indigo-600"></i> 標準分解式次方比對器（取小為因、取大為倍）
+<div class="concept-sub-content hidden space-y-6" id="g7-sub-3" style="display: none;">
+<div class="bg-white p-6 md:p-7 rounded-3xl border-2 border-indigo-200 shadow-sm space-y-3">
+<h3 class="text-2xl font-black text-teal-950">🎓 國一技能 3：最大公因數與最小公倍數</h3>
+<p class="text-base md:text-lg text-slate-700">本技能從國小兩個數的概念出發，進一步學習三個數的短除法，以及利用標準分解式求最大公因數與最小公倍數。</p>
+</div>
+<div class="bg-white p-6 md:p-7 rounded-3xl border border-slate-200 shadow-sm space-y-4">
+<div class="flex flex-wrap items-center justify-between gap-3">
+<h3 class="text-xl font-black text-teal-900">三個數的短除法與標準分解式</h3>
+<button class="px-4 py-2 rounded-xl bg-teal-100 text-teal-800 font-bold" onclick="renderJuniorTripleDemo()">換一組數字</button>
+</div>
+<div class="space-y-4" id="junior-triple-demo"></div>
+<p class="text-sm text-slate-600">求最大公因數：只取三個數共同擁有的質因數，並取最低次方。求最小公倍數：取所有出現的質因數，並取最高次方。</p>
+</div>
+<div class="bg-white p-6 md:p-7 rounded-2xl shadow-sm border border-slate-100 space-y-5">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+<div>
+<h3 class="text-2xl font-bold text-indigo-900 flex items-center gap-2">
+<i class="fa-solid fa-calculator text-indigo-600"></i> 標準分解式次方比對器（取小為因、取大為倍）
                             </h3>
-                            <p class="text-base text-slate-600 mt-1">
+<p class="text-base text-slate-600 mt-1">
                                 不需要把數字乘開，直接觀察兩個標準分解式的<b>底數</b>與<b>次方</b>就能秒殺！
                             </p>
-                        </div>
-                        <button onclick="changeStandardFactorDemo()" class="inline-flex items-center justify-center gap-2 px-4 py-2 bg-indigo-100 hover:bg-indigo-200 text-indigo-600 font-bold rounded-xl text-base transition-all active:scale-95 shadow-sm cursor-pointer shrink-0">
-                            <i class="fa-solid fa-rotate"></i> 換一組標準分解式
+</div>
+<button class="inline-flex items-center justify-center gap-2 px-4 py-2 bg-indigo-100 hover:bg-indigo-200 text-indigo-600 font-bold rounded-xl text-base transition-all active:scale-95 shadow-sm cursor-pointer shrink-0" onclick="changeStandardFactorDemo()">
+<i class="fa-solid fa-rotate"></i> 換一組標準分解式
                         </button>
-                    </div>
-
-                    <div id="standard-factor-demo-area" class="space-y-5"></div>
-                </div>
-
-
-                <!-- 7上進階：倍數判別法（4、9、11）與累加盲盒 -->
-                
-
-
-<script>
-function checkSkill4DigitSum(){
-  const input=document.getElementById('skill4DigitSumInput');
-  const box=document.getElementById('skill4DigitSumResult');
-  if(!input||!box)return;
-  const n=Number(input.value);
-  if(!Number.isSafeInteger(n)||n<1){box.textContent='請輸入正整數喔！';return;}
-  const digits=String(n).split('');
-  const sum=digits.reduce((a,d)=>a+Number(d),0);
-  box.innerHTML=`<b>${n}</b> → ${digits.join(' + ')} = <b>${sum}</b>；${sum%3===0?'是':'不是'} 3 的倍數，${sum%9===0?'也是':'不是'} 9 的倍數。`;
-}
-function checkSkill4Rules(){
-  const input=document.getElementById('skill4RuleInput');
-  const box=document.getElementById('skill4RuleResult');
-  if(!input||!box)return;
-  const n=Number(input.value);
-  if(!Number.isSafeInteger(n)||n<1){box.innerHTML='<div class="col-span-full text-rose-700 font-bold">請輸入有效的正整數喔！</div>';return;}
-  const sum=getDigitSum(n), lastTwo=n%100;
-  const rev=String(n).split('').reverse();let odd=0,even=0;
-  rev.forEach((d,i)=>{if(i%2===0)odd+=Number(d);else even+=Number(d);});
-  const diff=Math.abs(odd-even);
-  const data=[
-    {n:4,yes:lastTwo%4===0,detail:`末兩位是 ${String(lastTwo).padStart(2,'0')}`},
-    {n:9,yes:sum%9===0,detail:`數位總和是 ${sum}`},
-    {n:3,yes:sum%3===0,detail:`數位總和是 ${sum}`},
-    {n:11,yes:diff%11===0,detail:`奇數位和 ${odd}、偶數位和 ${even}，差是 ${diff}`}
-  ];
-  box.innerHTML=data.map(x=>`<div class="bg-white rounded-xl p-3 border-2 ${x.yes?'border-emerald-300':'border-slate-200'}"><div class="font-black ${x.yes?'text-emerald-800':'text-slate-700'}">${x.n} 的倍數：${x.yes?'是':'不是'}</div><div class="text-xs text-slate-600 mt-1">${x.detail}</div></div>`).join('');
-}
-</script>
-
-                <!-- 3. SKILL 4 即時小試身手 -->
-                <div class="bg-white p-6 md:p-8 rounded-3xl border-2 border-purple-200 shadow-sm space-y-6">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
-                        <h3 class="text-2xl font-black text-purple-900 flex items-center gap-2">
-                            <i class="fa-solid fa-pencil text-purple-600"></i> 即時小試身手：標準分解式挑戰（國一題型）
-                        </h3>
-                        <button onclick="initStandardPractice()" class="inline-flex items-center justify-center gap-2 px-4 py-2 bg-purple-100 hover:bg-purple-200 text-purple-700 font-bold rounded-xl text-base transition-all active:scale-95 shadow-sm cursor-pointer">
-                            <i class="fa-solid fa-rotate"></i> 換一組題目試試
-                        </button>
-                    </div>
-
-                    <div id="standard-practice-container" class="space-y-6"></div>
-                </div>
-
-                <div class="pt-2 text-center">
-                    <button onclick="switchTab('tab-quiz')" class="w-full sm:w-auto px-8 py-3.5 bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-bold text-lg md:text-xl rounded-2xl shadow-md hover:shadow-lg hover:scale-105 active:scale-95 transition-all inline-flex items-center justify-center gap-3 cursor-pointer">
-                        <span>五大技能全部解鎖！開始闖關測驗</span>
-                        <i class="fa-solid fa-trophy"></i>
-                    </button>
-                </div>
-            </div>
-        </section>
-
-		<!-- ================= MODULE 3: 闖關挑戰（年級／主題／任務制） ================= -->
-		<section id="tab-quiz" class="tab-content hidden space-y-6">
-		  <div class="bg-gradient-to-r from-amber-500 via-orange-500 to-red-500 rounded-3xl p-6 md:p-8 text-white shadow-xl relative overflow-hidden">
-		    <div class="relative z-10 space-y-2">
-		      <span class="inline-block px-4 py-1.5 text-lg bg-white/20 rounded-full font-bold backdrop-blur-md">數學練功房</span>
-		      <h2 class="text-3xl md:text-4xl font-extrabold tracking-wide">因數與倍數｜闖關挑戰</h2>
-		      <p class="text-amber-50 text-lg md:text-xl font-medium leading-relaxed">依年級選擇學習主題，再挑戰基礎關卡或熟練關卡。完成後仍可重複練習。</p>
-		    </div>
-		    <i class="fa-solid fa-gamepad absolute -right-6 -bottom-6 text-9xl text-white/10 transform -rotate-12 pointer-events-none"></i>
-		  </div>
-
-		  <div id="challengeHome" class="space-y-6">
-		    <div class="bg-white rounded-3xl p-6 md:p-7 border border-slate-200 shadow-sm space-y-4">
-		      <h3 class="text-2xl font-black text-slate-800 flex items-center gap-2">
-		        <span class="w-8 h-8 rounded-xl bg-indigo-600 text-white text-base font-black flex items-center justify-center">1</span>
+</div>
+<div class="space-y-5" id="standard-factor-demo-area"></div>
+</div><div class="pt-2 text-center"><button class="w-full sm:w-auto px-8 py-3.5 bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-bold text-lg rounded-2xl shadow-md inline-flex items-center justify-center gap-3" onclick="switchTab('tab-quiz')"><span>完成國一技能！前往闖關挑戰</span><i class="fa-solid fa-trophy"></i></button></div></div></section>
+<!-- ================= MODULE 3: 闖關挑戰（年級／主題／任務制） ================= -->
+<section class="tab-content hidden space-y-6" id="tab-quiz">
+<div class="bg-gradient-to-r from-amber-500 via-orange-500 to-red-500 rounded-3xl p-6 md:p-8 text-white shadow-xl relative overflow-hidden">
+<div class="relative z-10 space-y-2">
+<span class="inline-block px-4 py-1.5 text-lg bg-white/20 rounded-full font-bold backdrop-blur-md">數學練功房</span>
+<h2 class="text-3xl md:text-4xl font-extrabold tracking-wide">因數與倍數｜闖關挑戰</h2>
+<p class="text-amber-50 text-lg md:text-xl font-medium leading-relaxed">依年級選擇學習主題，再挑戰基礎關卡或熟練關卡。完成後仍可重複練習。</p>
+</div>
+<i class="fa-solid fa-gamepad absolute -right-6 -bottom-6 text-9xl text-white/10 transform -rotate-12 pointer-events-none"></i>
+</div>
+<div class="space-y-6" id="challengeHome">
+<div class="bg-white rounded-3xl p-6 md:p-7 border border-slate-200 shadow-sm space-y-4">
+<h3 class="text-2xl font-black text-slate-800 flex items-center gap-2">
+<span class="w-8 h-8 rounded-xl bg-indigo-600 text-white text-base font-black flex items-center justify-center">1</span>
 		        選擇年級
 		      </h3>
-		      <div id="challengeGradeCards" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
-		    </div>
-
-		    <div id="challengeTopicPanel" class="hidden bg-white rounded-3xl p-6 md:p-7 border border-slate-200 shadow-sm space-y-4">
-		      <div class="flex items-center justify-between gap-3">
-		        <h3 class="text-2xl font-black text-slate-800 flex items-center gap-2">
-		          <span class="w-8 h-8 rounded-xl bg-indigo-600 text-white text-base font-black flex items-center justify-center">2</span>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="challengeGradeCards"></div>
+</div>
+<div class="hidden bg-white rounded-3xl p-6 md:p-7 border border-slate-200 shadow-sm space-y-4" id="challengeTopicPanel">
+<div class="flex items-center justify-between gap-3">
+<h3 class="text-2xl font-black text-slate-800 flex items-center gap-2">
+<span class="w-8 h-8 rounded-xl bg-indigo-600 text-white text-base font-black flex items-center justify-center">2</span>
 		          選擇主題
 		        </h3>
-		        <button type="button" onclick="challengeBackToGrades()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition-all cursor-pointer">
+<button class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition-all cursor-pointer" onclick="challengeBackToGrades()" type="button">
 		          更換年級
 		        </button>
-		      </div>
-		      <div id="challengeTopicCards" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
-		    </div>
-
-		    <div id="challengeDifficultyPanel" class="hidden bg-white rounded-3xl p-6 md:p-7 border border-slate-200 shadow-sm space-y-4">
-		      <div class="flex items-center justify-between gap-3">
-		        <h3 class="text-2xl font-black text-slate-800 flex items-center gap-2">
-		          <span class="w-8 h-8 rounded-xl bg-indigo-600 text-white text-base font-black flex items-center justify-center">3</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="challengeTopicCards"></div>
+</div>
+<div class="hidden bg-white rounded-3xl p-6 md:p-7 border border-slate-200 shadow-sm space-y-4" id="challengeDifficultyPanel">
+<div class="flex items-center justify-between gap-3">
+<h3 class="text-2xl font-black text-slate-800 flex items-center gap-2">
+<span class="w-8 h-8 rounded-xl bg-indigo-600 text-white text-base font-black flex items-center justify-center">3</span>
 		          選擇難度
 		        </h3>
-		        <button type="button" onclick="challengeBackToTopics()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition-all cursor-pointer">
+<button class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition-all cursor-pointer" onclick="challengeBackToTopics()" type="button">
 		          返回主題
 		        </button>
-		      </div>
-		      <div id="challengeDifficultyCards" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
-		    </div>
-
-		    <div id="challengeMissionPanel" class="hidden bg-white rounded-3xl p-6 md:p-7 border border-slate-200 shadow-sm space-y-4">
-		      <div class="flex items-center justify-between gap-3">
-		        <h3 class="text-2xl font-black text-slate-800 flex items-center gap-2">
-		          <span class="w-8 h-8 rounded-xl bg-indigo-600 text-white text-base font-black flex items-center justify-center">4</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="challengeDifficultyCards"></div>
+</div>
+<div class="hidden bg-white rounded-3xl p-6 md:p-7 border border-slate-200 shadow-sm space-y-4" id="challengeMissionPanel">
+<div class="flex items-center justify-between gap-3">
+<h3 class="text-2xl font-black text-slate-800 flex items-center gap-2">
+<span class="w-8 h-8 rounded-xl bg-indigo-600 text-white text-base font-black flex items-center justify-center">4</span>
 		          選擇任務
 		        </h3>
-		        <button type="button" onclick="challengeBackToDifficulty()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition-all cursor-pointer">
+<button class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition-all cursor-pointer" onclick="challengeBackToDifficulty()" type="button">
 		          返回難度
 		        </button>
-		      </div>
-		      <p id="challengeMissionIntro" class="text-base font-semibold text-slate-600 bg-slate-50 px-4 py-3 rounded-2xl border border-slate-200/80"></p>
-		      <div id="challengeMissionCards" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
-		    </div>
-		  </div>
-
-		  <div id="challengePlayArea" class="hidden bg-white rounded-3xl p-6 md:p-8 shadow-sm border-2 border-indigo-200 space-y-6">
-		    <div class="flex flex-wrap justify-between items-center gap-3 border-b border-slate-100 pb-4">
-		      <div>
-		        <div id="challengeBreadcrumb" class="text-sm font-bold text-indigo-600"></div>
-		        <h3 id="challengePlayTitle" class="text-2xl font-black text-slate-800 mt-1"></h3>
-		      </div>
-		      <button type="button" onclick="challengeExitToMissions()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition-all cursor-pointer flex items-center gap-1.5">
-		        <i class="fa-solid fa-arrow-left"></i> 回選擇任務
+</div>
+<p class="text-base font-semibold text-slate-600 bg-slate-50 px-4 py-3 rounded-2xl border border-slate-200/80" id="challengeMissionIntro"></p>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="challengeMissionCards"></div>
+</div>
+</div>
+<div class="hidden bg-white rounded-3xl p-6 md:p-8 shadow-sm border-2 border-indigo-200 space-y-6" id="challengePlayArea">
+<div class="flex flex-wrap justify-between items-center gap-3 border-b border-slate-100 pb-4">
+<div>
+<div class="text-sm font-bold text-indigo-600" id="challengeBreadcrumb"></div>
+<h3 class="text-2xl font-black text-slate-800 mt-1" id="challengePlayTitle"></h3>
+</div>
+<button class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition-all cursor-pointer flex items-center gap-1.5" onclick="challengeExitToMissions()" type="button">
+<i class="fa-solid fa-arrow-left"></i> 回選擇任務
 		      </button>
-		    </div>
-
-		    <div class="flex flex-wrap items-center justify-between gap-3">
-		      <div class="flex flex-wrap gap-2 text-sm font-bold">
-		        <span id="challengeQuestionCount" class="px-3.5 py-1.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">已答對 0／3 題</span>
-		        <span id="challengeRoundScore" class="px-3.5 py-1.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">本回合答對 0 題</span>
-		      </div>
-		      <button type="button" id="challengeHintBtn" onclick="challengeShowNextHint()" class="px-4 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 font-bold text-sm transition-all cursor-pointer flex items-center gap-1.5">
-		        <i class="fa-solid fa-lightbulb text-amber-500"></i>
-		        <span id="challengeHintBtnText">需要提示嗎？（1／2）</span>
-		      </button>
-		    </div>
-
-		    <div id="challengeHints" class="hidden rounded-2xl border border-amber-200 bg-amber-50/90 px-4 py-3 text-base font-semibold text-amber-950"></div>
-
-		    <div id="challengeQuestion" class="text-xl md:text-2xl font-bold text-slate-800 bg-slate-50 p-6 rounded-2xl border border-slate-200 min-h-[100px] leading-relaxed"></div>
-
-		    <div id="challengeOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
-
-		    <div id="challengeFeedback" class="hidden p-5 rounded-2xl border-2 space-y-2"></div>
-
-		    <div id="challengeAction">
-		      <button type="button" onclick="challengeSubmitAnswer()" class="w-full py-4 bg-gradient-to-r from-indigo-600 to-purple-600 hover:opacity-95 text-white font-extrabold rounded-2xl shadow-md text-lg transition-all cursor-pointer">
+</div>
+<div class="flex flex-wrap items-center justify-between gap-3">
+<div class="flex flex-wrap gap-2 text-sm font-bold">
+<span class="px-3.5 py-1.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200" id="challengeQuestionCount">已答對 0／3 題</span>
+<span class="px-3.5 py-1.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200" id="challengeRoundScore">本回合答對 0 題</span>
+</div>
+<button class="px-4 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 font-bold text-sm transition-all cursor-pointer flex items-center gap-1.5" id="challengeHintBtn" onclick="challengeShowNextHint()" type="button">
+<i class="fa-solid fa-lightbulb text-amber-500"></i>
+<span id="challengeHintBtnText">需要提示嗎？（1／2）</span>
+</button>
+</div>
+<div class="hidden rounded-2xl border border-amber-200 bg-amber-50/90 px-4 py-3 text-base font-semibold text-amber-950" id="challengeHints"></div>
+<div class="text-xl md:text-2xl font-bold text-slate-800 bg-slate-50 p-6 rounded-2xl border border-slate-200 min-h-[100px] leading-relaxed" id="challengeQuestion"></div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5" id="challengeOptions"></div>
+<div class="hidden p-5 rounded-2xl border-2 space-y-2" id="challengeFeedback"></div>
+<div id="challengeAction">
+<button class="w-full py-4 bg-gradient-to-r from-indigo-600 to-purple-600 hover:opacity-95 text-white font-extrabold rounded-2xl shadow-md text-lg transition-all cursor-pointer" onclick="challengeSubmitAnswer()" type="button">
 		        確認答案
 		      </button>
-		    </div>
-		  </div>
-		</section>
-
-		<!-- ================= MODULE 4: 英雄榜 ================= -->
-		<section id="tab-dashboard" class="tab-content hidden space-y-6">
-			<div class="bg-gradient-to-r from-yellow-500 via-amber-500 to-orange-500 rounded-3xl p-6 md:p-8 text-white shadow-xl relative overflow-hidden">
-				<div class="relative z-10 space-y-2 flex flex-col md:flex-row md:items-center justify-between gap-4">
-					<div>
-						<span class="inline-block px-4 py-1.5 bg-white/20 rounded-full text-lg font-bold backdrop-blur-md mb-2">英雄殿堂</span>
-						<h2 class="text-3xl md:text-4xl font-black">玩家戰績與榮譽勳章</h2>
-						<p class="text-amber-50 text-lg md:text-xl mt-2 leading-relaxed opacity-95 font-medium">
+</div>
+</div>
+</section>
+<!-- ================= MODULE 4: 英雄榜 ================= -->
+<section class="tab-content hidden space-y-6" id="tab-dashboard">
+<div class="bg-gradient-to-r from-yellow-500 via-amber-500 to-orange-500 rounded-3xl p-6 md:p-8 text-white shadow-xl relative overflow-hidden">
+<div class="relative z-10 space-y-2 flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<span class="inline-block px-4 py-1.5 bg-white/20 rounded-full text-lg font-bold backdrop-blur-md mb-2">英雄殿堂</span>
+<h2 class="text-3xl md:text-4xl font-black">玩家戰績與榮譽勳章</h2>
+<p class="text-amber-50 text-lg md:text-xl mt-2 leading-relaxed opacity-95 font-medium">
 							檢視你的冒險戰績、累積經驗值與積分，解鎖屬於你的專屬玩家榮譽勳章！
 						</p>
-					</div>
-					<div>
-						<button type="button" onclick="resetGameState()" class="px-4 py-2 bg-rose-600/80 hover:bg-rose-700 text-white rounded-xl font-bold text-sm shadow transition-all active:scale-95 cursor-pointer flex items-center gap-2">
-							<i class="fa-solid fa-rotate-left"></i> 重新開始冒險（重置數據）
+</div>
+<div>
+<button class="px-4 py-2 bg-rose-600/80 hover:bg-rose-700 text-white rounded-xl font-bold text-sm shadow transition-all active:scale-95 cursor-pointer flex items-center gap-2" onclick="resetGameState()" type="button">
+<i class="fa-solid fa-rotate-left"></i> 重新開始冒險（重置數據）
 						</button>
-					</div>
-				</div>
-				<i class="fa-solid fa-trophy absolute -right-6 -bottom-6 text-9xl text-white/10 transform rotate-12 pointer-events-none"></i>
-			</div>
-
-			<div class="bg-white p-6 md:p-7 rounded-3xl border border-slate-200 shadow-sm flex flex-col md:flex-row items-center gap-6">
-				<div id="playerLevelBadge" class="w-22 h-22 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 text-white flex items-center justify-center font-black text-3xl shadow-lg shrink-0 px-4 py-3">
+</div>
+</div>
+<i class="fa-solid fa-trophy absolute -right-6 -bottom-6 text-9xl text-white/10 transform rotate-12 pointer-events-none"></i>
+</div>
+<div class="bg-white p-6 md:p-7 rounded-3xl border border-slate-200 shadow-sm flex flex-col md:flex-row items-center gap-6">
+<div class="w-22 h-22 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 text-white flex items-center justify-center font-black text-3xl shadow-lg shrink-0 px-4 py-3" id="playerLevelBadge">
 					LV1
 				</div>
-				<div class="flex-1 w-full space-y-3">
-					<div class="flex justify-between items-center">
-						<div>
-							<h3 id="playerTitleName" class="text-2xl font-black text-slate-800">數字冒險家</h3>
-							<p class="text-sm font-bold text-slate-600 mt-1">繼續答對題目來提升等級吧！</p>
-						</div>
-						<span id="playerExpText" class="text-base font-black text-indigo-700 bg-indigo-100 px-4 py-1.5 rounded-full">0 / 100 EXP</span>
-					</div>
-					<div class="w-full bg-slate-100 h-4 rounded-full overflow-hidden shadow-inner border border-slate-200">
-						<div id="playerExpBar" class="bg-gradient-to-r from-indigo-500 to-purple-500 h-full w-0 transition-all duration-500 rounded-full"></div>
-					</div>
-				</div>
-			</div>
-
-			<div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-				<div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm flex items-center gap-4">
-					<div class="w-14 h-14 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-2xl shrink-0">
-						<i class="fa-solid fa-circle-check"></i>
-					</div>
-					<div>
-						<div class="text-sm font-bold text-slate-600">總答對題數</div>
-						<div id="statTotalCorrect" class="text-3xl md:text-4xl font-black text-slate-800 mt-0.5">0</div>
-					</div>
-				</div>
-
-				<div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm flex items-center gap-4">
-					<div class="w-14 h-14 rounded-2xl bg-orange-50 text-orange-500 flex items-center justify-center text-2xl shrink-0">
-						<i class="fa-solid fa-fire-flame-curved"></i>
-					</div>
-					<div>
-						<div class="text-sm font-bold text-slate-600">最高連擊數</div>
-						<div id="statMaxCombo" class="text-3xl md:text-4xl font-black text-orange-500 mt-0.5">0</div>
-					</div>
-				</div>
-
-				<div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm flex items-center gap-4">
-					<div class="w-14 h-14 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center text-2xl shrink-0">
-						<i class="fa-solid fa-crown"></i>
-					</div>
-					<div>
-						<div class="text-sm font-bold text-slate-600">目前玩家等級</div>
-						<div id="statPlayerLevel" class="text-3xl md:text-4xl font-black text-purple-600 mt-0.5">LV1</div>
-					</div>
-				</div>
-
-				<div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm flex items-center gap-4">
-					<div class="w-14 h-14 rounded-2xl bg-amber-50 text-amber-500 flex items-center justify-center text-2xl shrink-0">
-						<i class="fa-solid fa-award"></i>
-					</div>
-					<div>
-						<div class="text-sm font-bold text-slate-600">解鎖勳章</div>
-						<div id="statBadgesCount" class="text-3xl md:text-4xl font-black text-amber-500 mt-0.5">0 / 6</div>
-					</div>
-				</div>
-			</div>
-
-			<div class="bg-white p-6 md:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
-				<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
-					<div>
-						<h3 class="text-2xl font-black text-slate-800 flex items-center gap-2">
-							<i class="fa-solid fa-shoe-prints text-indigo-600 text-2xl"></i> 回家闖關練習足跡
+<div class="flex-1 w-full space-y-3">
+<div class="flex justify-between items-center">
+<div>
+<h3 class="text-2xl font-black text-slate-800" id="playerTitleName">數字冒險家</h3>
+<p class="text-sm font-bold text-slate-600 mt-1">繼續答對題目來提升等級吧！</p>
+</div>
+<span class="text-base font-black text-indigo-700 bg-indigo-100 px-4 py-1.5 rounded-full" id="playerExpText">0 / 100 EXP</span>
+</div>
+<div class="w-full bg-slate-100 h-4 rounded-full overflow-hidden shadow-inner border border-slate-200">
+<div class="bg-gradient-to-r from-indigo-500 to-purple-500 h-full w-0 transition-all duration-500 rounded-full" id="playerExpBar"></div>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+<div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm flex items-center gap-4">
+<div class="w-14 h-14 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-2xl shrink-0">
+<i class="fa-solid fa-circle-check"></i>
+</div>
+<div>
+<div class="text-sm font-bold text-slate-600">總答對題數</div>
+<div class="text-3xl md:text-4xl font-black text-slate-800 mt-0.5" id="statTotalCorrect">0</div>
+</div>
+</div>
+<div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm flex items-center gap-4">
+<div class="w-14 h-14 rounded-2xl bg-orange-50 text-orange-500 flex items-center justify-center text-2xl shrink-0">
+<i class="fa-solid fa-fire-flame-curved"></i>
+</div>
+<div>
+<div class="text-sm font-bold text-slate-600">最高連擊數</div>
+<div class="text-3xl md:text-4xl font-black text-orange-500 mt-0.5" id="statMaxCombo">0</div>
+</div>
+</div>
+<div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm flex items-center gap-4">
+<div class="w-14 h-14 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center text-2xl shrink-0">
+<i class="fa-solid fa-crown"></i>
+</div>
+<div>
+<div class="text-sm font-bold text-slate-600">目前玩家等級</div>
+<div class="text-3xl md:text-4xl font-black text-purple-600 mt-0.5" id="statPlayerLevel">LV1</div>
+</div>
+</div>
+<div class="bg-white p-5 rounded-3xl border border-slate-200 shadow-sm flex items-center gap-4">
+<div class="w-14 h-14 rounded-2xl bg-amber-50 text-amber-500 flex items-center justify-center text-2xl shrink-0">
+<i class="fa-solid fa-award"></i>
+</div>
+<div>
+<div class="text-sm font-bold text-slate-600">解鎖勳章</div>
+<div class="text-3xl md:text-4xl font-black text-amber-500 mt-0.5" id="statBadgesCount">0 / 6</div>
+</div>
+</div>
+</div>
+<div class="bg-white p-6 md:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+<div>
+<h3 class="text-2xl font-black text-slate-800 flex items-center gap-2">
+<i class="fa-solid fa-shoe-prints text-indigo-600 text-2xl"></i> 回家闖關練習足跡
 						</h3>
-						<p class="text-sm font-medium text-slate-500 mt-1">有動手練習就是進步！卡住時可以看提示，或回課堂請老師帶你一起看。</p>
-					</div>
-					<button type="button" id="toggleTeacherViewBtn" onclick="toggleTeacherChallengeView()" aria-expanded="false"
-						class="self-start sm:self-auto inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-200 text-slate-600 hover:text-indigo-700 text-xs font-bold transition-all cursor-pointer">
-						<i class="fa-solid fa-chalkboard-user"></i>
-						<span id="toggleTeacherViewText">教師檢視：關閉</span>
-					</button>
-				</div>
-
-				<!-- 學生預設檢視：低壓力累積型足跡 -->
-				<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-					<div class="rounded-2xl bg-indigo-50/80 border border-indigo-100 p-4 flex items-center justify-between">
-						<div>
-							<div class="text-xs font-bold text-indigo-700">已完成任務</div>
-							<div id="challengeDashTasks" class="text-3xl font-black text-indigo-900 mt-1">0</div>
-						</div>
-						<div class="w-11 h-11 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-xl">
-							<i class="fa-solid fa-flag-checkered"></i>
-						</div>
-					</div>
-					<div class="rounded-2xl bg-emerald-50/80 border border-emerald-100 p-4 flex items-center justify-between">
-						<div>
-							<div class="text-xs font-bold text-emerald-700">已完成主題</div>
-							<div id="challengeDashTopics" class="text-3xl font-black text-emerald-900 mt-1">0</div>
-						</div>
-						<div class="w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl">
-							<i class="fa-solid fa-book-open-reader"></i>
-						</div>
-					</div>
-					<div class="rounded-2xl bg-amber-50/80 border border-amber-100 p-4 flex items-center justify-between">
-						<div>
-							<div class="text-xs font-bold text-amber-700">累積練習回合</div>
-							<div id="challengeDashRounds" class="text-3xl font-black text-amber-900 mt-1">0</div>
-						</div>
-						<div class="w-11 h-11 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl">
-							<i class="fa-solid fa-rotate"></i>
-						</div>
-					</div>
-				</div>
-
-				<!-- 教師檢視面板：預設隱藏，點擊右上角開關展開完整診斷數據 -->
-				<div id="teacherChallengePanel" class="hidden pt-4 border-t border-dashed border-slate-200 space-y-4">
-					<div class="flex items-center justify-between">
-						<span class="text-xs font-extrabold tracking-wide text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full">
-							<i class="fa-solid fa-clipboard-list mr-1"></i> 教師課堂輔助檢視（完整練習指標）
+<p class="text-sm font-medium text-slate-500 mt-1">有動手練習就是進步！卡住時可以看提示，或回課堂請老師帶你一起看。</p>
+</div>
+<button aria-expanded="false" class="self-start sm:self-auto inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-200 text-slate-600 hover:text-indigo-700 text-xs font-bold transition-all cursor-pointer" id="toggleTeacherViewBtn" onclick="toggleTeacherChallengeView()" type="button">
+<i class="fa-solid fa-chalkboard-user"></i>
+<span id="toggleTeacherViewText">教師檢視：關閉</span>
+</button>
+</div>
+<!-- 學生預設檢視：低壓力累積型足跡 -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+<div class="rounded-2xl bg-indigo-50/80 border border-indigo-100 p-4 flex items-center justify-between">
+<div>
+<div class="text-xs font-bold text-indigo-700">已完成任務</div>
+<div class="text-3xl font-black text-indigo-900 mt-1" id="challengeDashTasks">0</div>
+</div>
+<div class="w-11 h-11 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-xl">
+<i class="fa-solid fa-flag-checkered"></i>
+</div>
+</div>
+<div class="rounded-2xl bg-emerald-50/80 border border-emerald-100 p-4 flex items-center justify-between">
+<div>
+<div class="text-xs font-bold text-emerald-700">已完成主題</div>
+<div class="text-3xl font-black text-emerald-900 mt-1" id="challengeDashTopics">0</div>
+</div>
+<div class="w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl">
+<i class="fa-solid fa-book-open-reader"></i>
+</div>
+</div>
+<div class="rounded-2xl bg-amber-50/80 border border-amber-100 p-4 flex items-center justify-between">
+<div>
+<div class="text-xs font-bold text-amber-700">累積練習回合</div>
+<div class="text-3xl font-black text-amber-900 mt-1" id="challengeDashRounds">0</div>
+</div>
+<div class="w-11 h-11 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl">
+<i class="fa-solid fa-rotate"></i>
+</div>
+</div>
+</div>
+<!-- 教師檢視面板：預設隱藏，點擊右上角開關展開完整診斷數據 -->
+<div class="hidden pt-4 border-t border-dashed border-slate-200 space-y-4" id="teacherChallengePanel">
+<div class="flex items-center justify-between">
+<span class="text-xs font-extrabold tracking-wide text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full">
+<i class="fa-solid fa-clipboard-list mr-1"></i> 教師課堂輔助檢視（完整練習指標）
 						</span>
-						<span class="text-xs text-slate-400">供老師觀察回家練習與卡關點</span>
-					</div>
-
-					<div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-						<div class="rounded-2xl bg-purple-50/80 border border-purple-100 p-4">
-							<div class="text-xs font-bold text-purple-700">闖關答對率</div>
-							<div id="challengeDashAccuracy" class="text-2xl font-black text-purple-900 mt-1">0%</div>
-						</div>
-						<div class="rounded-2xl bg-sky-50/80 border border-sky-100 p-4">
-							<div class="text-xs font-bold text-sky-700">首次獨立答對率</div>
-							<div id="challengeDashIndependent" class="text-2xl font-black text-sky-900 mt-1">0%</div>
-						</div>
-						<div class="rounded-2xl bg-violet-50/80 border border-violet-100 p-4">
-							<div class="text-xs font-bold text-violet-700">已精熟難度</div>
-							<div id="challengeDashMastered" class="text-2xl font-black text-violet-900 mt-1">0</div>
-						</div>
-						<div class="rounded-2xl bg-rose-50/80 border border-rose-100 p-4">
-							<div class="text-xs font-bold text-rose-700">提示使用次數</div>
-							<div id="challengeDashHints" class="text-2xl font-black text-rose-900 mt-1">0</div>
-						</div>
-					</div>
-
-					<div id="challengeDashBreakdown" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
-				</div>
-			</div>
-
-			<div class="bg-white p-6 md:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-5">
-				<div class="border-b border-slate-100 pb-4">
-					<h3 class="text-2xl font-black text-slate-800 flex items-center gap-2">
-						<i class="fa-solid fa-box-archive text-indigo-600"></i> 學習紀錄備份與還原
+<span class="text-xs text-slate-400">供老師觀察回家練習與卡關點</span>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+<div class="rounded-2xl bg-purple-50/80 border border-purple-100 p-4">
+<div class="text-xs font-bold text-purple-700">闖關答對率</div>
+<div class="text-2xl font-black text-purple-900 mt-1" id="challengeDashAccuracy">0%</div>
+</div>
+<div class="rounded-2xl bg-sky-50/80 border border-sky-100 p-4">
+<div class="text-xs font-bold text-sky-700">首次獨立答對率</div>
+<div class="text-2xl font-black text-sky-900 mt-1" id="challengeDashIndependent">0%</div>
+</div>
+<div class="rounded-2xl bg-violet-50/80 border border-violet-100 p-4">
+<div class="text-xs font-bold text-violet-700">已精熟難度</div>
+<div class="text-2xl font-black text-violet-900 mt-1" id="challengeDashMastered">0</div>
+</div>
+<div class="rounded-2xl bg-rose-50/80 border border-rose-100 p-4">
+<div class="text-xs font-bold text-rose-700">提示使用次數</div>
+<div class="text-2xl font-black text-rose-900 mt-1" id="challengeDashHints">0</div>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="challengeDashBreakdown"></div>
+</div>
+</div>
+<div class="bg-white p-6 md:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-5">
+<div class="border-b border-slate-100 pb-4">
+<h3 class="text-2xl font-black text-slate-800 flex items-center gap-2">
+<i class="fa-solid fa-box-archive text-indigo-600"></i> 學習紀錄備份與還原
 					</h3>
-					<p class="text-sm text-slate-500 font-medium mt-2 leading-relaxed">
+<p class="text-sm text-slate-500 font-medium mt-2 leading-relaxed">
 						學習紀錄目前保存在這台裝置的瀏覽器中。更換電腦或平板前，請先下載備份檔；在另一台裝置開啟網站後，再匯入備份即可接續練習。
 					</p>
-				</div>
-				<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-					<div class="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-5 space-y-3">
-						<div class="flex items-center gap-2 text-emerald-800 font-black text-lg">
-							<i class="fa-solid fa-download"></i> 下載學習紀錄
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-5 space-y-3">
+<div class="flex items-center gap-2 text-emerald-800 font-black text-lg">
+<i class="fa-solid fa-download"></i> 下載學習紀錄
 						</div>
-						<p class="text-sm text-emerald-900/80 leading-relaxed">將一般戰績、等級、成就勳章、闖關完成狀態及練習統計，打包成一份備份檔。</p>
-						<button type="button" onclick="exportLearningBackup()" class="w-full px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold shadow-sm transition-all cursor-pointer">
-							<i class="fa-solid fa-file-arrow-down mr-1"></i> 下載備份檔
+<p class="text-sm text-emerald-900/80 leading-relaxed">將一般戰績、等級、成就勳章、闖關完成狀態及練習統計，打包成一份備份檔。</p>
+<button class="w-full px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold shadow-sm transition-all cursor-pointer" onclick="exportLearningBackup()" type="button">
+<i class="fa-solid fa-file-arrow-down mr-1"></i> 下載備份檔
 						</button>
-					</div>
-					<div class="rounded-2xl border border-sky-200 bg-sky-50/70 p-5 space-y-3">
-						<div class="flex items-center gap-2 text-sky-800 font-black text-lg">
-							<i class="fa-solid fa-upload"></i> 匯入學習紀錄
+</div>
+<div class="rounded-2xl border border-sky-200 bg-sky-50/70 p-5 space-y-3">
+<div class="flex items-center gap-2 text-sky-800 font-black text-lg">
+<i class="fa-solid fa-upload"></i> 匯入學習紀錄
 						</div>
-						<p class="text-sm text-sky-900/80 leading-relaxed">選擇之前下載的 JSON 備份檔。匯入前會先備份這台裝置目前的紀錄，並確認是否要還原。</p>
-						<input type="file" id="learningBackupFile" accept=".json,application/json" class="hidden" onchange="importLearningBackup(event)">
-						<button type="button" onclick="document.getElementById('learningBackupFile').click()" class="w-full px-4 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold shadow-sm transition-all cursor-pointer">
-							<i class="fa-solid fa-folder-open mr-1"></i> 選擇備份檔並還原
+<p class="text-sm text-sky-900/80 leading-relaxed">選擇之前下載的 JSON 備份檔。匯入前會先備份這台裝置目前的紀錄，並確認是否要還原。</p>
+<input accept=".json,application/json" class="hidden" id="learningBackupFile" onchange="importLearningBackup(event)" type="file"/>
+<button class="w-full px-4 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold shadow-sm transition-all cursor-pointer" onclick="document.getElementById('learningBackupFile').click()" type="button">
+<i class="fa-solid fa-folder-open mr-1"></i> 選擇備份檔並還原
 						</button>
-						<button type="button" id="restoreSafetyBackupBtn" onclick="restoreLearningSafetyBackup()" class="hidden w-full px-4 py-3 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-extrabold border border-amber-300 transition-all cursor-pointer">
-							<i class="fa-solid fa-rotate-left mr-1"></i> 還原匯入前的本機紀錄
+<button class="hidden w-full px-4 py-3 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-extrabold border border-amber-300 transition-all cursor-pointer" id="restoreSafetyBackupBtn" onclick="restoreLearningSafetyBackup()" type="button">
+<i class="fa-solid fa-rotate-left mr-1"></i> 還原匯入前的本機紀錄
 						</button>
-					</div>
-				</div>
-				<div class="rounded-xl bg-amber-50 border border-amber-200 p-4 text-sm text-amber-900 leading-relaxed">
-					<strong><i class="fa-solid fa-circle-info mr-1"></i> 使用提醒：</strong>
+</div>
+</div>
+<div class="rounded-xl bg-amber-50 border border-amber-200 p-4 text-sm text-amber-900 leading-relaxed">
+<strong><i class="fa-solid fa-circle-info mr-1"></i> 使用提醒：</strong>
 					備份檔請妥善保存在自己的資料夾、隨身碟或雲端硬碟。匯入會以備份檔取代目前這台裝置的學習紀錄；若要保留兩邊資料，請先分別下載備份。此功能不會自動同步不同裝置。
 				</div>
-				<p id="learningBackupStatus" class="text-sm font-bold text-slate-500" aria-live="polite">尚未匯出或匯入紀錄。</p>
-			</div>
-
-			<div class="bg-white p-6 md:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
-				<div class="flex items-center justify-between border-b border-slate-100 pb-4">
-					<h3 class="text-2xl font-black text-slate-800 flex items-center gap-2">
-						<i class="fa-solid fa-award text-amber-500 text-3xl"></i> 成就勳章牆
+<p aria-live="polite" class="text-sm font-bold text-slate-500" id="learningBackupStatus">尚未匯出或匯入紀錄。</p>
+</div>
+<div class="bg-white p-6 md:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+<div class="flex items-center justify-between border-b border-slate-100 pb-4">
+<h3 class="text-2xl font-black text-slate-800 flex items-center gap-2">
+<i class="fa-solid fa-award text-amber-500 text-3xl"></i> 成就勳章牆
 					</h3>
-					<span class="text-sm font-bold text-slate-500">達成指定條件自動解鎖</span>
-				</div>
-
-				<div id="badgesContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-					<div id="badge-card-1" class="p-5 rounded-2xl border-2 border-slate-200 bg-slate-50 flex items-center gap-4 transition-all">
-						<div id="badge-icon-box-1" class="w-14 h-14 rounded-2xl bg-slate-200 text-slate-400 flex items-center justify-center text-3xl shrink-0">
-							<i class="fa-solid fa-seedling"></i>
-						</div>
-						<div class="flex-1">
-							<div class="font-black text-lg text-slate-700 flex items-center justify-between">
+<span class="text-sm font-bold text-slate-500">達成指定條件自動解鎖</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="badgesContainer">
+<div class="p-5 rounded-2xl border-2 border-slate-200 bg-slate-50 flex items-center gap-4 transition-all" id="badge-card-1">
+<div class="w-14 h-14 rounded-2xl bg-slate-200 text-slate-400 flex items-center justify-center text-3xl shrink-0" id="badge-icon-box-1">
+<i class="fa-solid fa-seedling"></i>
+</div>
+<div class="flex-1">
+<div class="font-black text-lg text-slate-700 flex items-center justify-between">
 								因數新手
-								<i id="badge-lock-1" class="fa-solid fa-lock text-sm text-slate-400"></i>
-							</div>
-							<div class="text-sm font-semibold text-slate-500 mt-1">答對第 1 道題目即可解鎖</div>
-						</div>
-					</div>
-
-					<div id="badge-card-2" class="p-5 rounded-2xl border-2 border-slate-200 bg-slate-50 flex items-center gap-4 transition-all">
-						<div id="badge-icon-box-2" class="w-14 h-14 rounded-2xl bg-slate-200 text-slate-400 flex items-center justify-center text-3xl shrink-0">
-							<i class="fa-solid fa-fire"></i>
-						</div>
-						<div class="flex-1">
-							<div class="font-black text-lg text-slate-700 flex items-center justify-between">
+								<i class="fa-solid fa-lock text-sm text-slate-400" id="badge-lock-1"></i>
+</div>
+<div class="text-sm font-semibold text-slate-500 mt-1">答對第 1 道題目即可解鎖</div>
+</div>
+</div>
+<div class="p-5 rounded-2xl border-2 border-slate-200 bg-slate-50 flex items-center gap-4 transition-all" id="badge-card-2">
+<div class="w-14 h-14 rounded-2xl bg-slate-200 text-slate-400 flex items-center justify-center text-3xl shrink-0" id="badge-icon-box-2">
+<i class="fa-solid fa-fire"></i>
+</div>
+<div class="flex-1">
+<div class="font-black text-lg text-slate-700 flex items-center justify-between">
 								連擊之星
-								<i id="badge-lock-2" class="fa-solid fa-lock text-sm text-slate-400"></i>
-							</div>
-							<div class="text-sm font-semibold text-slate-500 mt-1">達成 3 連擊以上即可解鎖</div>
-						</div>
-					</div>
-
-					<div id="badge-card-3" class="p-5 rounded-2xl border-2 border-slate-200 bg-slate-50 flex items-center gap-4 transition-all">
-						<div id="badge-icon-box-3" class="w-14 h-14 rounded-2xl bg-slate-200 text-slate-400 flex items-center justify-center text-3xl shrink-0">
-							<i class="fa-solid fa-bolt"></i>
-						</div>
-						<div class="flex-1">
-							<div class="font-black text-lg text-slate-700 flex items-center justify-between">
+								<i class="fa-solid fa-lock text-sm text-slate-400" id="badge-lock-2"></i>
+</div>
+<div class="text-sm font-semibold text-slate-500 mt-1">達成 3 連擊以上即可解鎖</div>
+</div>
+</div>
+<div class="p-5 rounded-2xl border-2 border-slate-200 bg-slate-50 flex items-center gap-4 transition-all" id="badge-card-3">
+<div class="w-14 h-14 rounded-2xl bg-slate-200 text-slate-400 flex items-center justify-center text-3xl shrink-0" id="badge-icon-box-3">
+<i class="fa-solid fa-bolt"></i>
+</div>
+<div class="flex-1">
+<div class="font-black text-lg text-slate-700 flex items-center justify-between">
 								短除法大師
-								<i id="badge-lock-3" class="fa-solid fa-lock text-sm text-slate-400"></i>
-							</div>
-							<div class="text-sm font-semibold text-slate-500 mt-1">在關卡 2 或 3 答對 5 題</div>
-						</div>
-					</div>
-
-					<div id="badge-card-4" class="p-5 rounded-2xl border-2 border-slate-200 bg-slate-50 flex items-center gap-4 transition-all">
-						<div id="badge-icon-box-4" class="w-14 h-14 rounded-2xl bg-slate-200 text-slate-400 flex items-center justify-center text-3xl shrink-0">
-							<i class="fa-solid fa-graduation-cap"></i>
-						</div>
-						<div class="flex-1">
-							<div class="font-black text-lg text-slate-700 flex items-center justify-between">
+								<i class="fa-solid fa-lock text-sm text-slate-400" id="badge-lock-3"></i>
+</div>
+<div class="text-sm font-semibold text-slate-500 mt-1">在關卡 2 或 3 答對 5 題</div>
+</div>
+</div>
+<div class="p-5 rounded-2xl border-2 border-slate-200 bg-slate-50 flex items-center gap-4 transition-all" id="badge-card-4">
+<div class="w-14 h-14 rounded-2xl bg-slate-200 text-slate-400 flex items-center justify-center text-3xl shrink-0" id="badge-icon-box-4">
+<i class="fa-solid fa-graduation-cap"></i>
+</div>
+<div class="flex-1">
+<div class="font-black text-lg text-slate-700 flex items-center justify-between">
 								進階冒險家
-								<i id="badge-lock-4" class="fa-solid fa-lock text-sm text-slate-400"></i>
-							</div>
-							<div class="text-sm font-semibold text-slate-500 mt-1">等級達到 LV5 以上</div>
-						</div>
-					</div>
-
-					<div id="badge-card-5" class="p-5 rounded-2xl border-2 border-slate-200 bg-slate-50 flex items-center gap-4 transition-all">
-						<div id="badge-icon-box-5" class="w-14 h-14 rounded-2xl bg-slate-200 text-slate-400 flex items-center justify-center text-3xl shrink-0">
-							<i class="fa-solid fa-gem"></i>
-						</div>
-						<div class="flex-1">
-							<div class="font-black text-lg text-slate-700 flex items-center justify-between">
+								<i class="fa-solid fa-lock text-sm text-slate-400" id="badge-lock-4"></i>
+</div>
+<div class="text-sm font-semibold text-slate-500 mt-1">等級達到 LV5 以上</div>
+</div>
+</div>
+<div class="p-5 rounded-2xl border-2 border-slate-200 bg-slate-50 flex items-center gap-4 transition-all" id="badge-card-5">
+<div class="w-14 h-14 rounded-2xl bg-slate-200 text-slate-400 flex items-center justify-center text-3xl shrink-0" id="badge-icon-box-5">
+<i class="fa-solid fa-gem"></i>
+</div>
+<div class="flex-1">
+<div class="font-black text-lg text-slate-700 flex items-center justify-between">
 								無失誤王者
-								<i id="badge-lock-5" class="fa-solid fa-lock text-sm text-slate-400"></i>
-							</div>
-							<div class="text-sm font-semibold text-slate-500 mt-1">達成 8 連擊霸業</div>
-						</div>
-					</div>
-
-					<div id="badge-card-6" class="p-5 rounded-2xl border-2 border-slate-200 bg-slate-50 flex items-center gap-4 transition-all">
-						<div id="badge-icon-box-6" class="w-14 h-14 rounded-2xl bg-slate-200 text-slate-400 flex items-center justify-center text-3xl shrink-0">
-							<i class="fa-solid fa-crown"></i>
-						</div>
-						<div class="flex-1">
-							<div class="font-black text-lg text-slate-700 flex items-center justify-between">
+								<i class="fa-solid fa-lock text-sm text-slate-400" id="badge-lock-5"></i>
+</div>
+<div class="text-sm font-semibold text-slate-500 mt-1">達成 8 連擊霸業</div>
+</div>
+</div>
+<div class="p-5 rounded-2xl border-2 border-slate-200 bg-slate-50 flex items-center gap-4 transition-all" id="badge-card-6">
+<div class="w-14 h-14 rounded-2xl bg-slate-200 text-slate-400 flex items-center justify-center text-3xl shrink-0" id="badge-icon-box-6">
+<i class="fa-solid fa-crown"></i>
+</div>
+<div class="flex-1">
+<div class="font-black text-lg text-slate-700 flex items-center justify-between">
 								至尊掌門人
-								<i id="badge-lock-6" class="fa-solid fa-lock text-sm text-slate-400"></i>
-							</div>
-							<div class="text-sm font-semibold text-slate-500 mt-1">達成 LV10 頂峰榮譽</div>
-						</div>
-					</div>
-				</div>
-			</div>
-		</section>
-
-    </main>
-
-    <!-- Fullscreen Celebration Modal for Level Up -->
-    <div id="levelUpModal" class="fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-md flex items-center justify-center p-4 hidden">
-        <div class="bg-white rounded-3xl p-8 max-w-sm w-full text-center space-y-6 shadow-2xl transform transition-all border-4 border-amber-300 animate-bounce-short">
-            <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-tr from-amber-400 to-yellow-300 text-white flex items-center justify-center text-4xl shadow-lg shadow-amber-300/50">
-                <i class="fa-solid fa-ranking-star"></i>
-            </div>
-            <div>
-                <span class="text-xs font-bold text-amber-600 uppercase tracking-widest">LEVEL UP! 升級慶賀</span>
-                <h3 id="modalLevelTitle" class="text-2xl font-black text-slate-800 mt-1">恭喜晉升 LV2 因數獵人！</h3>
-                <p class="text-sm text-slate-500 mt-2">你對因數與倍數的概念越來越熟練囉！繼續保持！🎉</p>
-            </div>
-            <button onclick="closeLevelUpModal()" class="w-full py-3.5 bg-gradient-to-r from-amber-500 to-orange-500 text-white font-extrabold rounded-2xl shadow-md hover:opacity-90 text-base cursor-pointer">
+								<i class="fa-solid fa-lock text-sm text-slate-400" id="badge-lock-6"></i>
+</div>
+<div class="text-sm font-semibold text-slate-500 mt-1">達成 LV10 頂峰榮譽</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Fullscreen Celebration Modal for Level Up -->
+<div class="fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-md flex items-center justify-center p-4 hidden" id="levelUpModal">
+<div class="bg-white rounded-3xl p-8 max-w-sm w-full text-center space-y-6 shadow-2xl transform transition-all border-4 border-amber-300 animate-bounce-short">
+<div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-tr from-amber-400 to-yellow-300 text-white flex items-center justify-center text-4xl shadow-lg shadow-amber-300/50">
+<i class="fa-solid fa-ranking-star"></i>
+</div>
+<div>
+<span class="text-xs font-bold text-amber-600 uppercase tracking-widest">LEVEL UP! 升級慶賀</span>
+<h3 class="text-2xl font-black text-slate-800 mt-1" id="modalLevelTitle">恭喜晉升 LV2 因數獵人！</h3>
+<p class="text-sm text-slate-500 mt-2">你對因數與倍數的概念越來越熟練囉！繼續保持！🎉</p>
+</div>
+<button class="w-full py-3.5 bg-gradient-to-r from-amber-500 to-orange-500 text-white font-extrabold rounded-2xl shadow-md hover:opacity-90 text-base cursor-pointer" onclick="closeLevelUpModal()">
                 領取獎勵並繼續
             </button>
-        </div>
-    </div>
-
-    <!-- JavaScript Application Logic -->
-    <script>
+</div>
+</div>
+<!-- JavaScript Application Logic -->
+<script>
         const defaultGameState = {
             score: 0,
             combo: 0,
@@ -2879,6 +2771,13 @@ function checkSkill4Rules(){
                 currentStdDemoIdx = 0;
                 changeStandardFactorDemo();
                 initStandardPractice();
+            } else if (subTabId === 'g7-sub-2') {
+                currentStdDemoIdx = 0;
+                initStandardPractice();
+            } else if (subTabId === 'g7-sub-3') {
+                currentStdDemoIdx = 0;
+                changeStandardFactorDemo();
+                renderJuniorTripleDemo();
             }
 
             triggerMathJax(targetSubTab);
@@ -4124,11 +4023,11 @@ let isLabFormulasRevealed = false;
             area.innerHTML = `
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div class="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-200 flex items-center justify-between">
-                        <span class="font-extrabold text-indigo-950">甲數標準分解式：</span>
+                        <span class="font-extrabold text-indigo-950">A 的標準分解式：</span>
                         <span class="text-xl font-black text-indigo-800">$${demo.aExpr}$</span>
                     </div>
                     <div class="p-4 rounded-2xl bg-purple-50/70 border border-purple-200 flex items-center justify-between">
-                        <span class="font-extrabold text-purple-950">乙數標準分解式：</span>
+                        <span class="font-extrabold text-purple-950">B 的標準分解式：</span>
                         <span class="text-xl font-black text-purple-800">$${demo.bExpr}$</span>
                     </div>
                 </div>
@@ -4138,8 +4037,8 @@ let isLabFormulasRevealed = false;
                         <thead>
                             <tr class="bg-slate-100 text-slate-700 text-sm font-black border-b border-slate-200">
                                 <th class="p-3 text-center">質因數底數</th>
-                                <th class="p-3 text-center">甲數次方</th>
-                                <th class="p-3 text-center">乙數次方</th>
+                                <th class="p-3 text-center">A 的次方</th>
+                                <th class="p-3 text-center">B 的次方</th>
                                 <th class="p-3 text-center bg-indigo-100 text-indigo-950">最大公因數<br><span class="text-xs font-bold">(共同底數・取小次方)</span></th>
                                 <th class="p-3 text-center bg-teal-100 text-teal-950">最小公倍數<br><span class="text-xs font-bold">(所有底數・取大次方)</span></th>
                             </tr>
@@ -6452,6 +6351,47 @@ window.addEventListener('DOMContentLoaded', () => {
   challengeRenderHome();
   challengeRenderDashboard();
 });
+</script>
+
+<script>
+function toggleJuniorSkills(){
+ const list=document.getElementById('junior-skills-list'); const btn=document.getElementById('junior-skills-toggle'); const icon=document.getElementById('junior-skills-chevron');
+ if(!list||!btn)return; const opening=list.classList.contains('hidden'); list.classList.toggle('hidden',!opening); btn.setAttribute('aria-expanded',String(opening)); if(icon)icon.className=opening?'fa-solid fa-chevron-up text-violet-700':'fa-solid fa-chevron-down text-violet-700';
+}
+const JUNIOR_TRIPLE_SETS=[[12,18,30],[24,36,60],[18,30,42],[20,30,50],[24,40,56]];
+function primePowerMap(n){const m={};let x=n;for(let d=2;d<=x;d++){while(x%d===0){m[d]=(m[d]||0)+1;x/=d;}}return m;}
+function renderJuniorTripleDemo(){
+ const box=document.getElementById('junior-triple-demo');if(!box)return;
+ const [a,b,c]=JUNIOR_TRIPLE_SETS[Math.floor(Math.random()*JUNIOR_TRIPLE_SETS.length)];
+ const original=[a,b,c];
+ const primePowerMap=n=>{const m={};let x=n;for(let d=2;d<=x;d++){while(x%d===0){m[d]=(m[d]||0)+1;x/=d;}}return m;};
+ // 最大公因數短除法：每一步的質因數必須同時整除三個數。
+ let gcdVals=[a,b,c], gcdRows=[];
+ for(let d=2;d<=Math.max(...gcdVals);d++){
+   while(gcdVals.every(v=>v%d===0)){
+     const before=[...gcdVals];gcdVals=gcdVals.map(v=>v/d);gcdRows.push({d,before,after:[...gcdVals]});
+   }
+ }
+ // 最小公倍數短除法：每一步只要能整除其中至少一個數即可繼續。
+ let lcmVals=[a,b,c], lcmRows=[];
+ for(let d=2;d<=Math.max(...lcmVals);d++){
+   while(lcmVals.some(v=>v%d===0)){
+     const before=[...lcmVals];lcmVals=lcmVals.map(v=>v%d===0?v/d:v);lcmRows.push({d,before,after:[...lcmVals]});
+   }
+ }
+ const maps=original.map(primePowerMap), primes=[...new Set(maps.flatMap(m=>Object.keys(m).map(Number)))].sort((x,y)=>x-y);
+ const gcdFactors=primes.map(p=>({p,k:Math.min(...maps.map(m=>m[p]||0))})).filter(x=>x.k>0);
+ const lcmFactors=primes.map(p=>({p,k:Math.max(...maps.map(m=>m[p]||0))}));
+ const fmt=arr=>arr.length?arr.map(x=>x.k===1?`${x.p}`:`${x.p}^{${x.k}}`).join('\\times '):'1';
+ const renderRows=rows=>rows.length?rows.map(r=>`<div class="grid grid-cols-4 gap-2 text-center font-bold"><div class="rounded bg-teal-100 p-2">${r.d}</div>${r.before.map((v,i)=>`<div class="rounded bg-slate-50 p-2">${v} → ${r.after[i]}</div>`).join('')}</div>`).join(''):'<p class="text-sm text-slate-500">沒有共同質因數可繼續相除，商數保留原數。</p>';
+ const factorsText=n=>fmt(Object.entries(primePowerMap(n)).map(([p,k])=>({p:Number(p),k})));
+ const gcdValue=gcdFactors.reduce((v,x)=>v*x.p**x.k,1), lcmValue=lcmFactors.reduce((v,x)=>v*x.p**x.k,1);
+ box.innerHTML=`<div class="grid grid-cols-3 gap-2 text-center text-xl font-black"><div class="bg-slate-100 rounded-xl p-3">${a}</div><div class="bg-slate-100 rounded-xl p-3">${b}</div><div class="bg-slate-100 rounded-xl p-3">${c}</div></div>
+ <div class="rounded-xl border border-indigo-200 bg-indigo-50 p-4 space-y-2"><b class="text-indigo-900">一、三個數求最大公因數：共同除</b><p class="text-sm text-slate-700">每一步都要找能同時整除三個數的質因數。</p>${renderRows(gcdRows)}<p class="font-bold text-indigo-900">最大公因數 = $${gcdFactors.length?fmt(gcdFactors):'1'} = ${gcdValue}$</p></div>
+ <div class="rounded-xl border border-teal-200 bg-teal-50 p-4 space-y-2"><b class="text-teal-900">二、三個數求最小公倍數：依序除</b><p class="text-sm text-slate-700">每一步只要能整除其中至少一個數，就可以繼續；不能整除的數照抄。</p>${renderRows(lcmRows)}<p class="font-bold text-teal-900">最小公倍數 = $${fmt(lcmFactors)} = ${lcmValue}$</p></div>
+ <div class="rounded-xl border border-slate-200 bg-white p-4 space-y-2"><b>三、用標準分解式求三個數的最大公因數與最小公倍數</b><p>$${a} = ${factorsText(a)}$</p><p>$${b} = ${factorsText(b)}$</p><p>$${c} = ${factorsText(c)}$</p><div class="grid grid-cols-1 md:grid-cols-2 gap-2 pt-2"><div class="bg-indigo-50 rounded-lg p-3">最大公因數：共同質因數取最低次方 → <b>${gcdValue}</b></div><div class="bg-teal-50 rounded-lg p-3">最小公倍數：所有質因數取最高次方 → <b>${lcmValue}</b></div></div></div>`;
+ if(typeof triggerMathJax==='function')triggerMathJax(box);
+}
 </script>
 </body>
 </html>
